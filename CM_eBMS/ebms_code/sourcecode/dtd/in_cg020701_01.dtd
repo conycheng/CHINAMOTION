@@ -1,0 +1,16 @@
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!ELEMENT clientsystem ANY>
+<!ATTLIST clientsystem
+					user_name				CDATA   #REQUIRED
+					password				CDATA   #REQUIRED
+					system_id				CDATA   #REQUIRED
+					>
+<!ELEMENT clienttrade EMPTY>
+<!ATTLIST clienttrade
+          query_name1    	CDATA   #IMPLIED
+          query_condition1 CDATA   #IMPLIED
+         	query_value1 		CDATA   #IMPLIED
+          query_name2    	CDATA   #IMPLIED
+          query_condition2 CDATA   #IMPLIED
+         	query_value2 		CDATA   #IMPLIED         	
+  				>

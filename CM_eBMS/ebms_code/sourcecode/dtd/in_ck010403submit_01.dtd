@@ -1,0 +1,38 @@
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!ELEMENT clientsystem ANY>
+<!ATTLIST clientsystem
+		user_name			CDATA	#REQUIRED
+		password				CDATA	#REQUIRED
+		system_id				CDATA	#REQUIRED>
+
+<!ELEMENT clienttrade EMPTY>
+<!ATTLIST clienttrade
+		model_id				CDATA	#IMPLIED
+		model_name			CDATA	#IMPLIED
+		dw					CDATA	#IMPLIED
+		jhsl					CDATA	#IMPLIED
+		store_in_det_count		CDATA	#IMPLIED
+		sotre_batch_validdate	CDATA	#IMPLIED
+		bz					CDATA	#IMPLIED
+		rklx					CDATA	#IMPLIED
+		count				CDATA	#IMPLIED
+		>
+<!ELEMENT clientheadtrade EMPTY>
+<!ATTLIST clientheadtrade
+	 stor_rec_no  				CDATA	#IMPLIED
+	 stor_rec_time				CDATA	#IMPLIED
+	 stoc_no         				CDATA	#IMPLIED
+	 stor_id          				CDATA	#IMPLIED
+	 dhsj               				CDATA	#IMPLIED
+	 supply_id      				CDATA	#IMPLIED
+	 stor_rec_mark				CDATA	#IMPLIED
+	 >
+
+<!ELEMENT clienttradedetail EMPTY>
+<!ATTLIST clienttradedetail
+	serial_no					CDATA	#IMPLIED
+	model_name				CDATA	#IMPLIED
+	class_id					CDATA	#IMPLIED
+	quantity					CDATA	#IMPLIED
+	 >
+

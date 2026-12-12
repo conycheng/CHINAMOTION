@@ -1,0 +1,12 @@
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!ELEMENT serversystem ANY>
+<!ATTLIST serversystem
+			errorno      	CDATA   #REQUIRED
+			system_id	CDATA   #REQUIRED
+			>
+<!ELEMENT servlettrade EMPTY>
+<!ATTLIST servlettrade
+			cust_id		CDATA   #IMPLIED
+			cust_name       CDATA   #IMPLIED
+			cust_address    CDATA   #IMPLIED
+			>

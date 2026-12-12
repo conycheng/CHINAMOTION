@@ -1,0 +1,19 @@
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!ELEMENT serversystem ANY>
+<!ATTLIST serversystem
+	  			errorno      		CDATA   #REQUIRED
+	  			system_id				CDATA   #REQUIRED
+	  			>
+<!ELEMENT servlettrade EMPTY>
+<!ATTLIST servlettrade
+	  			cust_name				CDATA   #IMPLIED
+	  			cust_address   	CDATA   #IMPLIED
+	  			appeal_pipai   	CDATA   #IMPLIED
+	  			appeal_type	   	CDATA   #IMPLIED
+	  			appeal_detail  	CDATA   #IMPLIED
+	  			appeal_man	   	CDATA   #IMPLIED
+	  			appeal_depart		CDATA   #IMPLIED
+	  			deal_name				CDATA   #IMPLIED
+    			deal_label			CDATA   #IMPLIED
+    			deal_detail	 		CDATA   #IMPLIED
+    			>

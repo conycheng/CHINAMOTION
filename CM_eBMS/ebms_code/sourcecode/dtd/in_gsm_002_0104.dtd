@@ -1,0 +1,88 @@
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!ELEMENT clientsystem ANY>
+<!ATTLIST clientsystem
+					user_name								CDATA   #REQUIRED
+					password								CDATA   #REQUIRED
+					system_id								CDATA   #REQUIRED
+					dianmian_id							CDATA   #IMPLIED
+					>
+
+<!ELEMENT clientinfos EMPTY>
+<!ATTLIST clientinfos
+					goods_sales_memo				CDATA   #IMPLIED
+					>
+
+<!ELEMENT clienttrade EMPTY>
+<!ATTLIST clienttrade
+					goods_id								CDATA		#IMPLIED
+  				goods_qty								CDATA		#IMPLIED
+          goods_sales_price				CDATA		#IMPLIED
+          goods_sales_plan				CDATA		#IMPLIED
+					goods_sales_amount			CDATA		#IMPLIED
+					goods_sales_sto_id			CDATA		#IMPLIED
+  				>
+
+<!ELEMENT clientpayment EMPTY>
+<!ATTLIST clientpayment
+					MoneyType  							CDATA   #IMPLIED
+					PayType           			CDATA   #IMPLIED
+					Money       						CDATA   #IMPLIED
+					> 
+<!ELEMENT clientdiscount EMPTY>
+<!ATTLIST clientdiscount
+		disc_man				CDATA		#IMPLIED
+		disc_fee				CDATA		#IMPLIED
+		st_fee				CDATA		#IMPLIED
+>
+<!ELEMENT clientcustomerinfo EMPTY>
+<!ATTLIST clientcustomerinfo
+					pers_01    	CDATA   #IMPLIED  
+					pers_02     	CDATA   #IMPLIED  
+					pers_03     	CDATA   #IMPLIED  
+					pers_04		 	CDATA   #IMPLIED
+					pers_05    	CDATA   #IMPLIED  
+					pers_06     	CDATA   #IMPLIED  
+					pers_07     	CDATA   #IMPLIED  
+					pers_08		 	CDATA   #IMPLIED
+					pers_09    	CDATA   #IMPLIED  
+					pers_10     	CDATA   #IMPLIED  
+					pers_11     	CDATA   #IMPLIED  
+					pers_12		 	CDATA   #IMPLIED
+					pers_13    	CDATA   #IMPLIED  
+					pers_14     	CDATA   #IMPLIED  
+					pers_15     	CDATA   #IMPLIED  
+					pers_16		 	CDATA   #IMPLIED
+					pers_17    	CDATA   #IMPLIED  
+					pers_18     	CDATA   #IMPLIED  
+					pers_19     	CDATA   #IMPLIED  
+					pers_20		 	CDATA   #IMPLIED
+					pers_21    	CDATA   #IMPLIED  
+					pers_22     	CDATA   #IMPLIED  
+					pers_23     	CDATA   #IMPLIED  
+					pers_24		 	CDATA   #IMPLIED
+					pers_25    	CDATA   #IMPLIED  
+					pers_26     	CDATA   #IMPLIED  
+					pers_27     	CDATA   #IMPLIED  
+					pers_28		 	CDATA   #IMPLIED
+					pers_29    	CDATA   #IMPLIED  
+					pers_30     	CDATA   #IMPLIED  
+					pers_31     	CDATA   #IMPLIED  
+					pers_32		 	CDATA   #IMPLIED
+					pers_33    	CDATA   #IMPLIED  
+					pers_34     	CDATA   #IMPLIED  
+					pers_35     	CDATA   #IMPLIED 	
+					>
+<!ELEMENT clientcustomer EMPTY>
+<!ATTLIST clientcustomer
+		gsm_no				CDATA		#IMPLIED
+		cust_id				CDATA		#IMPLIED
+		user_name				CDATA		#IMPLIED
+		serial_no					CDATA		#IMPLIED
+		sim_no					CDATA		#IMPLIED
+		user_type					CDATA		#IMPLIED
+>
+<!ELEMENT clientoperator EMPTY>
+<!ATTLIST clientoperator
+		operator_type				CDATA		#IMPLIED
+		
+>

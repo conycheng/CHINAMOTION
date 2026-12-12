@@ -1,0 +1,12 @@
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!ELEMENT servlettrade EMPTY>
+<!ATTLIST servlettrade
+	errorno				CDATA	#REQUIRED
+	SN					CDATA	#REQUIRED
+	??					CDATA	#REQUIRED
+	??					CDATA	#REQUIRED
+	STORE_BATCH_CODE	CDATA	#REQUIRED
+	MODEL_NAME			CDATA	#REQUIRED
+	??					CDATA	#REQUIRED
+	NUMBER				CDATA	#REQUIRED
+	DESC				CDATA	#REQUIRED>

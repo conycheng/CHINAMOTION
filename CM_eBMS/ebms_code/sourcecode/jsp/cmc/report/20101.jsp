@@ -1,0 +1,105 @@
+<%--
+  Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+--%>
+<%@page import="cm.*"%>
+<jsp:useBean id="query_bean" class="cm.ebms.cmc.report.ReportComm" scope="page" />
+<%
+	cm.Resultobj store_res = new cm.Resultobj();
+	store_res = query_bean.getStoreInfo("0");
+	int store_count = 0;
+	if(store_res.getStatus()==0){
+		store_count = store_res.getRows()-1;
+	}
+	
+	
+	
+%>
+<script language="javascript" src="../../quickey.js"></script>
+
+<script language="javascript" src="../../enter.js"></script>
+
+<html>
+
+<head>
+
+<title>Untitled Document</title>
+
+<link rel="stylesheet" href="../../ebms.css" type="text/css">
+</head>
+
+
+
+<body topmargin="0" leftmargin="0" bgcolor="#FFFFFF" marginwidth="0" marginheight="0">
+<br><br> 
+<center>
+	<form name="form1" method="post">
+	<table width=400 id=Table1 border=1 cellpadding=4 cellspacing=0 bordercolorlight=#006830 bordercolordark=#FFFFFF class="pt11">
+      <tr>
+        <td width="100" align="right" bgcolor="#EDEEFE">店面编号</td>
+        <td width="300"> 
+          <!--<input type="text" name="store_id" onclick="next(this);" class="pt11" size="19">-->
+          <select name="store_id">
+          
+          <%for(int i=1;i<=store_count;i++){%>
+          		<option value="<%=store_res.getCell("stor_id",i)%>"><%=store_res.getCell("stor_id",i) + "-" + store_res.getCell("stor_name",i) %></option>
+          	<%}%>
+          </select>
+        </td>
+  		</tr>
+			<tr>
+        <td width="100" align="right" bgcolor="#EDEEFE">发票号</td>
+        <td width="300"> 
+          <input type="text" name="inv_no" onclick="next(this);" class="pt11" size="19">
+        </td>
+  		</tr>
+   		<tr>
+        <td width="100" align="right" bgcolor="#EDEEFE">交易号</td>
+        <td width="300"> 
+          <input type="text" name="retail_tran_sn" onclick="next(this);" class="pt11" size="19">
+        </td>
+  		</tr>
+  		
+  		<tr>
+        <td width="100" align="right" bgcolor="#EDEEFE">交易日期：从</td>
+        <td width="300"> 
+          <input type="text" name="from_date" onclick="next(this);" class="pt11" size="19">
+          到<input type="text" name="to_date" onclick="next(this);" class="pt11" size="19">
+        </td>
+  		</tr>
+	</table>
+		
+    <br>
+    <input type="button" name="b_submit" value="提交(F2)" onclick="dataCheck(form1);" class="pt11">
+		
+    <input type="button" name="Button1" value="关闭(Alt+F4)"  onclick="window.close();" class="pt11">
+
+	</form>
+</center>	
+
+<script language="javascript" src = "../../CheckAll.js">
+</script>
+<script language="javascript">
+	function dataCheck(obj){
+		if(this.form1.store_id.value==""){
+			this.form1.store_id.focus();
+			alert("请输入店面编号！！！");
+			return ;
+		}
+				
+		if(this.form1.from_date.value!=""&&!DateCheck(this.form1.from_date.value)){
+			this.form1.from_date.focus();
+			alert("请输入正确日期格式：如,2001-01-01");
+			return ;
+		}
+		if(this.form1.to_date.value!=""&&!DateCheck(this.form1.to_date.value)){
+			this.form1.to_date.focus();
+			alert("请输入正确日期格式：如,2001-01-01");
+			return ;
+		}
+		obj.action="20102.jsp";
+		obj.submit();
+		obj.action="";
+	}
+	</script>
+</body></html>           
+

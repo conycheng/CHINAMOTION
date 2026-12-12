@@ -1,0 +1,7 @@
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!ELEMENT clienttrade EMPTY>
+<!ATTLIST clienttrade
+					clientdtdname 	CDATA   #REQUIRED
+          query_name    	CDATA   #REQUIRED
+          query_condition CDATA   #REQUIRED
+          query_value 		CDATA   #REQUIRED>

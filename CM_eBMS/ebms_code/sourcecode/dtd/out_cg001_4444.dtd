@@ -1,0 +1,30 @@
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!ELEMENT serversystem ANY>
+<!ATTLIST serversystem
+					errorno      		CDATA   #REQUIRED
+					system_id				CDATA   #REQUIRED
+					>
+<!ELEMENT servlettrade EMPTY>
+<!ATTLIST servlettrade
+					pers_username               CDATA   #IMPLIED
+					stor_no		      CDATA   #IMPLIED
+					stor_id			      CDATA   #IMPLIED
+					supply_id           CDATA   #IMPLIED
+					stoc_date	          CDATA   #IMPLIED
+					stoc_bargain_no				CDATA   #IMPLIED
+					stoc_goods_num		       CDATA   #IMPLIED
+					stoc_goods_amount        CDATA   #IMPLIED
+					stoc_mark                      CDATA   #IMPLIED
+					if_delete                        CDATA   #IMPLIED
+					>
+					
+<!ELEMENT servlettradedetail EMPTY>
+<!ATTLIST servlettradedetail
+					model_code                   CDATA   #IMPLIED
+					model_code_name              CDATA   #IMPLIED  
+					stock_detail_count          CDATA   #IMPLIED
+					stock_detail_price           CDATA   #IMPLIED
+					stock_detail_price_protect        CDATA   #IMPLIED
+					stock_detail_pay_date              CDATA   #IMPLIED
+					stock_detail_validdate               CDATA   #IMPLIED
+					>

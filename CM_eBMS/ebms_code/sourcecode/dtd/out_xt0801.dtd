@@ -1,0 +1,32 @@
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!ELEMENT serversystem ANY>
+<!ATTLIST serversystem
+					errorno      		CDATA   #REQUIRED
+					system_id				CDATA   #REQUIRED>
+<!ELEMENT servlettrade EMPTY>
+<!ATTLIST servlettrade
+					pers_name      	CDATA   #IMPLIED
+					pers_sex      	CDATA   #IMPLIED
+          pers_age      	CDATA   #IMPLIED
+					pers_custid    	CDATA   #IMPLIED 
+					pers_tel      	CDATA   #IMPLIED 
+					pers_cardid		  CDATA   #IMPLIED   
+					pers_marry    	CDATA   #IMPLIED   
+					pers_career  		CDATA   #IMPLIED   
+					pers_address  	CDATA   #IMPLIED
+					pers_memo     	CDATA   #IMPLIED
+					>
+
+<!ELEMENT servlettrade1 EMPTY>
+<!ATTLIST servlettrade1
+					pers_name      	CDATA   #IMPLIED
+					pers_sex      	CDATA   #IMPLIED
+          pers_age      	CDATA   #IMPLIED
+					pers_custid    	CDATA   #IMPLIED 
+					pers_tel      	CDATA   #IMPLIED 
+					pers_cardid		  CDATA   #IMPLIED   
+					pers_marry    	CDATA   #IMPLIED   
+					pers_career  		CDATA   #IMPLIED   
+					pers_address  	CDATA   #IMPLIED
+					pers_memo     	CDATA   #IMPLIED
+					>

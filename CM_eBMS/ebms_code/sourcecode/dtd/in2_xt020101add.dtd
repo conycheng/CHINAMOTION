@@ -1,0 +1,23 @@
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!ELEMENT clientsystem ANY>
+<!ATTLIST clientsystem
+					user_name				CDATA   #REQUIRED
+					password				CDATA   #REQUIRED
+					system_id				CDATA   #REQUIRED
+					>
+					
+<!ELEMENT clienttrade EMPTY>
+<!ATTLIST clienttrade
+					pers_id			      	CDATA   #IMPLIED  					
+					pers_name		      	CDATA   #IMPLIED  
+					pers_spec       		CDATA   #IMPLIED  
+					pers_productor	  	CDATA   #IMPLIED  
+					pers_sortcode			 	CDATA   #IMPLIED  
+					pers_sort1code  		CDATA   #IMPLIED 
+					pers_sort2code  		CDATA   #IMPLIED 					 
+					pers_speccode		  	CDATA   #IMPLIED  
+					pers_precode		   	CDATA   #IMPLIED  
+					pers_area		      	CDATA   #IMPLIED
+					pers_barcode		 		CDATA   #IMPLIED 
+					pers_memo	        	CDATA   #IMPLIED 
+					>

@@ -1,0 +1,182 @@
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<project name="SL-314 Sessions Exercise #1 Solution" default="webapp" basedir=".">
+
+  <!-- =================== Initialize Property Values ===================== -->
+  <property name="webapp.name"   value="cms" />
+  <property name="build.dir"     value="${tomcat.home}\webapps" />
+  <property name="servlet.jar"   value="${servletapi.home}/lib/servlet.jar" />
+  <property name="xmlparse.jar" value="${user.home}/weblogic.jar:${user.home}/weblogicaux.jar:${user.home}/weblogicbeans.jar" />  
+
+
+  <!-- =================== Convenien tSynonyms ============================ -->
+  <target name="clean" depends="clean-webapp" />
+  <target name="all" depends="clean,webapp" />
+  <target name="help"/>
+  <target name="java" depends="compile0"/>
+  <target name="ejb" depends="compile1"/>
+  <target name="servlet" depends="compile2"/>
+  <target name="client" depends="compile3"/>
+  <target name="report" depends="compile4">
+  
+    <echo>
+Build structure of the Web Application
+Toplevel targets:
+   help     -- this message
+   clean    -- cleans the whole development environment
+   all      -- cleans and then builds the whole system
+   webapp   -- (re)builds the Web Application
+   compile   -- compile Java Source
+   
+    </echo>
+  </target>
+
+
+  <!-- =================== WEBAPP: All ==================================== -->
+  <target name="webapp" depends="clean-webapp,compile-webapp" />
+  <!-- =================== WEBAPP: Clean WebApp Directory ================= -->
+  <target name="clean-webapp">
+    <delete dir="${build.dir}\${webapp.name}" />
+  </target>
+  <!-- =================== WEBAPP: Compile Web Components ================= -->
+  <target name="compile0">
+  		<javac   srcdir="src\ejbserver"
+    		 encoding="gb2312"
+             destdir="${build.dir}\${webapp.name}\WEB-INF\classes"
+	     classpath="${xmlparse.jar}:${servlet.jar}:lib/${webapp.name}.jar"
+             deprecation="off" debug="on" optimize="off">
+             
+    	</javac>
+    	<javac   srcdir="src\servlet"
+    		 encoding="gb2312"
+             destdir="${build.dir}\${webapp.name}\WEB-INF\classes"
+	     classpath="${xmlparse.jar}:${servlet.jar}:lib/${webapp.name}.jar"
+             deprecation="off" debug="on" optimize="off">
+             
+    	</javac>
+    	
+    	<javac   srcdir="src\client"
+    		 encoding="gb2312"
+             destdir="${build.dir}\${webapp.name}\WEB-INF\classes"
+	     classpath="${xmlparse.jar}:${servlet.jar}:lib/${webapp.name}.jar"
+             deprecation="off" debug="on" optimize="off">
+             
+    	</javac>
+    	<javac   srcdir="src\report"
+    		 encoding="gb2312"
+             destdir="${build.dir}\${webapp.name}\WEB-INF\classes"
+	     classpath="${xmlparse.jar}:${servlet.jar}:lib/${webapp.name}.jar"
+             deprecation="off" debug="on" optimize="off">
+             
+    	</javac>
+  </target>
+  
+  
+  <target name="compile1">
+  		<javac   srcdir="src\ejbserver"
+    		 encoding="gb2312"
+             destdir="${build.dir}\${webapp.name}\WEB-INF\classes"
+	     classpath="${xmlparse.jar}:${servlet.jar}:lib/${webapp.name}.jar"
+             deprecation="off" debug="on" optimize="off">
+             
+    	</javac>
+  </target>
+  
+   <target name="compile2">
+  		<javac   srcdir="src\servlet"
+    		 encoding="gb2312"
+             destdir="${build.dir}\${webapp.name}\WEB-INF\classes"
+	     classpath="${xmlparse.jar}:${servlet.jar}:lib/${webapp.name}.jar"
+             deprecation="off" debug="on" optimize="off">
+             
+    	</javac>
+  </target>
+  
+   <target name="compile3">
+  		<javac   srcdir="src\client"
+    		 encoding="gb2312"
+             destdir="${build.dir}\${webapp.name}\WEB-INF\classes"
+	     classpath="${xmlparse.jar}:${servlet.jar}:lib/${webapp.name}.jar"
+             deprecation="off" debug="on" optimize="off">
+             
+    	</javac>
+  </target>
+  
+   <target name="compile4">
+  		<javac   srcdir="src\report"
+    		 encoding="gb2312"
+             destdir="${build.dir}\${webapp.name}\WEB-INF\classes"
+	     classpath="${xmlparse.jar}:${servlet.jar}:lib/${webapp.name}.jar"
+             deprecation="off" debug="on" optimize="off">
+             
+    	</javac>
+  </target>
+  
+  
+  <target name="compile-webapp" depends="static-webapp">
+    <javac   srcdir="src\ejbserver"
+    		 encoding="gb2312"
+             destdir="${build.dir}\${webapp.name}\WEB-INF\classes"
+	     classpath="${xmlparse.jar}:${servlet.jar}:lib/${webapp.name}.jar"
+             deprecation="off" debug="on" optimize="off">
+             
+    </javac>
+    
+      <javac   srcdir="src\client"
+             destdir="${build.dir}\${webapp.name}\WEB-INF\classes"
+             encoding="gb2312"
+	     classpath="${xmlparse.jar}:${servlet.jar}:lib/${webapp.name}.jar"
+             deprecation="off" debug="on" optimize="off">
+             
+    </javac>
+    
+    <javac   srcdir="src\servlet"
+    		 encoding="gb2312"
+             destdir="${build.dir}\${webapp.name}\WEB-INF\classes"
+	     classpath="${xmlparse.jar}:${servlet.jar}:lib/${webapp.name}.jar"
+             deprecation="off" debug="on" optimize="off">
+             
+    </javac>
+        <javac   srcdir="src\report"
+             destdir="${build.dir}\${webapp.name}\WEB-INF\classes"
+             encoding="gb2312"
+	     classpath="${xmlparse.jar}:${servlet.jar}:lib/${webapp.name}.jar"
+             deprecation="off" debug="on" optimize="off">
+             
+    </javac>
+
+    
+
+  </target>
+  <!-- =================== WEBAPP: Copy Static Web Files ================== -->
+  
+  <target name="static-webapp" depends="prepare-webapp">
+    <copy todir="${build.dir}\${webapp.name}">
+      <fileset dir="web" />
+    </copy>
+    <copy todir="${build.dir}\${webapp.name}\js">
+      <fileset dir="js"/>
+    </copy>
+    <copy todir="${build.dir}\${webapp.name}\WEB-INF">
+      <fileset dir="etc" />
+    </copy>
+    <copy todir="${build.dir}\${webapp.name}\WEB-INF\lib">
+      <fileset dir="lib" />
+    </copy>
+    <copy todir="${build.dir}\${webapp.name}\dtd">
+      <fileset dir="dtd" />
+    </copy>
+    
+  </target>
+  
+  <!-- =================== WEBAPP: Create WebApp Directories ============== -->
+  <target name="prepare-webapp">
+    <mkdir dir="${build.dir}" />
+    <mkdir dir="${build.dir}\${webapp.name}" />
+    <mkdir dir="${build.dir}\${webapp.name}\js" />
+    <mkdir dir="${build.dir}\${webapp.name}\dtd" />
+    <mkdir dir="${build.dir}\${webapp.name}\image" />
+    <mkdir dir="${build.dir}\${webapp.name}\WEB-INF" />
+    <mkdir dir="${build.dir}\${webapp.name}\WEB-INF\classes" />
+  </target>
+
+</project>

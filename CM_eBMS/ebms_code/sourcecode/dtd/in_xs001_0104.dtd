@@ -1,0 +1,30 @@
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!ELEMENT clientsystem ANY>
+<!ATTLIST clientsystem
+					user_name								CDATA   #REQUIRED
+					password								CDATA   #REQUIRED
+					system_id								CDATA   #REQUIRED
+					dianmian_id							CDATA   #IMPLIED
+					>
+
+<!ELEMENT clientinfos EMPTY>
+<!ATTLIST clientinfos
+					goods_sales_memo				CDATA   #IMPLIED
+					>
+
+<!ELEMENT clienttrade EMPTY>
+<!ATTLIST clienttrade
+					goods_id								CDATA		#IMPLIED
+  				goods_qty								CDATA		#IMPLIED
+          goods_sales_price				CDATA		#IMPLIED
+          goods_sales_plan				CDATA		#IMPLIED
+					goods_sales_amount			CDATA		#IMPLIED
+					goods_sales_sto_id			CDATA		#IMPLIED
+  				>
+
+<!ELEMENT clientpayment EMPTY>
+<!ATTLIST clientpayment
+					MoneyType  							CDATA   #IMPLIED
+					PayType           			CDATA   #IMPLIED
+					Money       						CDATA   #IMPLIED
+					>             

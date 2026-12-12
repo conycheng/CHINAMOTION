@@ -1,0 +1,91 @@
+<%--
+  Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+--%>
+<%@ page contentType="text/html; charset=gb2312" %>
+<%@ 
+		page import="client.cm.ebms.cmc.share.*"
+%>
+<%
+if (!LoginCheck.isTruely(request,response))  return;
+%>
+
+<html>
+<head>
+<title>Untitled Document</title>
+<meta http-equiv="Content-Type" content="text/html; charset=gb2312">
+
+<link rel="stylesheet" href="../../../ebms.css" type="text/css">
+</head>
+<script language="javascript" src="../../../quickey.js"></script>
+<script language="javascript" src="../../../enter.js"></script>
+<script language="javascript" src="../../../buttonshare.js"></script>
+<script language="javascript" src="../../../CheckAll.js"></script>
+
+<body bgcolor="#FFFFFF" topmargin="0" onload="foc()">
+<form name="form1" method="post" action="">
+  <table width="530" border="0" cellspacing="0" cellpadding="0" align="center">
+    <tr align="center"> 
+      <td> <font color="#000000"><b class="pt11"><font color="#0000FF">类 别 登 记 
+        表</font></b></font> <br>
+        <br>
+        <table width="520" border="0" cellspacing="0" cellpadding="0" align="center" bgcolor="#330099">
+          <tr> 
+            <td>
+              <table width="100%" border="0" cellspacing="1" cellpadding="1">
+<%
+Vector Vector_list = new Vector();
+if ("POST".equals((String)request.getMethod())){       
+	int i_Input_Value_Length=2;
+	if ("update".equals((String)request.getParameter("Hidden_Button"))){
+		 SplitDisplay SplitDisplay_Tmp1=new SplitDisplay(request,response,out);    
+		 SplitDisplay_Tmp1.setModifyRecord();
+	   Vector_list=(Vector)session.getAttribute("cm.ebms.cmc.UpdateOldValue");         //存放待修改记录的数据
+	
+	   if (Vector_list==null) {
+			  Vector_list=new Vector();
+				for (int i=0;i<i_Input_Value_Length;i++) Vector_list.add("");      //确保不空,页面调用Vector的数据不会错!   		
+		 }
+	}
+	else{
+	   for (int i=0;i<i_Input_Value_Length;i++) Vector_list.add("");      //确保不空,页面调用Vector的数据不会错!   		
+	}
+}
+int j=0;
+%>                      
+
+                <tr bgcolor="#FFFFFF" align="center"> 
+                  <td class="pt9" width="60" align="right">类别编码:</td>
+                  <td class="pt9" width="20" align="left"> 
+                    <input type="text" name="textfield" class="pt9" size="5" onfocus="next(this)" value="<%=(String)Vector_list.elementAt(j++)%>" CM_EBMS_CMC_Check="num" CM_EBMS_CMC_Title="类别编码">
+                  </td>
+                  <td class="pt9" width="60" align="right">类别描述:</td>
+                  <td class="pt9" width="197" align="left"> 
+                    <input type="text" name="textfield2" class="pt9" size="55" onfocus="next(this)" value="<%=(String)Vector_list.elementAt(j++)%>">
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+        <br>
+        <input type="button" name="b_submit" value="提交(F2)" onfocus=clickbutton(this) Onclick=submitform("020103_bridge.jsp") class="pt11">
+        <input type="button" name="b_back" value="返回(Alt+R)" onfocus=clickbutton(this) Onclick="javascript:history.back()" class="pt11">
+        <input type="hidden" name="Hidden_Button" value="<%=(String)request.getParameter("Hidden_Button")%>">
+<%
+String ST_temp=new String("");
+ST_temp=(String)request.getParameter("Hidden_Check");
+%>
+        <input type="hidden" name="Hidden_Check" value="<%=ST_temp==null?"":ST_temp%>">
+      </td>
+    </tr>
+  </table>
+</form>
+<p align="center" class="pt9"> <font size="+6"> </font></p>
+</body>
+</html>
+<% 
+	SystemOprate SystemOprate_Tmp1=new SystemOprate(request,session);
+	XiTong XiTong_Value = SystemOprate_Tmp1.getXiTongValue();
+	SystemOprate_Tmp1.setXiTongValue(XiTong_Value);
+	SystemOprate_Tmp1.ResetSystemParameter();
+%> 

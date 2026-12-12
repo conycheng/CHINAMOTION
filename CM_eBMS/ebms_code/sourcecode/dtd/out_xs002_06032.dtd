@@ -1,0 +1,18 @@
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!ELEMENT serversystem ANY>
+<!ATTLIST serversystem
+					errorno      	CDATA   #REQUIRED
+					system_id			CDATA   #REQUIRED
+					>
+<!ELEMENT servlettrade EMPTY>
+<!ATTLIST servlettrade		
+					explain		   CDATA   #IMPLIED  
+					type			   CDATA   #IMPLIED  
+					out_date	   CDATA   #IMPLIED  
+					back_date	   CDATA   #IMPLIED  
+					deposit		   CDATA   #IMPLIED  
+					forfeit		   CDATA   #IMPLIED  
+					debit_man	   CDATA   #IMPLIED  
+					agree_man	   CDATA   #IMPLIED  
+					credit_man   CDATA   #IMPLIED 
+					>

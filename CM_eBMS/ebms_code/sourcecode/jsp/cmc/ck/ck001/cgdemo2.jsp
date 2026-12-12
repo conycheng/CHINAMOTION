@@ -1,0 +1,139 @@
+<%--
+  Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+--%>
+<!-- 
+Function：	
+Designed：	深圳润迅信息技术有限公司eBMS项目组
+Parameter：	无
+Author：		周浩靓
+Updated：		
+Date：			2001-03-28
+-->
+<%@ page contentType="text/html;charset=gb2312" %>
+<%@
+page import="
+        java.io.*,
+				javax.servlet.*,
+				java.util.*,
+				javax.servlet.http.*,
+				client.cm.ebms.cmc.share.*
+				"
+%>
+<%
+if (!LoginCheck.isTruely(request,response))  return;
+%>
+
+<%
+SystemOprate SystemOprate_Tmp1=new SystemOprate(request,session);
+XiTong XiTong_Value = SystemOprate_Tmp1.getXiTongValue();
+String St_ReviewPage = XiTong_Value.getPageName();//上一个页面名，全部小写
+int i_MinLength=2,i,i_row=1,j,len;
+Vector Vector_temp=new Vector();
+SplitDisplay SplitDisplay_Tmp1=new SplitDisplay(request,response,out);
+%>
+
+<%
+if ("POST".equals(request.getMethod())){
+	if ("cgdemo1.jsp".equals(St_ReviewPage)){
+		SplitDisplay_Tmp1.BakupSession();
+		SplitDisplay_Tmp1=new SplitDisplay(request,response,out);
+		String ST_SelectName=(String)request.getParameter("Hidden_Select_Name");
+    System.out.println(ST_SelectName);
+		String St_DetailValue=(String)request.getParameter(ST_SelectName);//得到上一个页面的详细信息,记录之间以北&&隔开,字段之间以||隔开
+    System.out.println(St_DetailValue);
+		session.setAttribute("cm.ebms.cmc.Save.Detail.RowCol",ST_SelectName);
+		StringSplit StringSplit_Tmp1=new StringSplit();
+		StringSplit_Tmp1.ResetString(St_DetailValue,"&&");
+		String[] ST_Rst1=StringSplit_Tmp1.toArray();
+		if (ST_Rst1.length>0) i_row=ST_Rst1.length;
+		if (St_DetailValue.length()>0) {
+			String[][] ST_Hash=new String[i_row][i_MinLength];
+			for (i=0;i<i_row;i++){
+				StringSplit_Tmp1.ResetString(ST_Rst1[i],"||");
+				String[] ST_Rst2=StringSplit_Tmp1.toArray();
+				len=i_MinLength;
+				if (ST_Rst2.length<i_MinLength) len=ST_Rst2.length;
+				for (j=0;j<len;j++)	ST_Hash[i][j]=ST_Rst2[j];
+				for (j=len;j<i_MinLength;j++) ST_Hash[i][j]="";
+				}
+			SplitDisplay_Tmp1.setHashtable(ST_Hash);
+			}
+		}
+	}
+%>
+<html>
+<head>
+<title>Untitled Document</title>
+<meta http-equiv="Content-Type" content="text/html; charset=gb2312">
+<link rel="stylesheet" href="ebms.css" type="text/css">
+
+<script language="javascript" src="buttonshare.js"></script>
+<script language="javascript" src="CheckAll.js"></script>
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000"><form name="form1" method="post" action="">
+<p align="center"> <font color="#0000FF">采购明细单222222录入</font></p>
+<%
+   Vector Vector_Update=(Vector)session.getAttribute("cm.ebms.cmc.UpdateOldValue");//存放待修改记录的数据
+   if (Vector_Update==null) {
+		  Vector_Update=new Vector();
+   		for (i=0;i<i_MinLength;i++) Vector_Update.add("");//确保不空,页面调用Vector的数据不会错!   		
+   		}
+   else{
+	   	if (Vector_Update.size()<i_MinLength)
+	   		for (i=Vector_Update.size();i<i_MinLength;i++) Vector_Update.add(" ");//确保长度与录入框的个数一样
+   		}
+   i=0;
+%>
+
+  <table width="520" border="0" cellspacing="0" cellpadding="0" class="pt9" bgcolor="#003399" align="center">
+    <tr> 
+      <td>
+        <table width="100%" border="0" cellspacing="1" cellpadding="1" class="pt9" align="center">
+          <tr bgcolor="#FFFFFF"> 
+            <td align="left" width="16%">明细品类号: </td>
+            <td align="left" width="34%">
+              <input type="text" name="class_id" class="pt9" value=<%=(String)Vector_Update.elementAt(i++)%>>
+            </td>
+            <td align="left" width="15%">明细数量:</td>
+            <td align="left" width="35%">
+              <input type="text" name="quantity" class="pt9" value=<%=(String)Vector_Update.elementAt(i++)%>>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+
+
+<%
+   Vector_temp = new Vector();
+   Vector_temp.add("明细品类号");
+   Vector_temp.add("明细数量");
+
+   Vector Vector_LinkFileName = new Vector();//一定要与Vector_temp的长度一样
+   Vector_LinkFileName.add("");
+   Vector_LinkFileName.add("");
+   
+   //以下display的显示做准备
+   SplitDisplay_Tmp1.setTableHeader(Vector_temp);
+   SplitDisplay_Tmp1.setSubHtmlLink(Vector_LinkFileName);//设置你的可能要执行超连接到的子页面
+   SplitDisplay_Tmp1.setRowPerPage(500);
+   SplitDisplay_Tmp1.setShowButton(0);
+   SplitDisplay_Tmp1.setDeletePage("detail_bridge.jsp");
+   SplitDisplay_Tmp1.setAddPage("detail_bridge.jsp");
+   SplitDisplay_Tmp1.setUpdatePage("detail_bridge.jsp");
+   SplitDisplay_Tmp1.setReturnPage("detail_bridge.jsp");
+   SplitDisplay_Tmp1.setScrollPage("cgdemo2.jsp");
+   //SplitDisplay_Tmp1.setShowCheckButton(false);//setShowCheckButton的目的是可以不显示标志和Check按钮
+   //以上display的显示做准备
+   SplitDisplay_Tmp1.Display();
+%>
+
+</form>
+</body>
+</html>
+<%
+	SystemOprate_Tmp1.setXiTongValue(XiTong_Value);
+	SystemOprate_Tmp1.ResetSystemParameter();
+%>

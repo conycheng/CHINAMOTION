@@ -1,0 +1,23 @@
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!ELEMENT serversystem ANY>
+<!ATTLIST serversystem
+	  			errorno      		CDATA   #REQUIRED
+	  			system_id				CDATA   #REQUIRED
+	  			>
+<!ELEMENT servlettrade EMPTY>
+<!ATTLIST servlettrade
+	  			CustID				  CDATA   #IMPLIED
+	  			ID						  CDATA   #IMPLIED
+	  			Address			    CDATA   #IMPLIED
+	  			Productid		    CDATA   #IMPLIED
+	  			Person				  CDATA   #IMPLIED
+	  			Type					  CDATA   #IMPLIED
+	  			Reason				  CDATA   #IMPLIED
+	  			Handler			    CDATA   #IMPLIED
+	  			Flag					  CDATA   #IMPLIED
+	  			Remark				  CDATA   #IMPLIED
+	  			AppealDate		  CDATA   #IMPLIED
+	  			DealDate				CDATA   #IMPLIED
+	  			CustName			  CDATA   #IMPLIED
+	  			DeptName			  CDATA   #IMPLIED
+					>

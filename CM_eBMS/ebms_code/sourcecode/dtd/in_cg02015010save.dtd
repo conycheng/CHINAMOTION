@@ -1,0 +1,51 @@
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!ELEMENT clientsystem ANY>
+<!ATTLIST clientsystem
+					user_name				CDATA   #REQUIRED
+					password				CDATA   #REQUIRED
+					system_id				CDATA   #REQUIRED
+					>
+<!ELEMENT clienttrade EMPTY>
+<!ATTLIST clienttrade
+					sale_plan_sn					CDATA   #IMPLIED
+					sale_plan_name			CDATA   #IMPLIED
+					all_dian_mian				CDATA   #IMPLIED
+					all_pin_lei						CDATA   #IMPLIED
+					all_role							CDATA   #IMPLIED
+					sale_plan_unitprice		CDATA   #IMPLIED
+					sale_plan_start_date	CDATA   #IMPLIED	
+					sale_plan_low_price		CDATA   #IMPLIED
+					sale_plan_end_date		CDATA   #IMPLIED
+					sale_plan_high_price	CDATA   #IMPLIED
+					sale_plan_desc				CDATA   #IMPLIED
+					jie_suan_jia					CDATA   #IMPLIED
+					sale_plan_discount_money			CDATA   #IMPLIED
+					sale_plan_discount_rate				CDATA   #IMPLIED
+					zui_di_zhe_kou								CDATA   #IMPLIED
+  				>
+  				
+<!ELEMENT choosedm EMPTY>
+<!ATTLIST choosedm
+				sale_plan_sn				CDATA   #IMPLIED
+				dm_id    	          CDATA   #IMPLIED
+				>
+
+<!ELEMENT choosepl EMPTY>
+<!ATTLIST choosepl
+				sale_plan_sn				CDATA   #IMPLIED
+				model_code  		    CDATA   #IMPLIED
+				code_unit_price  		CDATA   #IMPLIED
+        code1 		          CDATA   #IMPLIED
+        code2 		          CDATA   #IMPLIED
+        code3 		          CDATA   #IMPLIED
+        code4 		          CDATA   #IMPLIED
+        code5 		          CDATA   #IMPLIED
+        code6 		          CDATA   #IMPLIED
+        code7 		          CDATA   #IMPLIED
+				>
+
+<!ELEMENT choosejs EMPTY>
+<!ATTLIST choosejs
+				sale_plan_sn					CDATA   #IMPLIED
+				js_id								CDATA   #IMPLIED
+				>

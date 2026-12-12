@@ -1,0 +1,16 @@
+# 归档保真：禁止换行符/编码转换，保留 GBK 原始字节与 CRLF/LF 原貌
+* -text
+
+# 二进制归档资源：禁 diff / merge
+*.doc  binary
+*.xls  binary
+*.ppt  binary
+*.pdf  binary
+*.gif  binary
+*.jpg  binary
+*.jpeg binary
+*.png  binary
+*.bmp  binary
+*.zip  binary
+*.rar  binary
+*.bundle binary

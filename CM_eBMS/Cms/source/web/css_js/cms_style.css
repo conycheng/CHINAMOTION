@@ -1,0 +1,29 @@
+/*
+ * Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+ */
+body { 
+scrollbar-arrow-color: #8777A6; 
+scrollbar-3dlight-color: #8777A6; 
+scrollbar-shadow-color: #8777A6; 
+scrollbar-face-color: #F3EDF8; 
+scrollbar-track-color: #F3EDF8; 
+scrollbar-highlight-color: #F3EDF8; 
+scrollbar-darkshadow-color: #F3EDF8
+}
+a:active {  font-size: 12px; color: #FF0000}
+a:hover {  font-size: 12px; color: #FF6600; text-decoration: none}
+a:link {  font-size: 12px; color: #6633CC;}
+a:visited {  font-size: 12px;}
+.bgpic {  background-image:      url(../image/bg.jpg); background-attachment: fixed; background-repeat: no-repeat; background-position: left top}
+.text9pt {  font-size: 12px; color: #333366; line-height: 16px}
+.text_r {  font-size: 12px; color: #CC6600; line-height: 16px}
+.text_top {  font-size: 12px; line-height: 17px; color: #CC6600}
+.text_company {  font-size: 12px; line-height: 17px; color: #666666}
+.data_font {  font-size: 12px; color: #993300; border: 1px #BFBEF1 solid}
+.button {  font-size: 12px; background-color: #FCF8FF; padding-top: 3px; border: 1px #663366 solid; color: #663333; clip:   rect(   ); cursor: hand}
+.input_box { font-size: 12px; background-color: #FCF8FF; border: 1px #CC6600 solid}
+.layer_border {  font-size: 12px; border: #666699; border-style: solid; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; background-color: #CCCCFF}
+.sublayer {  font-size: 12px; padding-top: 1px; border: solid; border-width: 1px 0px 1px 1px; border-color: #666699 black #666699 #666699; background-color: #FFFF99}
+.noleftborder {  font-size: 12px; border-color: #666699 #666699 black black; border-style: solid; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 0px; border-left-width: 0px; background-color: #FFFF99}
+.notopborder {  font-size: 12px; border-color: black #666699 #666699; border-style: solid; border-top-width: 0px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; background-color: #FFFF99}
+.noleftborder2 {  font-size: 12px; background-color: #FFFF99; border-color: #666699 #666699 #666699 black; border-style: solid; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 0px}

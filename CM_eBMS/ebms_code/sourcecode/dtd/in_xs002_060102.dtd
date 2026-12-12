@@ -1,0 +1,19 @@
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!ELEMENT clientsystem ANY>
+<!ATTLIST clientsystem
+				user_name				CDATA   #REQUIRED
+				password				CDATA   #REQUIRED
+				system_id				CDATA   #REQUIRED
+				>
+
+<!ELEMENT clienttrade EMPTY>
+<!ATTLIST clienttrade
+				bak_mac_sn			CDATA   #IMPLIED
+				lend_type	      CDATA   #IMPLIED
+				explain		      CDATA   #IMPLIED
+				out_date				CDATA   #IMPLIED
+				back_date	      CDATA   #IMPLIED
+				deposit		      CDATA   #IMPLIED
+				debit_man				CDATA   #IMPLIED
+				agree_man	      CDATA   #IMPLIED
+				>			                            

@@ -1,0 +1,22 @@
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!ELEMENT clientsystem ANY>
+<!ATTLIST clientsystem
+		user_name			CDATA	#REQUIRED
+		password				CDATA	#REQUIRED
+		system_id				CDATA	#REQUIRED>
+
+<!ELEMENT clienttrade EMPTY>
+<!ATTLIST clienttrade
+	sn 					CDATA	#IMPLIED
+	return_goods_count	CDATA	#IMPLIED
+	memo 				CDATA	#IMPLIED	
+	>
+
+<!ELEMENT clientheadtrade EMPTY>
+<!ATTLIST clientheadtrade
+	sn				CDATA	#IMPLIED
+	pers_userid		CDATA	#IMPLIED
+	jzsj				CDATA	#IMPLIED
+	lrsj				CDATA	#IMPLIED
+	jydd				CDATA	#IMPLIED
+	>

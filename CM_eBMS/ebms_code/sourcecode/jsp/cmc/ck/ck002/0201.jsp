@@ -1,0 +1,78 @@
+<%--
+  Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+--%>
+<!-- 
+Function：	
+Designed：	深圳润迅信息技术有限公司eBMS项目组
+Parameter：	无
+Author：		李富雄
+Updated：		
+Date：			2001-03-28
+-->
+
+<%@ page language="java" contentType="text/html; charset=gb2312" %>
+<%@ 
+		page import="
+						java.io.*,
+						javax.servlet.*,
+						java.util.*,
+						javax.servlet.http.*,
+						client.cm.ebms.cmc.share.*
+						"	
+%>
+
+<%
+ if (!LoginCheck.isTruely(request,response))  return;
+%>
+
+
+<script language="javascript" src="../../../quickey.js"></script>
+<script language="javascript" src="../../../enter.js"></script>
+<script language="javascript" src="../../../buttonshare.js"></script>
+<script language="javascript" src="../../../CheckAll.js"></script>
+
+<html>
+<head>
+<title>Untitled Document</title>
+<meta http-equiv="Content-Type" content="text/html; charset=gb2312">
+<link rel="stylesheet" href="../../../ebms.css">
+</head>
+
+<body topmargin="0" leftmargin="0" bgcolor="#FFFFFF" marginwidth="0" marginheight="0" onload="foc()">
+  
+<table width="400" border="0" cellspacing="0" cellpadding="0" align="center">
+  <tr align="center" valign="middle">
+      
+    <td> 
+      <p><b class="pt11"><font color="#0000FF">调 拨 单 确 认</font></b> </p>
+      <form name="form1" method="post" action="">
+        <table width="300" border="0" cellspacing="0" cellpadding="0" bgcolor="#000099" align="center">
+          <tr> 
+            <td height="50"> 
+              <table width="100%" border="0" cellspacing="1" cellpadding="1" align="center">
+                <tr> 
+                  <td bgcolor="#FFFFFF" class="pt9" align="right" height="48" width="45%">调拨单编号：</td>
+                  <td bgcolor="#FFFFFF" class="pt9" align="center" height="48" width="55%"> 
+                    <input type="text" name="sto_no" size="20" onFocus="next(this)" class="pt9">
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+        <br>
+          <input type="button" name="b_next" value="下一步(F4)"  OnFocus=clickbutton(this) OnClick=submitform("0202.jsp") class="pt11">
+	      <input type="button" name="b_back" value="返回(Alt+R)"  OnFocus=clickbutton(this) OnClick=href("index.jsp") class="pt11">
+        <br>
+      </form>
+   </td>
+ </tr>
+</table>
+</body></html>
+<%
+	SystemOprate SystemOprate_Tmp1=new SystemOprate(request,session);
+	SystemOprate_Tmp1.setXiTongValue(SystemOprate_Tmp1.getXiTongValue());
+	SystemOprate_Tmp1.ResetSystemParameter();
+	SplitDisplay SplitDisplay_tmp1 = new SplitDisplay (request, response);
+	SplitDisplay_tmp1.ClearSession();
+%>

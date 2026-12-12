@@ -1,0 +1,18 @@
+LICENSE
+
+Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+
+本仓库为历史源代码归档，仅用于内部技术检索、审计与研究。
+原作者及权利持有人未授予任何开源许可证，未授予复制、修改、分发或商业使用的权利。
+
+源码文件头版权声明 / Source file headers:
+All source files in this archive carry the exact notice:
+Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+
+Comment syntax follows file type: Java / JS / CSS use `/* */`, JSP / INC use `<%-- --%>`,
+XML / DTD / HTML use `<!-- -->`, SQL uses `--`, shell uses `#`, INI uses `;`.
+Historical 2000 / 2001 / 2002 declarations were unified into this single line in 2026-11-19.
+These notices assert ownership only and grant no license.
+
+This repository is an archival snapshot of historical source code.
+No open-source license is granted. All rights reserved by the original copyright holders.
