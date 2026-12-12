@@ -1,0 +1,2 @@
+gcc -Wall -fPIC -o dllfunc.o  -c dllfunc.c
+gcc -shared -o libsmmid.so  dllfunc.o

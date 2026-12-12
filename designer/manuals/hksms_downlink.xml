@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!-- CM_MLogic - China Motion middleware archive (1992-2004) -->
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!-- Archived source code. No open-source license is granted. -->
+<!-- See LICENSE and NOTICE for details. -->
+<SocketSource>
+	<Update>2002-10-22 11:10:00</Update>
+	<VSP_ID>hksms</VSP_ID>
+	<ServicePort>5006</ServicePort>
+	<Client IP="192.168.117.32" SecretKey="cmims123"/>
+</SocketSource>
+

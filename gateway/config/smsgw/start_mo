@@ -1,0 +1,5 @@
+killall -9 sms-mo
+sleep 1
+nohup sms-mo 6 1>/dev/null 2>/dev/null &
+nohup sms-mo 7 1>/dev/null 2>/dev/null &
+echo "You have started sms-mo "

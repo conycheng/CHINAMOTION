@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!-- CM_MLogic - China Motion middleware archive (1992-2004) -->
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!-- Archived source code. No open-source license is granted. -->
+<!-- See LICENSE and NOTICE for details. -->
+<Server>
+  <!--
+      Setting message timeout and retry times in queue IN
+  --> 
+  <MessageQueue Id="submit">
+    <TimeoutSeconds>3600</TimeoutSeconds>
+    <RetryTimes>3</RetryTimes>
+  </MessageQueue>
+  <!--
+      Setting message timeout and retry times in queue OUT 
+  --> 
+  <MessageQueue Id="deliver">
+    <TimeoutSeconds>3600</TimeoutSeconds>
+    <RetryTimes>3</RetryTimes>
+  </MessageQueue>
+
+   <!--
+	Setting the Max time for waiting a reply message
+	from client.
+   -->
+  <MessageSource>
+    <TimeoutSeconds>5</TimeoutSeconds>
+  </MessageSource>
+
+  <Message>
+    <!--
+	Message content length longer than this must be splitted.
+    -->
+    <MaxContentLength>140</MaxContentLength>
+  </Message>
+
+  <!--
+	Cleaner parameters for housekeeping jobs
+   -->
+  <MessageClean>
+    <!-- Seconds interval between two operation -->
+    <Interval>30</Interval>
+
+    <!-- Time(second) before message should be moved -->
+    <Timeout>43200</Timeout>
+  </MessageClean>
+</Server>

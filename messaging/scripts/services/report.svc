@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="ISO8859-1" standalone="no"?> 
+<!-- CM_MLogic - China Motion middleware archive (1992-2004) -->
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!-- Archived source code. No open-source license is granted. -->
+<!-- See LICENSE and NOTICE for details. -->
+<!DOCTYPE smpxml SYSTEM "smpxml.dtd">
+
+<smpxml>
+	<description>
+		<Introduction>½ÓÊÕÉÏÐÐ×´Ì¬°ü£¨Billing£©</Introduction>
+		<VSP_ID>devp</VSP_ID>
+		<Service_Id>YXZB</Service_Id>
+		<Fee_User_Type>0</Fee_User_Type>
+		<Fee_Type>02</Fee_Type>
+		<Fee_Code>50</Fee_Code>
+	</description>
+	<smp name="ztmo">
+	
+	   <recvmsg>
+			<command name="{Report}"/>
+	   </recvmsg>
+	   	   
+	   <log msg="MSGSEQ: @MSGSEQ" />
+	   <log msg="MESSAGE_STATE: @MESSAGE_STATE" />	
+	   <log msg="ERROR_CODE: @ERROR_CODE" />	
+			   	   
+	   <ds label="cmis" dbname="devp" usr="editor" passwd="<REDACTED:DB_PASSWORD>">
+	       <onDBError>
+	          <log msg="Can't connect to database dbcmis"/>
+	          <sleep period="1000000"/>
+	          <exit/>
+	       </onDBError>
+	       <onError>
+	          <log msg="error occured when connect to database"/>
+       	      <sleep period="1000000"/>
+	          <exit/>
+              </onError>
+	   </ds>
+   
+	</smp>
+</smpxml>

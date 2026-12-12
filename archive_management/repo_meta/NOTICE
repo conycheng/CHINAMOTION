@@ -1,0 +1,28 @@
+CM_MLogic 版权声明 / Copyright Notice
+=====================================
+
+Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+
+1. 权利归属
+   - 本仓库（CM_MLogic，短消息/彩信中间件）的归档版权声明统一为
+     Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+   - 不授予开源许可证，仅保留原始源码用于内部检索、审计与研究。
+
+2. 源码版权头
+   - 非第三方文本源码文件（C/C++/Java/Pro*C/Shell/SQL/XML/INI/BAT 等）
+     统一带有上述版权行；2026-11-21 共处理 1,134 个文件（新增 967，规范 167）。
+   - 版权头为纯 ASCII，按文件原有换行风格（LF / CRLF）插入；
+     UTF-8 BOM、shell shebang、XML 声明之后插入，其余原始字节不变。
+   - 可用 `python3 scripts/add_copyright.py --check` 复核；脚本幂等，重复运行无改动。
+
+3. 第三方组件
+   - `mini-gw/rtp-1.5.0/` 保留 Vovida Networks 原始声明；
+   - `*/xmlparser/` 保留 Apache Software Foundation / IBM 原始声明；
+   - `libxml-2.x/`、`libxml2.Linux.i686/`、`TinyXML/`、`contrib/yarrow/`、
+     `contrib/libcext*` 等保留各自原始声明。
+   - 这些目录未添加 China Motion 版权头；原始声明不因归档整理而转移权利。
+
+4. 归档说明
+   - 本仓库不是可构建工程，编译产物、运行库、日志、历史发布包与重复文件
+     已于 2026-11-21 隔离到仓库外，详见 `00_doc/整理记录.md`。
+   - 配置型口令已做行级脱敏（78 处），清单见 `00_doc/凭据脱敏清单.md`；规则见 SECURITY.md。

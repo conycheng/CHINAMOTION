@@ -1,0 +1,1 @@
+cc -o $1 $1.c  smsora.o  -ggdb -L/home/oracle/lib/ -lclntsh -lpthread -ldl -lm libsms.a

@@ -1,0 +1,2 @@
+g++ -w -fPIC -o multilevel.o -c multilevel.c 
+g++ -shared -o libmultilevel.so multilevel.o

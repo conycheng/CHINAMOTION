@@ -1,0 +1,18 @@
+alter table smscdr modify
+ (src_no varchar2(21),
+  dst_no varchar2(21),
+  smc_id varchar2(32)
+ );
+
+alter procedure build_cdr compile;
+alter procedure GenList compile;
+---
+alter table settle_month modify
+ (fee_user varchar2(21));
+
+alter table settle_piece modify
+ (fee_user varchar2(21));
+
+
+alter procedure sp_bms_query_fee compile;
+alter procedure sp_cdr_query compile;

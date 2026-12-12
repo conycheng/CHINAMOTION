@@ -1,0 +1,8 @@
+select * from smcid_list
+select * from service_list
+select * from servicepack_list
+select * from packet_detail
+select * from message_mt order by 1 desc
+select * from message_mo order by 1 desc
+select * from customer_orders
+select * from errmsg order by 1 desc

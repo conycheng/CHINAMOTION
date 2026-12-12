@@ -1,0 +1,88 @@
+#=====================================================
+#
+# Make include file for Short Message Gateway
+#
+#=====================================================
+
+include ${SMGROOT}/Make.proc
+
+PLATFORM = LINUX
+#PLATFORM = SOLARIS
+PREFIX = /usr/local
+CC = gcc
+CXX = g++
+
+######################################
+# General Utilities
+######################################
+
+MKDIR = mkdir
+CP = cp
+RM = rm
+MV = mv
+AR = ar rc
+TAR = tar -cvf
+GZIP = gzip
+RANLIB = ranlib
+CHOWN = chown -R
+
+#####################################
+# Installation Tools
+#####################################
+
+INSTALL = .././install-sh
+INSTALL_DATA = ${INSTALL} -c -m 644
+INSTALL_BIN = ${INSTALL} -c -m 755
+INSTALL_DIR = ${INSTALL} -d -m 755
+
+################################################
+# Installation options
+################################################
+
+USER = smg 
+GROUP = sms
+
+SBINDIR = ${PREFIX}/sbin
+LIBDIR = ${PREFIX}/lib
+CONFDIR = /etc/smg/conf
+
+RELEASE_DIR = ../smgfe-1.0-bin
+
+################################################
+# Compilation required parameters
+################################################
+
+ORALIB_DIR = ${ORACLE_HOME}/lib
+SMGLIB_DIR = ${SMGROOT}/lib
+
+LIB_DIR = -L${SMGLIB_DIR} -L${ORALIB_DIR}
+HEADER_DIR = ${SMGROOT}/include
+
+
+XERCESC_LIB = libxerces-c1_7_0.so
+COMMON_LIB = libcommon.a
+DB_LIB = libdbaccess.a
+UTIL_LIB = libutil.a
+
+################# LIB RULES ##################################
+#LIBS = -lcommon  -ldbaccess ${PROLDLIBS} -lxerces-c
+
+ifeq (${PLATFORM}, SOLARIS)
+#LIBS = -lsocket -lnsl -lcommon  -ldbaccess -lxerces-c -lutil
+  LIBS = -lsocket -lnsl -lcommon  -ldbaccess -lxerces-c -lutil -lpthread
+endif
+
+ifeq (${PLATFORM}, LINUX)
+  LIBS = -lcommon  -ldbaccess -lxerces-c -lutil
+endif
+
+############################# SUFFIX RULES ####################
+.SUFFIXES:
+.SUFFIXES: .cpp .c .o
+
+.cpp.o:
+	${CXX} ${CXXFLAGS} -c $*.cpp
+
+.c.o:
+	${CC} ${CFLAGS} -c $*.c
+

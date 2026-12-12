@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="ISO8859-1" standalone="no"?> 
+<!-- CM_MLogic - China Motion middleware archive (1992-2004) -->
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!-- Archived source code. No open-source license is granted. -->
+<!-- See LICENSE and NOTICE for details. -->
+<!DOCTYPE smpxml SYSTEM "smpxml.dtd">
+
+<smpxml>
+    <description>
+	<Introduction>echo</Introduction>
+	<VSP_ID>cmims</VSP_ID>
+	<Service_Id>3</Service_Id>
+	<Fee_User_Type>6</Fee_User_Type>
+	<Fee_Type>7</Fee_Type>
+	<Fee_Code>8</Fee_Code>
+    </description>		
+	
+    <smp name="cancel">
+    	<var name="msg"  type="STRING" value=""/>
+    	<var name="content"  type="STRING" value=""/>
+    	<assign name="SERVICE_NUM" value="09580" />		
+     
+    	<recvmsg>
+        	<command name="ping" separator="*"/>
+        	<inputparam name="msg" type="STRING"/>
+        </recvmsg>
+        <log msg ="ÊÕµ½£º @MSGCONTENT"/>
+        <algorithm express="@content = '¸Õ²ÅÄã·¢ËÍÐÅÏ¢:' + @MSGCONTENT"/>
+        
+        <assign name="@REGISTERED_DELIVERY" value="1" />
+        <assign name="@MSGSEQ" value="@CURSECOND" />
+    	<sendmsg sendto="@ORGIMOBILE" content="@content" decode="FALSE"/>
+    	
+        <log msg ="·¢ËÍ£º @content"/>
+    </smp>
+</smpxml>
+
+

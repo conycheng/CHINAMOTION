@@ -1,0 +1,41 @@
+#
+# Change History
+#
+# Linux, 2003/03/21
+##############################################
+
+1. 2003/03/21
+
+ 增加调用SP读取上行信息的接入号码参数长度。
+ >> db_access.h:
+	#define LONGLEN 1200
+
+2. 2003/05/22
+ 在应答、用户收条消息中增加返回VSP序列号属性
+ >> db
+	db_access.h
+	db_access.pc
+ >> common
+	MessageDAO.h
+	MessageDAOOracle.h
+	MessageDAOOralce.cpp
+ >> vsptmon
+	MessageProducer.cpp
+
+3. 2003/05/22
+ 增加无路由消息日志功能
+ >> common
+	RouteLogger.h
+	RouteLogger.cpp
+ >> vspomon
+	MessageRouter.cpp
+
+4. 2003/05/22
+ 合并固网和移动短信的上行处理，通过Ifencode标志区分内容字段
+ 是否经过编码，兼容两种格式。
+ >> vsptmon
+	MessageProducer.cpp
+
+5. 2003/06/04
+  将属性为octet和octets的属性的数据类型由原来的char改为unsigned char。
+

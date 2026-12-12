@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="ISO8859-1" standalone="no"?> 
+<!-- CM_MLogic - China Motion middleware archive (1992-2004) -->
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!-- Archived source code. No open-source license is granted. -->
+<!-- See LICENSE and NOTICE for details. -->
+<!DOCTYPE smpxml SYSTEM "smpxml.dtd">
+
+<smpxml>
+	<description>
+		<Introduction>²âÊÔ¹ÌÍø¶ÌÐÅ</Introduction>
+		<VSP_ID>cmims</VSP_ID>
+		<Service_Id>YXYW</Service_Id>
+		<Fee_User_Type>0</Fee_User_Type>
+		<Fee_Type>01</Fee_Type>
+		<Fee_Code>0</Fee_Code>
+	</description>
+	<smp name="test-fixed">
+	   <var name="content" 	type="STRING" value=""/>
+	   	
+	   <recvmsg>
+			<command name="{Fixed_Subscribe}"/>	          		
+	   </recvmsg>
+	    
+	   <if condition="@FIXED_SUBSCRIBE_TYPE == 2">
+	   		<onTrue>
+	   			<assign name="@FIXED_OPERATION_CODE" value="HEX(8083)"/>
+	   			<assign name="@FIXED_MESSAGE_STYLE" value="3"/>
+	   			<algorithm express=" @content = 'title'+ 'BIN(0xff)' +'message' "/> 	   
+	   			<sendmsg sendto="2189341" content="@content" decode="FALSE"/>    	   
+	   		</onTrue>
+	   		<onFalse>
+	   			<log msg="if:onFalse"/>
+	   		</onFalse>	   		
+	   </if>
+	   
+	</smp>
+</smpxml>

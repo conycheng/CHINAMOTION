@@ -1,0 +1,15 @@
+LICENSE
+
+Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+
+本仓库为 China Motion IT Ltd.（润迅）中间件系统的历史源代码归档，
+仅用于内部技术检索、审计与研究。原作者及权利持有人未授予任何开源许可证，
+未授予复制、修改、分发或商业使用的权利。
+
+This repository is an archival snapshot of historical source code.
+Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+No open-source license is granted; all rights are reserved by the original
+copyright holders.
+
+第三方组件（Vovida Networks / Apache Software Foundation / IBM / libxml2 /
+Lee Thomason 等）的原始版权声明随原文件保留，不受本声明影响，详见 NOTICE。

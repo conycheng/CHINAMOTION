@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="ISO8859-1" standalone="no"?> 
+<!-- CM_MLogic - China Motion middleware archive (1992-2004) -->
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!-- Archived source code. No open-source license is granted. -->
+<!-- See LICENSE and NOTICE for details. -->
+<!DOCTYPE smpxml SYSTEM "smpxml.dtd">
+
+<smpxml>
+	<description>
+		<Introduction>dll²âÊÔ</Introduction>
+		<VSP_ID>cmims</VSP_ID>
+		<Service_Id>A00</Service_Id>
+		<Fee_User_Type>0</Fee_User_Type>
+		<Fee_Type>01</Fee_Type>
+		<Fee_Code>0</Fee_Code>
+	</description>
+	<smp name="send-any-where">
+	    <var name="src" type="STRING" value=""/>
+	                			
+	                			
+	    <recvmsg command="dt" separator="*">
+	    	<field name="dig" type="INT"/>
+	    </recvmsg>
+	    
+		<dlllib label="tcplib" library="/home/devp/smmid/extmod/libdllfunc.so"/>
+		<log msg=" @MSGCONTENT"/>
+		<log msg=" @dig"/>
+		<dllcall use="tcplib" function="sm_int2string">
+			<parameter type="INT" direct="INPUT" value="@dig"/>
+			<parameter type="STRING" direct="OUTPUT" value="@src"/>
+			<onError>
+				<log msg="onError: change error"/>				
+				<exit/>
+			</onError>
+		</dllcall>		
+			         
+		<assign name="@DATA_TYPE" value="0"/>
+		<assign name="@DATA_ENCODE" value="2"/>
+		<assign name="@SERVICE_ID" value="cmims"/>
+		<assign name="@FEE_TYPE" value="01"/>
+		<assign name="@FEE_CODE" value="000000"/>
+		<assign name="@MOT_FLAG" value="3"/>		
+		<assign name="@SERVICE_NUM" value="09580"/>
+		<log msg="src = @src"/>	
+		<sendmsg sendto="@ORGIMOBILE" content="@src" decode="FALSE">
+			<onError>
+				<log msg="onError: ·¢ËÍ¶ÌÐÅÊ§°Ü"/>
+				<exit/>
+			</onError>
+		</sendmsg>
+		                                   
+		<log msg="·¢ËÍ³É¹¦"/>
+	     
+	</smp>
+</smpxml>

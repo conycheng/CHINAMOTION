@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="ISO8859-1" standalone="no"?> 
+<!-- CM_MLogic - China Motion middleware archive (1992-2004) -->
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!-- Archived source code. No open-source license is granted. -->
+<!-- See LICENSE and NOTICE for details. -->
+<!DOCTYPE smpxml SYSTEM "smpxml2.dtd">
+
+<smpxml>
+	<description>
+		<Introduction>BBQ</Introduction>
+		<VSP_ID>cmims</VSP_ID>
+		<Service_Id>3</Service_Id>
+		<Fee_User_Type>0</Fee_User_Type>
+		<Fee_Type>05</Fee_Type>
+		<Fee_Code>8</Fee_Code>
+	</description>
+	
+	<smp name="ZQ">
+		<var name="opr" type="STRING" value=""/>
+		<var name="HKIP" type="STRING" value="192.168.236.42"/>
+		<var name="PORT" type="INT" value="2808"/>
+		<var name="HKG"   type="STRING" value="HKG"/>
+		<var name="HKMSG" type="STRING" value=""/>
+		<var name="ID" 	 type="STRING" value=""/>
+		<var name="len"  type="INT"  value="0"/>
+		
+		<recvmsg command="ZQ" separator=" ">
+			<field name="oprType" type="STRING"/>
+			<onError>
+				<log msg="½ÓÊÕ´íÎó£¬ÍË³ö"/>
+				<exit/>
+			</onError>			
+		</recvmsg>
+		<log msg="ÊÕµ½¶ÌÐÅ: @MSGCONTENT"/>
+		
+  		<dlllib label="smlib" library="/home/devp/smmid/extmod/libsmmid.so"/>
+  		
+  		<dllcall use="smlib" function="sm_strlen">
+			<parameter type="STRING" direct="INPUT"  value="@oprType"/>
+			<parameter type="INT" 	 direct="OUTPUT" value="@len"/>
+			<onError>
+				<log msg="onError: get String Length : @oprType : @len "/>
+				<exit/>
+			</onError>
+		</dllcall>
+
+		
+		<ds label="db" dbname="dbcmis" usr="editor" passwd="<REDACTED:DB_PASSWORD>">
+			<onError>
+				<log msg="²»ÄÜÁ¬½Óµ½Êý¾Ý¿âdbcmis"/>
+				<exit/>
+			</onError>
+			<onDBError>
+				<log msg="²»ÄÜÁ¬½Óµ½Êý¾Ý¿âdbcmis"/>
+				<exit/>
+			</onDBError>
+		</ds>			
+		
+		<if label="judgeLen" condition="@len&gt;=3">
+			<onTrue>
+				<dllcall use="smlib" function="sm_substr">
+					<parameter type="STRING" direct="INPUT"  value="@oprType"/>
+					<parameter type="INT"    direct="INPUT"  value="0"/>
+					<parameter type="INT" 	 direct="INPUT"  value="3"/>
+					<parameter type="STRING" direct="OUTPUT" value="@opr"/>
+					<onError>
+						<log msg="onError: ·Ö¸î×Ö·û´®Ê§°Ü£¬ÊµÔÚ²»ÖªµÀ¸ÉÐ©Ê²Ã´ÁË£¬»Ø¼Ò°É"/>
+						<exit/>
+					</onError>
+				</dllcall>
+				<log msg="opr: @opr"/>
+				<log msg="HKG: @HKG"/>
+				<if label="judgeOpr" condition="@opr==@HKG">
+					<onTrue>
+						<log msg="²»ÊÇÒÔHKG´òÍ·µÄ£¬Ð´socket"/>
+						<dllcall use="smlib" function="sm_connect">
+							<parameter type="STRING" direct="INPUT" value="@HKIP"/>
+							<parameter type="INT" direct="INPUT" value="@PORT"/>
+							<onError>
+								<log msg="ºÜÃ÷ÏÔ£¬Ïã¸ÛÌ«Ô¶£¬Á¬½Ó²»µ½"/>
+								<exit/>
+							</onError>
+						</dllcall>
+							
+						<log msg="Á¬½ÓHK³É¹¦"/>
+		
+						<assign name="@SERVICE_NUM" value="@DESTMOBILE"/>
+						<dllcall use="smlib" function="sm_sendbbq">
+							<parameter type="STRING" direct="INPUT" value="05G"/>
+							<parameter type="STRING" direct="INPUT" value="@ORGIMOBILE"/>
+							<parameter type="STRING" direct="INPUT" value="@SERVICE_NUM"/>
+							<parameter type="STRING" direct="INPUT" value="@MSGCONTENT"/>
+							<parameter type="STRING" direct="OUTPUT" value="@HKMSG"/>
+							<onError>
+					        	<log msg="·¢ËÍHK BBQ Ê§°Ü"/>
+					        	<dllcall use="smlib" function="sm_close" />
+							</onError>
+						</dllcall>
+						<log msg="·¢ËÍµ½HK³É¹¦£¬ÄÚÈÝ: @HKMSG"/>				
+					</onTrue>
+					<onFalse>
+					    <log msg="×¼±¸InsertÊý¾Ý"/>
+						<log msg="CMD: @CMD"/>
+						<log msg="MSGCONTENT: @MSGCONTENT"/>
+						<log msg="ORGIMOBILE: @ORGIMOBILE"/>
+						
+						<sql use="db" execsql="SELECT seq_infoid.nextval @ID FROM DUAL">
+							<onError>
+								<log msg="getMaxID Error,ÏµÍ³´íÎó"/>
+								<exit/>
+							</onError>
+							<onDBError>
+								<log msg="getMaxID DBError,Êý¾Ý¿â´íÎó"/>
+								<exit/>
+							</onDBError>
+						</sql>
+						<log msg="ID: @ID"/>
+						
+						<sql use="db" execsql="INSERT INTO M_MOINFO (INFO_ID,SERVICE_TYPE,CONTENT,SOURCE_NO,DEST_NO,DUE_FLAG,OPR_DATE) VALUES (@ID,@CMD,@MSGCONTENT,@ORGIMOBILE,@ORGIMOBILE,'N',SYSDATE)">
+							<onError>
+								<log msg="INSERTÊý¾ÝÊ§°Ü,ÏµÍ³´íÎó"/>
+								<exit/>
+							</onError>
+							<onDBError>
+								<log msg="INSERTÊý¾ÝÊ§°Ü,Êý¾Ý¿â´íÎó"/>
+								<exit/>
+							</onDBError>
+						</sql>		
+						<log msg="Insert³É¹¦"/>
+					</onFalse>
+				</if>		
+			</onTrue>
+			<onFalse>
+			    <log msg="×¼±¸InsertÊý¾Ý"/>
+				<log msg="CMD: @CMD"/>
+				<log msg="MSGCONTENT: @MSGCONTENT"/>
+				<log msg="ORGIMOBILE: @ORGIMOBILE"/>
+				
+				<sql use="db" execsql="SELECT seq_infoid.nextval @ID FROM DUAL">
+					<onError>
+						<log msg="getMaxID Error,ÏµÍ³´íÎó"/>
+						<exit/>
+					</onError>
+					<onDBError>
+						<log msg="getMaxID DBError,Êý¾Ý¿â´íÎó"/>
+						<exit/>
+					</onDBError>
+				</sql>
+				<log msg="ID: @ID"/>
+				
+				<sql use="db" execsql="INSERT INTO M_MOINFO (INFO_ID,SERVICE_TYPE,CONTENT,SOURCE_NO,DEST_NO,DUE_FLAG,OPR_DATE) VALUES (@ID,@CMD,@MSGCONTENT,@ORGIMOBILE,@ORGIMOBILE,'N',SYSDATE)">
+					<onError>
+						<log msg="INSERTÊý¾ÝÊ§°Ü,ÏµÍ³´íÎó"/>
+						<exit/>
+					</onError>
+					<onDBError>
+						<log msg="INSERTÊý¾ÝÊ§°Ü,Êý¾Ý¿â´íÎó"/>
+						<exit/>
+					</onDBError>
+				</sql>		
+				<log msg="Insert³É¹¦,¹þ¹þ"/>
+			</onFalse>
+		</if>		
+				
+	</smp>
+</smpxml>

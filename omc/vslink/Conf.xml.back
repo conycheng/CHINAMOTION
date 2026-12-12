@@ -1,0 +1,20 @@
+<?xml version="1.0" standalone="no" ?>
+<ServConf>
+	<!-- 配置 -->
+<!-- 上行通道 -->
+	<UpPath Host=192.168.119.54 Port=5001/>
+<!-- 下行通道 -->
+<!-- Host=下行通道的主机地址 Port=对应的端口号 -->
+	<DownPath Host=192.168.119.54 Port=5000/>
+<!-- 通信管道 -->
+        <PIPE ToSCP="/var/gw_to_smmid_pipe" FromSCP="/var/smmid_to_gw_pipe" />
+<!-- 重连时间 0.2 分钟 -->
+	<ReConnect rTime = 10 />
+<!-- Test Up Channel -->
+	<!-- status :	A -- active
+					D -- deactive 
+					-->
+	<Test Host=127.0.0.1 Port = 30326 Status = "DA"/>
+<!-- Test Down Channel -->
+	<Echo Host=127.0.0.1 Port = 20034 Status = "DA"/>
+</ServConf>

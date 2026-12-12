@@ -1,0 +1,93 @@
+#!/bin/bash
+if [ $1 ]
+then 
+    echo  'You will kill the "'$1'" process !'
+    echo 'Please enter any key to continue, or Ctrl+c to stop the process !'
+    read
+    case $1 in
+    cmims)
+        vsptmon shutdown cmims
+        vspomon shutdown cmims
+        echo 'Look,the "CMIMS.xml" process was kill done!'
+        echo
+        ps -ef|grep cmims.xml
+        ;;
+    tqyb)
+        vsptmon shutdown tqyb
+        vspomon shutdown tqyb
+        echo 'Look,the "TQYB.xml" process was kill done !'
+        echo
+        ps -ef|grep tqyb.xml
+        ;;
+    devp)
+        vsptmon shutdown devp
+        vspomon shutdown devp
+        echo 'Look,the "DEVP.xml" process was kill done !'
+        echo
+        ps -ef|grep devp.xml
+		;;
+   yhsms)
+  		vsptmon shutdown yhsms
+  		vspomon shutdown yhsms
+  		echo 'Look,the "YHSMS.xml" process was kill done !'
+  		echo
+  		ps -ef|grep yhsms.xml
+  		;;
+  vsposch)
+  	    vsposch shutdown
+  		echo 'Look,the "vsposch" process was kill done !'
+  		echo
+  		ps -ef|grep vsposch
+  		;;
+  cleaner) 
+  		cleaner shutdown 0 
+  		echo 'Look,the "cleaner" process was kill done !'
+  		echo
+  		ps -ef|grep cleaner
+  		;;
+	smg)
+ 		killall -15 task_timer
+ 		killall -15 sms-mt
+ 		killall -15 sms-mo
+		killall -15 sms-mt-smgp
+		killall -15 sms-mo-smgp
+ 		echo 'Look,the "sms-mo,sms-mt,sms-mt-smgp,sms-mo-smgp,task_timer" process was kill done!'
+ 		echo
+ 		ps -ef|grep sms-;ps -ef|grep task_timer
+ 		;;
+	all)
+ 		vsptmon shutdown cmims
+ 		vspomon shutdown cmims
+ 		vsptmon shutdown tqyb
+ 		vspomon shutdown tqyb
+ 		vsptmon shutdown devp
+ 		vspomon shutdown devp
+ 		vsptmon shutdown yhsms
+ 		vspomon shutdown yhsms
+ 		vsposch shutdown
+ 		cleaner shutdown 0
+ 		killall -9 task_timer
+ 		killall -9 sms-mt
+ 		killall -9 sms-mo
+		killall -9 sms-mt-smgp
+		killall -9 sms-mo-smgp
+ 		echo "Please wait for the process to shutdown ....."
+ 		echo 'Look,All the process was kill done !'
+ 		echo
+ 		ps -ef|grep smg
+ 		;;
+	 *)
+	   	echo "The command is wrong !"
+ 		;;
+	esac
+else 
+    echo 'You must run as "killprocess option"'
+    echo 'option: cmims    //关闭cmims实例进程'
+	echo '        tqyb     //关闭tqyb实例进程'
+	echo '        devp     //关闭devp实例进程'
+	echo '        yhsms    //关闭yhsms实例进程'
+	echo '        vsposch  //关闭vsposch路由调度进程'
+	echo '        cleaner  //关闭cleaner清理进程'
+	echo '        smg      //关闭sms-mo,sms-mt网关上下行进程' 
+	echo '        all      //关闭以上所有进程'
+fi

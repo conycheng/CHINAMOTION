@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="ISO8859-1" standalone="no"?> 
+<!-- CM_MLogic - China Motion middleware archive (1992-2004) -->
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!-- Archived source code. No open-source license is granted. -->
+<!-- See LICENSE and NOTICE for details. -->
+<!DOCTYPE smpxml SYSTEM "smpxml.dtd">
+
+<smpxml>
+	<description>
+		<Introduction>BBQµÄÁíÍâÒ»ÖÖÐÎÊ½</Introduction>
+		<VSP_ID>cmims</VSP_ID>
+		<Service_Id>ZQ</Service_Id>
+		<Fee_User_Type>0</Fee_User_Type>
+		<Fee_Type>05</Fee_Type>
+		<Fee_Code>10</Fee_Code>
+	</description>
+	
+	<smp name="ZQ">
+		<var name="prompt" type="STRING" value="Òâ¼×20¡¢Î÷¼×21¡¢Ó¢³¬22¡¢µÂ¼×23¡¢·¨¼×24¡£°ïÖúÇë²¦95803322»òµÇÂ¼sms.cmmobile.com"/>
+		
+		<recvmsg>
+			<command name="ZQ" separator=" "/>
+			<onError>
+				<log msg="½ÓÊÕ´íÎó£¬ÍË³ö"/>
+				<exit/>
+			</onError>			
+		</recvmsg>
+		
+		<assign name="@DATA_TYPE" value="0"/>
+		<assign name="@DATA_ENCODE" value="2"/>
+		<assign name="@SERVICE_ID" value="ZQ"/>
+		<assign name="@FEE_TYPE" value="05"/>
+		<assign name="@FEE_CODE" value="10"/>
+
+		<sendmsg sendto="@ORGIMOBILE" content="@prompt" decode="FALSE">
+			<onError>
+				<log msg="onError: ·¢ËÍ¶ÌÐÅµ½@ORGIMOBILE Ê§°Ü"/>
+			</onError>
+		</sendmsg>
+	</smp>
+	
+	<smp name="A">
+		<var name="content" type="STRING" value="ZQ "/>
+		<var name="ID" 	 type="STRING" value=""/>
+		<var name="F"	type="STRING" value="F"/>
+		
+		<recvmsg>
+			<command name="20" separator=""/>
+			<onError>
+				<log msg="½ÓÊÕ´íÎó£¬ÍË³ö"/>
+				<exit/>
+			</onError>			
+		</recvmsg>
+		
+		<algorithm express="@content = @content + @MSGCONTENT + @F">
+			<onError>
+				<log msg="prefix: @content "/>
+			    <log msg="MSGCONTENT: @MSGCONTENT"/>
+			</onError>
+		</algorithm>
+
+		<ds label="db" dbname="dbcmis" usr="editor" passwd="<REDACTED:DB_PASSWORD>">
+			<onDBError>
+				<log msg="²»ÄÜÁ¬½Óµ½Êý¾Ý¿âdbcmis"/>
+				<exit/>
+			</onDBError>
+			<onError>
+				<log msg="²»ÄÜÁ¬½Óµ½Êý¾Ý¿âdbcmis"/>
+				<exit/>
+			</onError>
+		</ds>			
+				
+		<sql use="db" execsql="SELECT seq_infoid.nextval @ID FROM DUAL">
+			<onDBError>
+				<log msg="getMaxID DBError,Êý¾Ý¿â´íÎó"/>
+				<exit/>
+			</onDBError>
+			<onError>
+				<log msg="getMaxID Error,ÏµÍ³´íÎó"/>
+				<exit/>
+			</onError>
+		</sql>
+
+	    <log msg="×¼±¸InsertÊý¾Ý ID : @ID | MSGCONTENT: @MSGCONTENT | ORGIMOBILE: @ORGIMOBILE | content : @content"/>
+						
+		<sql use="db" execsql="INSERT INTO M_MOINFO (INFO_ID,SERVICE_TYPE,CONTENT,SOURCE_NO,DEST_NO,DUE_FLAG,OPR_DATE) VALUES (@ID,'ZQ',@content,@ORGIMOBILE,@ORGIMOBILE,'N',SYSDATE)">
+			<onDBError>
+				<log msg="INSERTÊý¾ÝÊ§°Ü,Êý¾Ý¿â´íÎó"/>
+				<exit/>
+			</onDBError>
+			<onError>
+				<log msg="INSERTÊý¾ÝÊ§°Ü,ÏµÍ³´íÎó"/>
+				<exit/>
+			</onError>
+		</sql>		
+		<log msg="Insert³É¹¦"/>
+
+	</smp>
+
+	<smp name="B">
+		<var name="content" type="STRING" value="ZQ "/>
+		<var name="ID" 	 type="STRING" value=""/>
+		<var name="F"	type="STRING" value="F"/>
+		
+		<recvmsg>
+			<command name="21" separator=""/>
+			<onError>
+				<log msg="½ÓÊÕ´íÎó£¬ÍË³ö"/>
+				<exit/>
+			</onError>			
+		</recvmsg>
+		
+		<algorithm express="@content = @content + @MSGCONTENT + @F">
+			<onError>
+				<log msg="prefix: @content "/>
+			    <log msg="MSGCONTENT: @MSGCONTENT"/>
+			</onError>
+		</algorithm>
+
+		<ds label="db" dbname="dbcmis" usr="editor" passwd="<REDACTED:DB_PASSWORD>">
+			<onDBError>
+				<log msg="²»ÄÜÁ¬½Óµ½Êý¾Ý¿âdbcmis"/>
+				<exit/>
+			</onDBError>
+			<onError>
+				<log msg="²»ÄÜÁ¬½Óµ½Êý¾Ý¿âdbcmis"/>
+				<exit/>
+			</onError>
+		</ds>			
+				
+		<sql use="db" execsql="SELECT seq_infoid.nextval @ID FROM DUAL">
+			<onDBError>
+				<log msg="getMaxID DBError,Êý¾Ý¿â´íÎó"/>
+				<exit/>
+			</onDBError>
+			<onError>
+				<log msg="getMaxID Error,ÏµÍ³´íÎó"/>
+				<exit/>
+			</onError>
+		</sql>
+
+	    <log msg="×¼±¸InsertÊý¾Ý ID : @ID | MSGCONTENT: @MSGCONTENT | ORGIMOBILE: @ORGIMOBILE | content : @content"/>
+						
+		<sql use="db" execsql="INSERT INTO M_MOINFO (INFO_ID,SERVICE_TYPE,CONTENT,SOURCE_NO,DEST_NO,DUE_FLAG,OPR_DATE) VALUES (@ID,'ZQ',@content,@ORGIMOBILE,@ORGIMOBILE,'N',SYSDATE)">
+			<onDBError>
+				<log msg="INSERTÊý¾ÝÊ§°Ü,Êý¾Ý¿â´íÎó"/>
+				<exit/>
+			</onDBError>
+			<onError>
+				<log msg="INSERTÊý¾ÝÊ§°Ü,ÏµÍ³´íÎó"/>
+				<exit/>
+			</onError>
+		</sql>		
+		<log msg="Insert³É¹¦"/>
+
+	</smp>
+
+	<smp name="C">
+		<var name="content" type="STRING" value="ZQ "/>
+		<var name="ID" 	 type="STRING" value=""/>
+		<var name="F"	type="STRING" value="F"/>
+		
+		<recvmsg>
+			<command name="22" separator=""/>
+			<onError>
+				<log msg="½ÓÊÕ´íÎó£¬ÍË³ö"/>
+				<exit/>
+			</onError>			
+		</recvmsg>
+		
+		<algorithm express="@content = @content + @MSGCONTENT + @F">
+			<onError>
+				<log msg="prefix: @content "/>
+			    <log msg="MSGCONTENT: @MSGCONTENT"/>
+			</onError>
+		</algorithm>
+
+		<ds label="db" dbname="dbcmis" usr="editor" passwd="<REDACTED:DB_PASSWORD>">
+			<onDBError>
+				<log msg="²»ÄÜÁ¬½Óµ½Êý¾Ý¿âdbcmis"/>
+				<exit/>
+			</onDBError>
+			<onError>
+				<log msg="²»ÄÜÁ¬½Óµ½Êý¾Ý¿âdbcmis"/>
+				<exit/>
+			</onError>
+		</ds>			
+				
+		<sql use="db" execsql="SELECT seq_infoid.nextval @ID FROM DUAL">
+			<onDBError>
+				<log msg="getMaxID DBError,Êý¾Ý¿â´íÎó"/>
+				<exit/>
+			</onDBError>
+			<onError>
+				<log msg="getMaxID Error,ÏµÍ³´íÎó"/>
+				<exit/>
+			</onError>
+		</sql>
+
+	    <log msg="×¼±¸InsertÊý¾Ý ID : @ID | MSGCONTENT: @MSGCONTENT | ORGIMOBILE: @ORGIMOBILE | content : @content"/>
+						
+		<sql use="db" execsql="INSERT INTO M_MOINFO (INFO_ID,SERVICE_TYPE,CONTENT,SOURCE_NO,DEST_NO,DUE_FLAG,OPR_DATE) VALUES (@ID,'ZQ',@content,@ORGIMOBILE,@ORGIMOBILE,'N',SYSDATE)">
+			<onDBError>
+				<log msg="INSERTÊý¾ÝÊ§°Ü,Êý¾Ý¿â´íÎó"/>
+				<exit/>
+			</onDBError>
+			<onError>
+				<log msg="INSERTÊý¾ÝÊ§°Ü,ÏµÍ³´íÎó"/>
+				<exit/>
+			</onError>
+		</sql>		
+		<log msg="Insert³É¹¦"/>
+
+	</smp>
+
+	<smp name="D">
+		<var name="content" type="STRING" value="ZQ "/>
+		<var name="ID" 	 type="STRING" value=""/>
+		<var name="F"	type="STRING" value="F"/>
+		
+		<recvmsg>
+			<command name="23" separator=""/>
+			<onError>
+				<log msg="½ÓÊÕ´íÎó£¬ÍË³ö"/>
+				<exit/>
+			</onError>			
+		</recvmsg>
+		
+		<algorithm express="@content = @content + @MSGCONTENT + @F">
+			<onError>
+				<log msg="prefix: @content "/>
+			    <log msg="MSGCONTENT: @MSGCONTENT"/>
+			</onError>
+		</algorithm>
+
+		<ds label="db" dbname="dbcmis" usr="editor" passwd="<REDACTED:DB_PASSWORD>">
+			<onDBError>
+				<log msg="²»ÄÜÁ¬½Óµ½Êý¾Ý¿âdbcmis"/>
+				<exit/>
+			</onDBError>
+			<onError>
+				<log msg="²»ÄÜÁ¬½Óµ½Êý¾Ý¿âdbcmis"/>
+				<exit/>
+			</onError>
+		</ds>			
+				
+		<sql use="db" execsql="SELECT seq_infoid.nextval @ID FROM DUAL">
+			<onDBError>
+				<log msg="getMaxID DBError,Êý¾Ý¿â´íÎó"/>
+				<exit/>
+			</onDBError>
+			<onError>
+				<log msg="getMaxID Error,ÏµÍ³´íÎó"/>
+				<exit/>
+			</onError>
+		</sql>
+
+	    <log msg="×¼±¸InsertÊý¾Ý ID : @ID | MSGCONTENT: @MSGCONTENT | ORGIMOBILE: @ORGIMOBILE | content : @content"/>
+						
+		<sql use="db" execsql="INSERT INTO M_MOINFO (INFO_ID,SERVICE_TYPE,CONTENT,SOURCE_NO,DEST_NO,DUE_FLAG,OPR_DATE) VALUES (@ID,'ZQ',@content,@ORGIMOBILE,@ORGIMOBILE,'N',SYSDATE)">
+			<onDBError>
+				<log msg="INSERTÊý¾ÝÊ§°Ü,Êý¾Ý¿â´íÎó"/>
+				<exit/>
+			</onDBError>
+			<onError>
+				<log msg="INSERTÊý¾ÝÊ§°Ü,ÏµÍ³´íÎó"/>
+				<exit/>
+			</onError>
+		</sql>		
+		<log msg="Insert³É¹¦"/>
+
+	</smp>
+
+	<smp name="E">
+		<var name="content" type="STRING" value="ZQ "/>
+		<var name="ID" 	 type="STRING" value=""/>		
+		<var name="F"	type="STRING" value="F"/>
+		
+		<recvmsg>
+			<command name="24" separator=""/>
+			<onError>
+				<log msg="½ÓÊÕ´íÎó£¬ÍË³ö"/>
+				<exit/>
+			</onError>			
+		</recvmsg>
+		
+		<algorithm express="@content = @content + @MSGCONTENT + @F">
+			<onError>
+				<log msg="prefix: @content "/>
+			    <log msg="MSGCONTENT: @MSGCONTENT"/>
+			</onError>
+		</algorithm>
+
+		<ds label="db" dbname="dbcmis" usr="editor" passwd="<REDACTED:DB_PASSWORD>">
+			<onDBError>
+				<log msg="²»ÄÜÁ¬½Óµ½Êý¾Ý¿âdbcmis"/>
+				<exit/>
+			</onDBError>
+			<onError>
+				<log msg="²»ÄÜÁ¬½Óµ½Êý¾Ý¿âdbcmis"/>
+				<exit/>
+			</onError>
+		</ds>			
+				
+		<sql use="db" execsql="SELECT seq_infoid.nextval @ID FROM DUAL">
+			<onDBError>
+				<log msg="getMaxID DBError,Êý¾Ý¿â´íÎó"/>
+				<exit/>
+			</onDBError>
+			<onError>
+				<log msg="getMaxID Error,ÏµÍ³´íÎó"/>
+				<exit/>
+			</onError>
+		</sql>
+
+	    <log msg="×¼±¸InsertÊý¾Ý ID : @ID | MSGCONTENT: @MSGCONTENT | ORGIMOBILE: @ORGIMOBILE | content : @content"/>
+						
+		<sql use="db" execsql="INSERT INTO M_MOINFO (INFO_ID,SERVICE_TYPE,CONTENT,SOURCE_NO,DEST_NO,DUE_FLAG,OPR_DATE) VALUES (@ID,'ZQ',@content,@ORGIMOBILE,@ORGIMOBILE,'N',SYSDATE)">
+			<onDBError>
+				<log msg="INSERTÊý¾ÝÊ§°Ü,Êý¾Ý¿â´íÎó"/>
+				<exit/>
+			</onDBError>
+			<onError>
+				<log msg="INSERTÊý¾ÝÊ§°Ü,ÏµÍ³´íÎó"/>
+				<exit/>
+			</onError>
+		</sql>		
+		<log msg="Insert³É¹¦"/>
+
+	</smp>
+
+	<smprelation>
+		<psmp name="ZQ" flag="START">
+			<follow name="ZQ" receivemsg="ZQ"/>
+			<follow name="A" receivemsg="20"/>
+			<follow name="B" receivemsg="21"/>
+			<follow name="C" receivemsg="22"/>
+			<follow name="D" receivemsg="23"/>
+			<follow name="E" receivemsg="24"/>
+		</psmp>
+	</smprelation>
+</smpxml>
+

@@ -1,0 +1,19 @@
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+*.swp
+*.swo
+
+# Python tooling caches
+__pycache__/
+*.py[cod]
+
+# WorkBuddy local state
+.workbuddy/
+
+# Generated upload packages
+/CM_MLogic_upload.bundle
+/CM_MLogic_source_upload.zip
+/CM_MLogic_upload.sha256

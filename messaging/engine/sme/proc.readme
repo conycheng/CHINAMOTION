@@ -1,0 +1,85 @@
+proc code=cpp iname=cppdemo1.pc oname=cppdemo1.cpp
+proc SQLCHECK=SEMANTICS code=cpp iname=empclass.pc oname=empclass.cpp
+
+proc iname=sample1.pc oname=sample1.c
+
+
+vi /home/oracle/precomp/admin/pcscfg.cfg
+sys_include=($ORACLE_HOME/precomp/public,/usr/include,/usr/include/g++-2,/usr/lib/gcc-lib/i386-redhat-linux/egcs-2.91.66/include)
+
+
+proc code=cpp iname=DS.pc oname=DS.cpp
+g++ -c DS.cpp -I/home/oracle/precomp/public
+g++ -c testDS.cpp
+g++ -o testDS testDS.o DS.o SME.o ../common/Date.o ../common/VarHouse.o ../common/utility.o -L/home/oracle/lib/  -lclntsh  -lpthread -ldl -lm
+
+
+proc code=cpp iname=Proc.pc oname=Proc.cpp
+g++ -c Proc.cpp -I/home/oracle/precomp/public
+g++ -c testProc.cpp
+g++ -o testProc testProc.o DS.o Proc.o SME.o ../common/Date.o ../common/VarHouse.o ../common/utility.o -L/home/oracle/lib/  -lclntsh  -lpthread -ldl -lm
+
+
+proc code=cpp iname=allora.pc oname=allora.cpp
+g++ -c allora.cpp -I/home/oracle/precomp/public
+g++ -c testProc.cpp
+g++ -o testProc testProc.o allora.o SME.o ../common/Date.o ../common/VarHouse.o ../common/utility.o -L/home/oracle/lib/  -lclntsh  -lpthread -ldl -lm
+
+
+//////////////   ORACLE使用STL的BUG修订   /////////////////////////////////////
+fact: Precompilers 8.1.6
+fact: Pro*C
+symptom: 'proc' fails with error
+symptom: PCC-S-02015, unable to open include file
+symptom: Standard Template Library (STL) types are used
+cause: For files for inclusion that do not have an extension specified, Pro*
+C/C++ assumes an extension of .h. 
+
+Wrap all #include statements with a #ifndef as follows:
+
+#ifndef ORA_PROC 
+
+#include <string>
+#include <vector>
+
+#endif  
+
+This will force the precompiler to skip the verification of the existance of 
+the include files at precompilation time. The verification will be deferred to 
+the C compiler instead.
+///////////////////////////////////////////////////////////////////////////////////////////////
+
+
+Proc预编译DS.pc 生成DS.cc文件
+proc code=cpp iname=DS.pc oname=DS.cpp
+
+编译Proc的*.cpp文件为 *.o文件需要增加的编译串
+-I/home/oracle/precomp/public
+
+连接Proc的*.o  文件成 EXE文件需要增加的连接串
+-L/home/oracle/lib/  -lclntsh  -lpthread -ldl -lm
+
+
+http://www.geocities.com/skuchin/otl/home.htm
+
+
+编译OCI程序为*.o文件需要增加的编译串
+-I/home/oracle/rdbms/demo -I/home/oracle/rdbms/public -I/home/oracle/plsql/public -I/home/oracle/network/public
+
+连接OCI的*.o  文件成 EXE文件需要增加的连接串
+-L/home/oracle/lib/ -L/home/oracle/rdbms/lib -lclntsh 
+
+g++ -c DS.cpp -I/home/oracle/rdbms/demo -I/home/oracle/rdbms/public -I/home/oracle/plsql/public -I/home/oracle/network/public
+
+g++ -c testProc.cpp  -I/home/oracle/rdbms/demo -I/home/oracle/rdbms/public -I/home/oracle/plsql/public -I/home/oracle/network/public
+g++ -o testProc testProc.o Var.o  DS.o Proc.o SME.o ../common/Date.o ../common/VarHouse.o ../common/utility.o -L/home/oracle/lib/  -lclntsh
+
+
+g++ -c SQL.cpp -I/home/oracle/rdbms/demo -I/home/oracle/rdbms/public -I/home/oracle/plsql/public -I/home/oracle/network/public
+
+g++ -c testSQL.cpp -I/home/oracle/rdbms/demo -I/home/oracle/rdbms/public -I/home/oracle/plsql/public -I/home/oracle/network/public
+g++ -o testSQL testSQL.o Var.o  DS.o SQL.o SME.o ../common/Date.o ../common/VarHouse.o ../common/utility.o ../common/smspipe.o -L/home/oracle/lib/  -lclntsh
+
+
+g++ -c testCommBridge.cpp -I.
+g++ -o testCommBridge testCommBridge.o CommBridge.o

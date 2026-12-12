@@ -1,0 +1,269 @@
+网关部分
+==========
+硬件需求
+  PC Server、PIII600、内存1G，硬盘20G 以上；
+  操作系统：Redhat Linux 6.2 或以上。
+
+ORACLE部分
+===========
+1、硬盘空间需求：(1.85G)
+   安装Oracle Software : 750M 以上。
+   预留data file : 1.1G 以上。
+
+   (可以根据业务量预测以及硬件配置，适当修改数据文件大小)
+
+2、安装Oracle RDBMS，请参考Oracle安装手册。
+
+   1) 安装Oracle之前，确保按需求modify、rebuild 系统内核。
+   2) Oracle RDBMS版本:Oracle8i R2(8.1.6)以上，不推荐Oracle9i。
+
+附oracle account 参考 .profile(.bsah_profile):
+
+ORACLE_SID=smsgwdbs;export ORACLE_SID ;
+ORACLE_BASE=/home/oracle;export ORACLE_BASE;
+ORACLE_HOME=/home/oracle;export ORACLE_HOME;
+
+ORACLE_TERM=vt220;export ORACLE_TERM;
+LD_LIBRARY_PATH=/usr/local/lib:$ORACLE_HOME/lib:/lib;export LD_LIBRARY_PATH
+TNS_ADMIN=$ORACLE_HOME/network/admin;export TNS_ADMIN
+NLS_LANG=AMERICAN_AMERICA.ZHS16GBK; export NLS_LANG
+NLS_NCHAR_CHARACTERSET=UTF8; export NLS_NCHAR_CHARACTERSET
+
+#NLS_DATE_FORMAT="yyyymmdd"; export NLS_DATE_FORMAT
+ORA_NLS=$ORACLE_HOME/ocommon/nls/admin/data; export ORA_NLS
+
+PATH=$PATH:/bin:/usr/bin:/usr/sbin:.:$ORACLE_HOME/bin:/etc:.
+export PATH
+
+DISPLAY=0:0.0;export DISPLAY
+
+3、建立数据库(建议由DBA操作)
+
+   1)把以下.sh文件拷贝至$ORALCE_HOME/install下
+	run.sh
+	smsdbsarchive.sh
+	smsdbscontext.sh
+	smsdbsdrsys.sh
+	smsdbsiMedia.sh
+	smsdbsjava.sh
+	smsdbsordinst.sh
+	smsdbsreplicate.sh
+	smsdbsrun.sh
+	smsdbsrun1.sh
+	smsdbsrun2.sh
+	smsdbsspatial1.sh
+	smsdbssqlplus.sh
+	smsdbssqlplus1.sh
+	smsdbssqlplus2.sh
+	smsdbstimeseries.sh
+	smsdbsvirage.sh
+
+   2)需要时，可以改变ORACLE_SID，例如可以改为<s_id>，default为smsgwdbs。
+     改动的地方包括：
+	.bash_profile 文件
+	以上各个.sh 文件
+	init<s_id>.ora 文件
+
+   3)cd $ORALCE_HOME/install
+     chmod 755 *.sh
+
+   4)以oracle用户建立以下目录:
+     $ORACLE_HOME/admin/smsgwdbs/pfile
+     $ORACLE_HOME/admin/smsgwdbs/bdump
+     $ORACLE_HOME/admin/smsgwdbs/cdump
+     $ORACLE_HOME/admin/smsgwdbs/udump
+     $ORACLE_HOME/oradata/smsgwdbs
+
+     (当然，用户可根据实际情况建立其他名称的目录，但要改动建立数据库
+      的脚本相应的地方)
+
+   5)拷贝文件init<s_id>.ora (defalut: initsmsgwdbs.ora)至$ORACLE_HOME/admin/smsgwdbs/pfile
+     可由DBA根据系统的实际配置情况修改init<s_id>.ora里的参数和值。
+     (initsmsgwdbs.ora文件内容附在后面)
+   
+   6)建立数据库
+     cd $ORACLE_HOME/install
+     ./run.sh
+
+     ....
+
+     (如果出错，可以查看$ORACLE_HOME/install下 .log文件)
+
+   7)配置oracle缺省初始化文件
+     cd $ORACLE_HOME/dbs
+     ln /home/oracle/admin/<s_id>/pfile/init<s_id>.ora init<s_id>.ora
+     例如：
+     ln /home/oracle/admin/smsgwdbs/pfile/initsmsgwdbs.ora initsmsgwdbs.ora
+
+附：initsmsgwdbs.ora
+#
+# this initial file is for smsgwdbs database
+#  user can modify it for they own need
+#
+db_name = smsgwdbs
+#db_domain = COMPANY_DOMAIN
+
+instance_name = smsgwdbs
+
+control_files = ("/home/oracle/oradata/smsgwdbs/control01.ctl", "/home/oracle/or
+adata/smsgwdbs/control02.ctl")
+
+
+db_block_buffers = 2048
+
+#shared_pool_size = 52428800
+shared_pool_size = 15728640    #15M
+
+#large_pool_size = 217055232
+#large_pool_size = 50778880
+java_pool_size = 20971520
+
+log_checkpoint_interval = 10000
+log_checkpoint_timeout = 1800
+
+processes = 60
+
+log_buffer = 409600
+
+# audit_trail = false  # if you want auditing
+# timed_statistics = false  # if you want timed statistics
+# max_dump_file_size = 10000  # limit trace file size to 5M each
+
+
+##### For archiving if enabled #####
+log_archive_start = true
+log_archive_dest_1 = "location=/home/oracle/admin/smsgwdbs/arch"
+log_archive_format = %t_%s.dbf
+# If using private rollback segments, place lines of the following
+# form in each of your instance-specific init.ora files:
+rollback_segments = (r01, r02, r03, r04)
+
+# Global Naming -- enforce that a dblink has same name as the db it connects to
+# global_names = false
+
+# Uncomment the following line if you wish to enable the Oracle Trace product
+# to trace server activity.  This enables scheduling of server collections
+# from the Oracle Enterprise Manager Console.
+# Also, if the oracle_trace_collection_name parameter is non-null,
+# every session will write to the named collection, as well as enabling you
+# to schedule future collections from the console.
+# oracle_trace_enable = true
+
+# define directories to store trace and alert files
+background_dump_dest = /home/oracle/admin/smsgwdbs/bdump
+core_dump_dest = /home/oracle/admin/smsgwdbs/cdump
+user_dump_dest = /home/oracle/admin/smsgwdbs/udump
+
+db_block_size = 8192
+
+#remote_login_passwordfile = exclusive
+
+os_authent_prefix = ""
+
+# The following parameters are needed for the Advanced Replication Option
+job_queue_processes = 1
+job_queue_interval = 60
+distributed_transactions = 10
+open_links =  50
+
+#mts_dispatchers = "(PROTOCOL=TCP)(PRE=oracle.aurora.server.SGiopServer)"
+# Uncomment the following line when your listener is configured for SSL
+# (listener.ora and sqlnet.ora)
+# mts_dispatchers = "(PROTOCOL=TCPS)(PRE=oracle.aurora.server.SGiopServer)"
+
+#mts_dispatchers = "(protocol=TCP)(DISP=20)(mul=OFF)(pool=OFF)(con=512)"
+#mts_max_dispatchers = 128
+#mts_servers = 2
+#mts_max_servers = 20
+# add by lauhwa
+#parallel_max_servers = 5
+
+compatible = "8.1.0"
+
+---------------------------
+修改Linux内核for oracle8i
+--------------------------
+1. Use the ipcs command to obtain a list of the system's current shared memory
+   and semaphore segments, and their identification number and owner.
+
+2. Set the kernel parameters for
+       shared memory in /usr/src/linux/include/asm/shmparam.h
+   and
+       semaphores in /usr/src/linux/include/linux/sem.h.
+
+设置参数：
+---------
+   maximum size of a shared memory segment (SHMMAX) 
+
+   minimum size of shared memory segment (SHMMIN) 
+
+   maximum number of shared memory identifiers in the system (SHMMNI) 
+
+   maximum number of shared memory segments a user process can attach (SHMSEG) 
+
+   maximum number of semaphore identifiers in the system (SEMMNI) 
+
+   maximum number of semaphores in a set (SEMMSL) 
+
+   maximum number of semaphores in the system (SEMMNS) 
+
+   maximum number of operations per semop call (SEMOPM) 
+
+  semaphore maximum value (SEMVMX) 
+
+  The total allowable shared memory is determined by the formula: 
+      SHMMAX * SHMSEG
+
+
+一般而言：
+----------
+Shared Memory
+--------------
+   SHMMAX 0.5*(physical memory present in machine)
+   SHMMIN 1 
+   SHMMNI 100 
+   SHMSEG 10 
+
+Semaphores 
+------------
+   SEMMNI 100 
+
+   SEMMSL Set to 10 plus the largest PROCESSES parameter of any Oracle database
+          on the system. 
+          The PROCESSES parameter can be found in each initsid.ora file, 
+          located in the $ORACLE_HOME/dbs directory. 
+          The default value of PROCESSES for the preconfigured database created by 
+          Oracle Database Configuration Assistant is 50. 
+
+   SEMMNS Set to the sum of the PROCESSES parameter for each Oracle database, 
+          adding the largest one twice, then add an additional 10 for each database.
+
+   SEMOPM 100 
+   SEMVMX 32767 
+
+Note: 
+   If any of the kernel parameters above are less than your current values, 
+   continue to use the current value. These are the requirements for Oracle8i only. 
+   If you have other programs which use shared memory and semaphores, you will
+   need to adjust the values accordingly. Take into account that a system reboot
+   is necessary for kernel changes to take effect when planning for current and
+   future database requirements. 
+
+重建Linux内核
+==============
+目录： /usr/src/linux
+该目录下有个README文件，可以参考
+
+一般过程为：
+make mrproper    相当于make clean
+make config      进行一些设置，如网卡，SCSI等
+make dep
+make bzImage
+make modules     模块编译，如果在config里选了模块的话（选项为M）   
+make modules_install   模块安装
+make install     安装kernel
+
+make install前最好先看一下 /etc/lilo.conf， 
+加多一个用原kernel启动的选项，以防新kernel不能使用。
+
+

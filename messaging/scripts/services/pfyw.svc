@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="ISO8859-1" standalone="no"?> 
+<!-- CM_MLogic - China Motion middleware archive (1992-2004) -->
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!-- Archived source code. No open-source license is granted. -->
+<!-- See LICENSE and NOTICE for details. -->
+<!DOCTYPE smpxml SYSTEM "smpxml.dtd">
+
+<smpxml>
+	<description>
+		<Introduction>Åú·¢ÒµÎñ¸£½¨²¿·ÖÔÚ¸£½¨ÏµÍ³µÄÒÆÖ²£¬½«·ûºÏÌõ¼þµÄ¼ÇÂ¼²åÈëµ½Ç°ÖÃ»úÊý¾Ý¿â£¬²¢ÇÒ¸üÐÂ±¾µØ±ê¼Ç</Introduction>
+		<VSP_ID>cmims</VSP_ID>
+		<Service_Id>3</Service_Id>
+		<Fee_User_Type>0</Fee_User_Type>
+		<Fee_Type>05</Fee_Type>
+		<Fee_Code>8</Fee_Code>
+	</description>
+
+	<smp name="DB2MT">
+		<var name="call_id"		type="STRING" value=""/>
+		<var name="com_id"		type="STRING" value=""/>
+		<var name="passwd"		type="STRING" value=""/>
+		<var name="term_flag" 	type="STRING" value=""/>
+		<var name="stn_id"		type="STRING" value=""/>
+		<var name="user_no"		type="STRING" value=""/>
+		<var name="msg_type"	type="STRING" value=""/>
+		<var name="pay_flag"	type="STRING" value=""/>
+		<var name="content" 	type="STRING" value=""/>
+		<var name="as_flag"		type="STRING" value=""/>
+		<var name="as_respcode"	type="STRING" value=""/>	
+		
+		<var name="UserFlag" 	type="STRING" value=""/>
+		<var name="InfoCode" 	type="STRING" value=""/>
+		<var name="SerType"  	type="STRING" value=""/>
+		<var name="FeeType"  	type="STRING" value=""/>
+		<var name="MoFlag"   	type="STRING" value=""/>
+		<var name="FeeValue" 	type="STRING" value=""/>
+		
+		<var name="v_usertype" 	type="INT"	value=""/>
+		<var name="v_moflag"   	type="INT"  value=""/>
+
+		<var name="v_feetype" 	type="STRING" value=""/>
+		<var name="v_feecode"  	type="STRING" value=""/>
+		<var name="v_feemobile" type="STRING" value=""/>
+		<var name="v_respcode" 	type="STRING" value=""/>
+		<var name="busy_prompt" type="STRING" value="ÏµÍ³Ã¦£¬ÇëÉÔºóÔÙÊÔ"/>
+		
+		<ds label="db" dbname="devp" usr="editor" passwd="<REDACTED:DB_PASSWORD>">
+			<onDBError>
+				<log msg="²»ÄÜÁ¬½Óµ½Êý¾Ý¿âdevp"/>
+				<exit/>
+			</onDBError>
+			<onError>
+				<log msg="²»ÄÜÁ¬½Óµ½Êý¾Ý¿âdevp"/>
+				<exit/>
+			</onError>
+		</ds>		 
+
+		<dlllib label="smlib" library="/home/smrun/smmid/extmod/libsmmid.so"/>
+		
+		<sql label="selSendOne" use="db" execsql="SELECT call_id @call_id,com_id @com_id,passwd @passwd,term_flag @term_flag,stn_id @stn_id,user_no @user_no,content @content,msg_type @msg_type,pay_flag @pay_flag FROM m_callmsg WHERE ((call_type='F' AND term_flag='U' ) AND due_flag='N')">
+			<onDBError>
+				<log msg="onDBError: Ñ¡È¡·¢ËÍÊý¾ÝÊ§°Ü£¬ÍË³ö"/>
+				<sleep period="1000000"/>
+				<exit/>
+			</onDBError>
+			<onError>
+				<log msg="onError: Ñ¡È¡·¢ËÍÊý¾ÝÊ§°Ü£¬ÍË³ö"/>
+				<sleep period="1000000"/>
+				<exit/>
+			</onError>
+			<onNOData>
+				<log msg="onNOData: Ã»ÓÐ´ý·¢ËÍÊý¾Ý£¬Íæ»á"/>
+				<sleep period="1000000"/>
+				<goto label="selSendOne"/>
+			</onNOData>
+		</sql>
+		
+		<log msg = "in call_id: @call_id"/>
+		<log msg = "in com_id: @com_id"/>
+		<log msg = "in passwd: @passwd"/>
+		<log msg = "in term_flag: @term_flag"/>
+		<log msg = "in stn_id: @stn_id"/>
+		<log msg = "in user_no: @user_no"/>
+		<log msg = "in content: @content"/>
+		<log msg = "in msg_type: @msg_type"/>
+		<log msg = "in pay_flag: @pay_flag"/>
+		
+		<procedure label="getMsgDtl" use="db" name="sp_callmsg_parm">
+			<param  type="INPUT" value="@com_id"/>
+			<param  type="INPUT" value="@passwd"/>
+			<param  type="INPUT" value="@term_flag"/>
+			<param  type="INPUT" value="@stn_id"/>
+			<param  type="INPUT" value="@user_no"/>
+			<param  type="INPUT" value="@msg_type"/>
+			<param  type="INPUT" value="@pay_flag"/>
+			<param  type="OUTPUT" value="@as_flag"/>
+			<param  type="OUTPUT" value="@as_respcode"/>			
+			<onDBError>
+				<log msg="onDBError: PROC´íÎó,ÍË³ö"/>
+				<log msg="´æ´¢¹ý³Ì·µ»Ø´úÂë : @as_respcode"/>
+				
+				<sql use="db" execsql="UPDATE m_callmsg SET due_flag='E' WHERE call_id=@call_id">
+					<onDBError>
+						<log msg="onDBError: UPDATE±êÖ¾Î»Îª'E'´íÎó£¬ÖÂÃü´íÎó"/>
+						<sleep period="1000000"/>
+						<exit/>
+					</onDBError>
+					<onError>
+						<log msg="onError: UPDATE±êÖ¾Î»Îª'E'´íÎó£¬ÖÂÃü´íÎó"/>
+						<sleep period="1000000"/>
+						<exit/>
+					</onError>
+				</sql>				
+				<goto label="selSendOne"/>
+			</onDBError>
+			<onError>
+				<log msg="onError: PROC´íÎó,ÍË³ö"/>
+				<goto label="selSendOne"/>
+			</onError>
+		</procedure>
+		
+		<log msg = "out as_flag: @as_flag"/>
+		<log msg = "out as_respcode: @as_respcode"/>			
+		
+		<if label="procOK" condition="@as_respcode == '0'">
+			<onTrue>
+				<log msg="´æ´¢¹ý³ÌÖ´ÐÐ³É¹¦£¬ÉèÖÃ±êÖ¾Î»"/>
+				<sql use="db" execsql="UPDATE m_callmsg SET due_flag='Y' WHERE call_id=@call_id">
+					<onDBError>
+						<log msg="onDBError: UPDATE±êÖ¾Î»Îª'Y'´íÎó£¬ÖÂÃü´íÎó"/>
+						<goto label="selSendOne"/>
+					</onDBError>
+					<onError>
+						<log msg="onError: UPDATE±êÖ¾Î»Îª'Y'´íÎó£¬ÖÂÃü´íÎó"/>
+						<goto label="selSendOne"/>
+					</onError>
+				</sql>
+		
+				<log msg="¸üÐÂ´¦Àí±êÖ¾³É¹¦£¬×¼±¸·Ö¸î×Ö·û´®"/>
+				<dllcall use="smlib" function="sm_splitString">
+					<parameter type="STRING" direct="INPUT" value="@as_flag"/>
+					<parameter type="STRING" direct="OUTPUT" value="@UserFlag"/>
+					<parameter type="STRING" direct="OUTPUT" value="@InfoCode"/>
+					<parameter type="STRING" direct="OUTPUT" value="@SerType"/>
+					<parameter type="STRING" direct="OUTPUT" value="@FeeType"/>
+					<parameter type="STRING" direct="OUTPUT" value="@MoFlag"/>
+					<parameter type="STRING" direct="OUTPUT" value="@FeeValue"/>
+					<onError>
+						<log msg="onError: ·Ö¸î×Ö·û´®Ê§°Ü£¬¼ÌÐø´¦ÀíÏÂÒ»¸ö¼ÇÂ¼"/>
+						<goto label="selSendOne"/>
+					</onError>
+				</dllcall>
+				
+				<log msg="out UserFlag: @UserFlag"/>
+				<log msg="out InfoCode: @InfoCode"/>
+				<log msg="out SerType: @SerType"/>
+				<log msg="out FeeType: @FeeType"/>
+				<log msg="out MoFlag: @MoFlag"/>
+				<log msg="out FeeValue: @FeeValue"/>
+				
+				<log msg="²ð·Ö×Ö·û´®³É¹¦£¬ÉèÖÃ·¢ËÍÍø¹ØµÄ²ÎÊý£¬×¼±¸·¢ËÍ"/>
+		
+				<assign name="@DATA_TYPE" value="0"/>
+				<assign name="@DATA_ENCODE" value="2"/>
+				<assign name="@SERVICE_ID" value="@SerType"/>
+				<assign name="@FEE_TYPE" value="@FeeType"/>
+				<assign name="@FEE_CODE" value="@FeeValue"/>
+		
+				<dllcall use="smlib" function="sm_string2int">
+					<parameter type="STRING" direct="INPUT" value="@MoFlag"/>
+					<parameter type="INT" direct="OUTPUT" value="@MOT_FLAG"/>
+					<onError>
+						<log msg="onError: string2int´íÎó"/>
+						<goto label="selSendOne"/>
+					</onError>
+				</dllcall>
+				
+				<log msg="string2int OK : @MoFlag  : @MOT_FLAG"/>
+				<assign name="@SERVICE_NUM" value="89598"/>
+				<assign name="@FEE_USER_TYPE" value=""/>
+				<assign name="@FEE_MOBILE" value=""/>
+		
+				<if label="parm1" condition="@SERVICE_ID == 'A00'">
+					<onTrue>
+						<procedure label="sp1" use="db" name="sp_ltmsg_parm">
+							<param type="INPUT" value="@user_no"/>
+							<param type="OUTPUT" value="@v_usertype"/>
+							<param type="OUTPUT" value="@v_feetype"/>
+							<param type="OUTPUT" value="@v_feecode"/>
+							<param type="OUTPUT" value="@v_feemobile"/>
+							<param type="OUTPUT" value="@v_moflag"/>
+							<param type="OUTPUT" value="@v_respcode"/>
+							
+							<onDBError>
+								<log msg="onDBError: PROC´íÎó,ÍË³ö"/>
+								<log msg="out code is: @v_respcode "/>
+								<sleep period="1000000"/>
+								<exit/>
+							</onDBError>
+							<onError>
+								<log msg="onError: PROC´íÎó,ÍË³ö"/>
+								<sleep period="1000000"/>
+								<exit/>
+							</onError>
+						</procedure> 
+						
+						<if label="respcode1" condition = "@v_respcode == '0'">
+							<onTrue>
+								<assign name="@FEE_USER_TYPE" value="@v_usertype"/>
+								<assign name="@FEE_TYPE" value="@v_feetype"/>
+								<assign name="@FEE_CODE" value="@v_feecode"/>
+								<assign name="@MOT_FLAG" value="@v_moflag"/>
+								<assign name="@FEE_MOBILE" value="@v_feemobile"/>
+								
+								<log msg="fee_user_type is @FEE_USER_TYPE"/>
+								<log msg="fee_type is @FEE_TYPE"/>
+								<log msg="fee_code is @FEE_CODE"/>
+								<log msg="mot_flag is @MOT_FLAG"/>
+								<log msg="fee_mobile is @FEE_MOBILE"/>
+							</onTrue>
+							<onFalse>
+								<log msg=" not reassign var..."/>
+							</onFalse>
+						</if>
+					</onTrue>
+					<onFalse>
+					     <log msg="not lt msg"/>
+					</onFalse>
+				</if>
+				
+				<sql use="db" execsql="INSERT INTO P_SMSSWITCH(SID,SOURCENO,TARGETNO,SMSCENTERID,SENDCONTENT,SERVICETYPE,ENCODETYPE,FEENO,FEETYPE,FEEVALUE,MOFLAG,SENDFLAG,INTIME,FEE_USER_TYPE,DATA_TYPE) VALUES (sid_seq.nextval,@SERVICE_NUM,@user_no,@SERVICE_NUM,@content,@msg_type,@DATA_ENCODE,null,@FEE_TYPE,@FEE_CODE,@MOT_FLAG,'N',sysdate,@FEE_USER_TYPE,@DATA_TYPE)">
+					<onDBError>
+						<log msg="DBError : ¼ÇÂ¼ºÅ: @call_id µÄ¼ÇÂ¼²åÈëµ½p_smsswitchÊ±³ö´í"/>
+						<sleep period="1000000"/>
+						<exit/>
+					</onDBError>
+					<onError>
+						<log msg="Error : ¼ÇÂ¼ºÅ: @call_id µÄ¼ÇÂ¼²åÈëµ½p_smsswitchÊ±³ö´í"/>
+						<sleep period="1000000"/>
+						<exit/>
+					</onError>
+				</sql>			
+				
+				<log msg="Êý¾Ý²åÈëµ½Ç°ÖÃ»ú³É¹¦£¡³·ÍË£¡"/>					
+
+			</onTrue>
+			<onFalse>
+				<log msg="onFalse: ´æ´¢¹ý³Ì·µ»Ø´úÂë²»Îª0£¬¼ÌÐøÏÂÒ»¸ö´¦Àí"/>
+			</onFalse>
+		</if>
+		<goto label="selSendOne"/>	
+	</smp>
+</smpxml>
+

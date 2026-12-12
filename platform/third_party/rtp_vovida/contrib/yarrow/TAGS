@@ -1,0 +1,229 @@
+
+yarrow.c,1029
+#define YARROW_IMPL35,1154
+extern int yarrow_verbose;48,1407
+#define TRACE(TRACE49,1434
+#define TRACE(TRACE51,1502
+#   define make_big_endian32(make_big_endian3255,1553
+#   define make_big_endian32(make_big_endian3257,1595
+static const byte zero_block[70,1947
+static const char* yarrow_str_error[72,2006
+static void Yarrow_Init_Limits(94,2639
+static int Yarrow_detect_fork(120,3222
+#define Yarrow_detect_fork(Yarrow_detect_fork137,3495
+static void Yarrow_Make_Seeded(141,3546
+int Yarrow_Init(154,3851
+int Yarrow_Input(229,5445
+int Yarrow_New_Source(319,7566
+int Yarrow_Register_Source_Estimator(351,8204
+static int Yarrow_Output_Block(368,8580
+int Yarrow_Status(418,9649
+int Yarrow_Output(466,10795
+int Yarrow_Gate(513,11679
+static int Yarrow_Load_State(538,12209
+static int Yarrow_Save_State(569,12925
+int Yarrow_Reseed(595,13487
+int Yarrow_Stretch(742,17114
+static void block_increment(804,18388
+int Yarrow_Final(816,18571
+const char* Yarrow_Str_Error(840,18992
+static void hex_print(851,19225
+
+yseed.c,1023
+#  define _WIN32_WINNT 11,259
+# define PROV_INTEL_SEC 25,565
+# define INTEL_DEF_PROV 26,592
+typedef BOOL (WINAPI *CRYPTACQUIRECONTEXT)CRYPTACQUIRECONTEXT28,665
+typedef BOOL (WINAPI *CRYPTGENRANDOM)CRYPTGENRANDOM30,763
+typedef BOOL (WINAPI *CRYPTRELEASECONTEXT)CRYPTRELEASECONTEXT31,829
+typedef HWND (WINAPI *GETFOREGROUNDWINDOW)GETFOREGROUNDWINDOW33,893
+typedef BOOL (WINAPI *GETCURSORINFO)GETCURSORINFO34,943
+typedef DWORD (WINAPI *GETQUEUESTATUS)GETQUEUESTATUS35,994
+typedef HANDLE (WINAPI *CREATETOOLHELP32SNAPSHOT)CREATETOOLHELP32SNAPSHOT37,1041
+typedef BOOL (WINAPI *HEAP32FIRST)HEAP32FIRST38,1106
+typedef BOOL (WINAPI *HEAP32NEXT)HEAP32NEXT39,1171
+typedef BOOL (WINAPI *HEAP32LIST)HEAP32LIST40,1221
+typedef BOOL (WINAPI *PROCESS32)PROCESS3241,1278
+typedef BOOL (WINAPI *THREAD32)THREAD3242,1338
+typedef BOOL (WINAPI *MODULE32)MODULE3243,1396
+#define RAND_add(RAND_add45,1455
+int Yarrow_Poll(52,1641
+static void readtimer(249,7082
+# define have_tsc 269,7475
+int Yarrow_Poll(291,7745
+
+ystate.c,93
+int STATE_Save(28,557
+int STATE_Load(35,727
+int STATE_Save(46,920
+int STATE_Load(78,1587
+
+ytest.c,638
+#define YARROW_SEED_FILE 20,483
+static void print_yarrow_status(22,516
+int yarrow_verbose 41,962
+#define VERBOSE(VERBOSE42,986
+int Instrumented_Yarrow_Input(44,1036
+typedef int (*test_fn)test_fn59,1494
+test_fn test_func[67,1628
+#define num_tests 72,1699
+int do_test(74,1758
+int main(90,2083
+int printhex(153,3239
+int hex2bin(164,3434
+} Hash_Test;Hash_Test186,3862
+int test_1(188,3876
+#define hash_test_num_tests 243,5244
+int test_2(280,6208
+int test_3(301,6711
+int test_4(317,7034
+int state_to_load 333,7272
+int test_5(335,7296
+int test_general(361,7777
+void hex_print(548,13220
+void dump_yarrow_state(566,13605
+
+yarrow.h,1674
+#define YARROW_H4,61
+#define YARROW_OK 16,264
+#define YARROW_FAIL 17,318
+#define YARROW_NOT_INIT 18,376
+#define YARROW_ALREADY_INIT 19,448
+#define YARROW_NO_DRIVER 20,525
+#define YARROW_CANT_OPEN 21,588
+#define YARROW_BAD_SOURCE 22,648
+#define YARROW_TOO_MANY_SOURCES 23,708
+#define YARROW_BAD_ARG 24,783
+#define YARROW_ACCESS 25,842
+#define YARROW_NOMEM 26,908
+#define YARROW_NORSRC 27,964
+#define YARROW_NOT_SEEDED 28,1030
+#define YARROW_LOCKING 29,1110
+#define YARROW_NO_STATE 30,1166
+#define YARROW_STATE_ERROR 31,1234
+#define YARROW_NOT_IMPL 32,1306
+#define YARROW_FAST_POOL 41,1489
+#define YARROW_SLOW_POOL 42,1516
+#define YARROW_MAX_SOURCES 44,1544
+#define YARROW_ENTROPY_MULTIPLIER 45,1574
+#define YARROW_POOL_SIZE 47,1613
+#define YARROW_OUTPUTS_PER_GATE 49,1660
+#define YARROW_FAST_PT 50,1706
+#define YARROW_SLOW_PT 51,1732
+#define YARROW_FAST_THRESH 55,1797
+#define YARROW_SLOW_THRESH 56,1828
+#define YARROW_K_OF_N_THRESH 57,1859
+#define YARROW_FAST_INIT_THRESH 62,2029
+#define YARROW_SLOW_INIT_THRESH 63,2080
+#define YARROW_K_OF_N_INIT_THRESH 64,2131
+#define YARROW_FAST_THRESH 70,2276
+#define YARROW_SLOW_THRESH 75,2396
+#define YARROW_FAST_INIT_THRESH 80,2526
+#define YARROW_SLOW_INIT_THRESH 85,2661
+typedef size_t estimator_fn(estimator_fn88,2718
+} Source;Source96,2890
+} Yarrow_CTX;Yarrow_CTX129,3525
+#       define YARROW_DLL 133,3587
+#       define YARROW_DLL 135,3645
+#   define YARROW_DLL138,3710
+#   define mem_zero(mem_zero185,4776
+#   define mem_copy(mem_copy186,4828
+#   define mem_zero(mem_zero188,4895
+#   define mem_copy(mem_copy189,4947
+#   define min(min193,5029
+#   define max(max194,5074
+
+ycipher.h,1174
+#define YCIPHER_H4,62
+#       define YARROW_CIPHER_3DES12,254
+typedef struct { des_key_schedule ks; } DES_CTX;DES_CTX24,428
+#define DES_BLOCK_SIZE 26,478
+#define DES_PARITY_KEY_SIZE 28,513
+#define DES_KEY_SIZE 30,590
+#define DES_Init(DES_Init36,736
+} CIPHER_CTX;CIPHER_CTX54,1587
+#define CIPHER_BLOCK_SIZE 56,1602
+#define CIPHER_KEY_SIZE 57,1643
+#define POW_CIPHER_KEY_SIZE 61,1768
+#define POW_CIPHER_BLOCK_SIZE 62,1819
+#define CIPHER_Init(CIPHER_Init65,1881
+#define CIPHER_Encrypt_Block(CIPHER_Encrypt_Block72,2159
+} CIPHER_CTX;CIPHER_CTX85,2467
+#define CIPHER_BLOCK_SIZE 87,2482
+#define CIPHER_KEY_SIZE 88,2517
+#define POW_CIPHER_KEY_SIZE 92,2626
+#define POW_CIPHER_BLOCK_SIZE 93,2673
+#define CIPHER_Init(CIPHER_Init96,2735
+#define CIPHER_Encrypt_Block(CIPHER_Encrypt_Block98,2822
+} CIPHER_CTX;CIPHER_CTX110,3060
+#define CIPHER_BLOCK_SIZE 112,3075
+#define CIPHER_KEY_SIZE 113,3112
+#define POW_CIPHER_KEY_SIZE 117,3234
+#define POW_CIPHER_BLOCK_SIZE 118,3300
+#define CIPHER_Init(CIPHER_Init121,3367
+#define CIPHER_Encrypt_Block(CIPHER_Encrypt_Block124,3449
+#define POW_CIPHER_KEY_SIZE 130,3592
+#define POW_CIPHER_BLOCK_SIZE 131,3656
+
+yexcep.h,318
+#define YEXCEP_H4,61
+#define EXCEP_FAIL 84,2600
+#define EXCEP_OK 85,2621
+#define EXCEP_DECL 86,2640
+#define THROW(THROW88,2707
+#define TRY(TRY94,2819
+#define SET(SET100,2951
+#define EXCEP_RET 101,2981
+#define EXCEPTION 102,3014
+#define RETURN 103,3037
+#define CATCH 104,3058
+#define EXCEP_BOOL 105,3119
+
+yhash.h,400
+#define YHASH_H4,60
+#   define YARROW_HASH_SHA111,206
+#define HASH_CTX 20,329
+#define HASH_Init(HASH_Init21,354
+#define HASH_Update(HASH_Update22,388
+#define HASH_Final(HASH_Final23,451
+#define HASH_DIGEST_SIZE 25,504
+#define HASH_CTX 31,606
+#define HASH_Init(HASH_Init32,631
+#define HASH_Update(HASH_Update33,664
+#define HASH_Final(HASH_Final34,726
+#define HASH_DIGEST_SIZE 36,778
+
+ylock.h,113
+#define YLOCK_H4,60
+int LOCK(17,261
+int UNLOCK(18,335
+#define LOCK(LOCK22,421
+#define UNLOCK(UNLOCK23,446
+
+ystate.h,58
+#define YSTATE_H4,61
+} Yarrow_STATE;Yarrow_STATE17,276
+
+ytypes.h,574
+#define YTYPES_H4,61
+#define byte 14,187
+#define uint8 16,216
+#define int8 17,244
+#define int16 19,270
+#define uint16 20,297
+#   define int32 23,359
+#   define uint32 24,387
+#   define int64 25,418
+#   define uint64 26,447
+#   define int32 28,485
+#   define uint32 29,514
+#       define int64 31,571
+#       define uint64 32,609
+#       define int64 34,674
+#       define uint64 35,705
+#       define int64 37,767
+#       define uint64 38,805
+#       define uint64 40,870
+#   define COUNTER 45,947
+#   define COUNTER 47,979
+#define COUNTER_MAX 50,1013

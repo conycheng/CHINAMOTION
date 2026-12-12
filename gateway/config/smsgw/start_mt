@@ -1,0 +1,7 @@
+killall -9 sms-mt
+sleep 1
+nohup sms-mt 1  1>/dev/null 2>/dev/null &
+nohup sms-mt 3  1>/dev/null 2>/dev/null &
+nohup sms-mt 4  1>/dev/null 2>/dev/null &
+nohup sms-mt 5  1>/dev/null 2>/dev/null &
+echo "You have started sms-mt "

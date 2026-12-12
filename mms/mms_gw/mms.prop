@@ -1,0 +1,35 @@
+# Common Settings
+Protocol.0				=	cmpp
+IcpId.0					=	test
+IcpPass.0				=	test1234
+CorpId.0				=	911911
+SrcId.0					=	9580
+ServerIp.0				=	192.168.112.64
+ServerPort.0			=	7890
+Version.0				=	0
+QryTime.0				=	30
+Priority.0				=	3
+TimeOut.0				=	120
+SourceId.0				=	3075531004
+CountryCode.0			=	86
+
+#取短信条件
+GwId.0					=	80122
+QueStatus.0				=	0,11
+TryTime.0				=	3
+
+#数据库连接参数
+UserName.0				=	smg
+PassWord.0				=	<REDACTED:DB_PASSWORD>
+DbSid.0					=	smsgw
+DriverClassName.0		=	jdbc:oracle:thin
+DbHostIp.0				=	@192.168.105.35:1521
+
+#Log文件存放路径
+System.0				=	/
+LogPath.0				=	c:/aa
+#/home/data/
+  
+
+#上行数据存放位置
+CategoryId.0			=	szpptmo

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="ISO8859-1" standalone="no"?>
+<!-- CM_MLogic - China Motion middleware archive (1992-2004) -->
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!-- Archived source code. No open-source license is granted. -->
+<!-- See LICENSE and NOTICE for details. -->
+<!DOCTYPE smpxml SYSTEM "smpxml.dtd">
+<smpxml>
+	<description>
+		<Introduction>1111111</Introduction>
+		<VSP_ID>cmims</VSP_ID>
+		<Service_Id>123</Service_Id>
+		<Fee_User_Type>0</Fee_User_Type>
+		<Fee_Type>02</Fee_Type>
+		<Fee_Code>1</Fee_Code>
+	</description>
+
+	<smp name="SmpName0">
+	    <assign label="Assign7"  value="95802" name="@SERVICE_NUM" />
+	    <sendmsg label="SendMsg4"  sendto="13312345678" content="test sms center" decode="FALSE" />
+	    <sleep label="Sleep5"  period="5000000" />
+	    <goto label="SendMsg4"/>
+	</smp>
+</smpxml>

@@ -1,0 +1,398 @@
+<?xml version="1.0" encoding="ISO8859-1" standalone="no"?> 
+<!-- CM_MLogic - China Motion middleware archive (1992-2004) -->
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!-- Archived source code. No open-source license is granted. -->
+<!-- See LICENSE and NOTICE for details. -->
+<!DOCTYPE smpxml SYSTEM "smpxml.dtd">
+
+<smpxml>
+	<description>
+		<Introduction>ÕÆÍ¨ÓÎÏ··þÎñ</Introduction>
+		<VSP_ID>cmims</VSP_ID>
+		<Service_Id>YXYW</Service_Id>
+		<Fee_User_Type>0</Fee_User_Type>
+		<Fee_Type>01</Fee_Type>
+		<Fee_Code>0</Fee_Code>
+	</description>
+	<smp name="ztmo">
+	   <assign name="@SERVICE_ID" value="YXYW"/>          
+	   <assign name="@DATA_TYPE" 	value="0"/>
+	   <assign name="@DATA_ENCODE" value="2"/>
+	   <var    name="socketstr" type="STRING" value=""/>
+	   <var    name="respcode" type="STRING" value=""/>
+	   <var    name="menu" type="STRING" value=""/>
+	   <var    name="comid" type="STRING" value=""/>
+	   <var    name="outcode" type="STRING" value=""/>
+	   
+	   
+	   <recvmsg>
+	       <command name="YX"/>
+	       <onError>
+	          <log msg="receive user input error"/>
+	          <sleep period="1000000"/>
+	          <exit/>
+	       </onError>
+	   </recvmsg>
+	   
+           <dlllib label="gamelib" library="/home/smrun/smmid/extmod/libPalmGame.so"/>
+	   
+	   <ds label="cmis" dbname="dbcmis" usr="editor" passwd="<REDACTED:DB_PASSWORD>">
+	       <onDBError>
+	          <log msg="Can't connect to database dbcmis"/>
+	          <sleep period="1000000"/>
+	          <exit/>
+	       </onDBError>
+	       <onError>
+	          <log msg="error occured when connect to database"/>
+       	          <sleep period="1000000"/>
+	          <exit/>
+               </onError>
+	   </ds>
+	   <log msg="gsmno is : @ORGIMOBILE" />
+	   <log msg="@MSGCONTENT" />
+	   <procedure label="sp1" use="cmis" name="sp_get_game_info">
+	      <param type="INPUT" value="@ORGIMOBILE"/>
+	      <param type="INPUT" value="@MSGCONTENT"/>
+
+	      <param type="OUTPUT" value="@socketstr"/>
+	      <param type="OUTPUT" value="@menu"/>
+	      <param type="OUTPUT" value="@comid"/>
+	      <param type="OUTPUT" value="@respcode"/>
+	      
+              <onDBError>
+		<log msg="onDBError: PROC´íÎó,ÍË³ö"/>
+		<log msg="out menu is: @menu "/>
+		<log msg="out code is: @respcode "/>
+		
+                <sleep period="1000000"/>
+	        <exit/>
+              </onDBError>
+              <onError>
+		<log msg="onError: PROC´íÎó,ÍË³ö"/>
+                <sleep period="1000000"/>
+	        <exit/>
+              </onError>
+           </procedure>
+           <log msg="out menu: @menu"/>	
+           <log msg="out socketstr: @socketstr"/>
+           <log msg="out socketstr: @comid"/>
+           <log msg="out respcode: @respcode"/>	
+                 
+           <if condition="@respcode!='0'">
+                 <onTrue>
+                     <log  msg="Excute sp return Error"/>
+                     <sleep period="1000000"/>
+	             <exit/>
+                 </onTrue>
+                 <onFalse>
+                      <log msg="respcode is 0 ok"/>
+                     <if condition="@menu=='*'">
+                         <onTrue>
+                            <log msg="menu is null"/>
+                         </onTrue>
+                         <onFalse>
+                            <log msg="menu is not null"/>
+ 	                    <sendmsg sendto="@ORGIMOBILE" content="@menu" decode="FALSE">
+	                       <onError>
+	                              <log msg="send msg:@ORGIMOBILE error"/>
+	                              <sleep period="1000000"/>
+	                              <exit/>
+	                        </onError>
+	                   </sendmsg>	                           
+                         </onFalse>
+                     </if>
+                     <if condition="@socketstr=='*'">
+                         <onTrue>
+                            <log msg="socketstr is null"/>
+                         </onTrue>
+                         <onFalse>
+                               <if condition="@comid=='ZT'">
+                                   <onTrue>
+                                      <dllcall use="gamelib" function="SendMsg">
+                                         <parameter type="STRING" direct="INPUT" value="192.168.100.244"/>
+                                         <parameter type="STRING" direct="INPUT" value="8000"/>
+                                         <parameter type="STRING" direct="INPUT" value="@socketstr"/>
+                                         <parameter type="STRING" direct="OUTPUT" value="@outcode"/>
+                                         <onError>
+                                              <log msg="out put error:@outcode"/>
+                                         </onError>
+                                      </dllcall>
+                                      <sendmsg sendto="@ORGIMOBILE" content="@socketstr" decode="FALSE">
+	                                    <onError>
+	                                         <log msg="send msg:@ORGIMOBILE error"/>
+	                                         <sleep period="1000000"/>
+	                                         <exit/>
+	                                    </onError>
+	                              </sendmsg>	                                      
+                                   </onTrue>
+                                   <onFalse>
+                                        <log msg="comid not define"/>
+                                   </onFalse>
+                               </if>
+                        </onFalse>
+                     </if>
+                 </onFalse>
+           </if>
+	</smp>
+	
+	<smp name="A">
+	   <recvmsg>
+	     <command name="A"/>
+           </recvmsg>
+           <dlllib label="gamelib" library="/home/smrun/smmid/extmod/libPalmGame.so"/>
+           
+	   <assign name="@SERVICE_ID" value="YXYW"/>          
+	   <assign name="@DATA_TYPE" 	value="0"/>
+	   <assign name="@DATA_ENCODE" value="2"/>
+	   <var    name="socketstr" type="STRING" value=""/>
+	   <var    name="respcode" type="STRING" value=""/>
+	   <var    name="menu" type="STRING" value=""/>
+	   <var    name="comid" type="STRING" value=""/>
+	   <var    name="outcode" type="STRING" value=""/>
+	   
+	   <ds label="cmis" dbname="dbcmis" usr="editor" passwd="<REDACTED:DB_PASSWORD>">
+	       <onDBError>
+	          <log msg="Can't connect to database dbcmis"/>
+	          <sleep period="1000000"/>
+	          <exit/>
+	       </onDBError>
+	       <onError>
+	          <log msg="error occured when connect to database"/>
+       	          <sleep period="1000000"/>
+	          <exit/>
+               </onError>
+	   </ds>
+	   <log msg="gsmno is : @ORGIMOBILE" />
+	   <log msg="@MSGCONTENT" />	              
+	   <procedure label="sp2" use="cmis" name="sp_get_game_info">
+	      <param type="INPUT" value="@ORGIMOBILE"/>
+	      <param type="INPUT" value="@MSGCONTENT"/>
+
+	      <param type="OUTPUT" value="@socketstr"/>
+	      <param type="OUTPUT" value="@menu"/>
+	      <param type="OUTPUT" value="@comid"/>	      
+	      <param type="OUTPUT" value="@respcode"/>
+	      
+              <onDBError>
+		<log msg="onDBError: PROC´íÎó,ÍË³ö"/>
+		<log msg="out menu is: @menu "/>
+		<log msg="out code is: @respcode "/>
+		
+                <sleep period="1000000"/>
+	        <exit/>
+              </onDBError>
+              <onError>
+		<log msg="onError: PROC´íÎó,ÍË³ö"/>
+                <sleep period="1000000"/>
+	        <exit/>
+              </onError>
+           </procedure>
+           <log msg="out menu: @menu"/>	
+           <log msg="out socketstr: @socketstr"/>	
+           <log msg="out respcode: @respcode"/>	
+                 
+           <if condition="@respcode!='0'">
+                 <onTrue>
+                     <log  msg="Excute sp return Error"/>
+                     <sleep period="1000000"/>
+	             <exit/>
+                 </onTrue>
+                 <onFalse>
+                     <if condition="@menu=='*'">
+                         <onTrue>
+                            <log msg="menu is null"/>
+                         </onTrue>
+                         <onFalse>
+                            <log msg="menu is not null"/>
+ 	                    <sendmsg sendto="@ORGIMOBILE" content="@menu" decode="FALSE">
+	                       <onError>
+	                              <log msg="send msg:@ORGIMOBILE error"/>
+	                              <sleep period="1000000"/>
+	                              <exit/>
+	                        </onError>
+	                   </sendmsg>	                           
+                         </onFalse>
+                     </if>
+                     <if condition="@socketstr=='*'">
+                         <onTrue>
+                            <log msg="socketstr is null"/>
+                         </onTrue>
+                         <onFalse>
+                               <log msg="comid is ZT"/>
+                               <if condition="@comid=='ZT'">
+                                   <onTrue>
+                                      <dllcall use="gamelib" function="SendMsg">
+                                         <parameter type="STRING" direct="INPUT" value="192.168.100.244"/>
+                                         <parameter type="STRING" direct="INPUT" value="8000"/>
+                                         <parameter type="STRING" direct="INPUT" value="@socketstr"/>
+                                         <parameter type="STRING" direct="OUTPUT" value="@outcode"/>
+                                         <onError>
+                                              <log msg="out put error:@outcode"/>
+                                         </onError>
+                                                    
+                                     </dllcall>
+                                     <sendmsg sendto="@ORGIMOBILE" content="@socketstr" decode="FALSE">
+	                                    <onError>
+	                                         <log msg="send msg:@ORGIMOBILE error"/>
+	                                         <sleep period="1000000"/>
+	                                         <exit/>
+	                                    </onError>
+	                             </sendmsg>	                                     
+                                   </onTrue>
+                                   <onFalse>
+                                        <log msg="comid not define"/>
+                                   </onFalse>
+                               </if>
+                           
+                         </onFalse>
+ 
+                     </if>
+                 </onFalse>
+           </if>
+           
+	</smp>
+	
+	<smp name="B">
+	   <recvmsg>
+	     <command name="B"/>
+           </recvmsg>
+           <dlllib label="gamelib" library="/home/smrun/smmid/extmod/libPalmGame.so"/>
+           
+	   <assign name="@SERVICE_ID" value="YXYW"/>          
+	   <assign name="@DATA_TYPE" 	value="0"/>
+	   <assign name="@DATA_ENCODE" value="2"/>
+	   <var    name="socketstr" type="STRING" value=""/>
+	   <var    name="respcode" type="STRING" value=""/>
+	   <var    name="menu" type="STRING" value=""/>
+	   <var    name="comid" type="STRING" value=""/>
+	   <var    name="outcode" type="STRING" value=""/>	   
+	   
+	   <ds label="cmis" dbname="dbcmis" usr="editor" passwd="<REDACTED:DB_PASSWORD>">
+	       <onDBError>
+	          <log msg="Can't connect to database dbcmis"/>
+	          <sleep period="1000000"/>
+	          <exit/>
+	       </onDBError>
+	       <onError>
+	          <log msg="error occured when connect to database"/>
+       	          <sleep period="1000000"/>
+	          <exit/>
+               </onError>
+	   </ds>
+	   <log msg="gsmno is : @ORGIMOBILE" />
+	   <log msg="@MSGCONTENT" />	              
+	   <procedure label="sp2" use="cmis" name="sp_get_game_info">
+	      <param type="INPUT" value="@ORGIMOBILE"/>
+	      <param type="INPUT" value="@MSGCONTENT"/>
+
+	      <param type="OUTPUT" value="@socketstr"/>
+	      <param type="OUTPUT" value="@menu"/>
+	      <param type="OUTPUT" value="@comid"/>	      
+	      <param type="OUTPUT" value="@respcode"/>
+	      
+              <onDBError>
+		<log msg="onDBError: PROC´íÎó,ÍË³ö"/>
+		<log msg="out menu is: @menu "/>
+		<log msg="out code is: @respcode "/>
+		
+                <sleep period="1000000"/>
+	        <exit/>
+              </onDBError>
+              <onError>
+		<log msg="onError: PROC´íÎó,ÍË³ö"/>
+                <sleep period="1000000"/>
+	        <exit/>
+              </onError>
+           </procedure>
+           <log msg="out menu: @menu"/>	
+           <log msg="out socketstr: @socketstr"/>	
+           <log msg="out respcode: @respcode"/>	
+                 
+           <if condition="@respcode!='0'">
+                 <onTrue>
+                     <log  msg="Excute sp return Error"/>
+                     <sleep period="1000000"/>
+	             <exit/>
+                 </onTrue>
+                 <onFalse>
+                      <log msg="respcode is 0 ok"/>
+                     <if condition="@menu=='*'">
+                         <onTrue>
+                            <log msg="menu is null"/>
+                         </onTrue>
+                         <onFalse>
+                            <log msg="menu is not null"/>
+ 	                    <sendmsg sendto="@ORGIMOBILE" content="@menu" decode="FALSE">
+	                       <onError>
+	                              <log msg="send msg:@ORGIMOBILE error"/>
+	                              <sleep period="1000000"/>
+	                              <exit/>
+	                        </onError>
+	                   </sendmsg>	                           
+                         </onFalse>
+                     </if>
+                     <if condition="@socketstr=='*'">
+                         <onTrue>
+                            <log msg="socketstr is null"/>
+                         </onTrue>
+                         <onFalse>
+                               <log msg="comid is ZT"/>
+                               <if condition="@comid=='ZT'">
+                                   <onTrue>
+                                      <dllcall use="gamelib" function="SendMsg">
+                                         <parameter type="STRING" direct="INPUT" value="192.168.100.244"/>
+                                         <parameter type="STRING" direct="INPUT" value="8000"/>
+                                         <parameter type="STRING" direct="INPUT" value="@socketstr"/>
+                                         <parameter type="STRING" direct="OUTPUT" value="@outcode"/>
+                                         <onError>
+                                              <log msg="out put error: @outcode"/>
+                                         </onError>
+                                                   
+                                     </dllcall>
+                                     <sendmsg sendto="@ORGIMOBILE" content="@socketstr" decode="FALSE">
+	                                    <onError>
+	                                         <log msg="send msg:@ORGIMOBILE error"/>
+	                                         <sleep period="1000000"/>
+	                                         <exit/>
+	                                    </onError>
+	                             </sendmsg>	                                      
+                                   </onTrue>
+                                   <onFalse>
+                                        <log msg="comid not define"/>
+                                   </onFalse>
+                               </if>
+                           
+                         </onFalse>
+                  
+                     </if>
+                 </onFalse>
+           </if>
+           
+	</smp>
+	
+
+				
+        <smprelation>
+          <psmp name="ztmo" flag="START">
+            <follow name="ztmo" receivemsg="YX"/>
+            <follow name="A" receivemsg="A"/>
+            <follow name="B" receivemsg="B"/>
+
+ 
+          </psmp>
+          <psmp name="A">
+            <follow name="ztmo" receivemsg="YX"/>
+            <follow name="A" receivemsg="A"/>
+            <follow name="B" receivemsg="B"/>
+
+          </psmp>
+          <psmp name="B">
+            <follow name="ztmo" receivemsg="YX"/>
+            <follow name="A" receivemsg="A"/>
+            <follow name="B" receivemsg="B"/>
+
+          </psmp>
+
+        </smprelation>	
+
+</smpxml>	

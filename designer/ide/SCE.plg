@@ -1,0 +1,206 @@
+<html>
+<body>
+<pre>
+<h1>Build Log</h1>
+<h3>
+--------------------Configuration: SCE - Win32 Release--------------------
+</h3>
+<h3>Command Lines</h3>
+Creating command line "rc.exe /l 0x804 /fo"Release/SCE.res" /d "NDEBUG" "F:\Application\GoSun\SCE\SCE\SCE.rc"" 
+Creating temporary file "e:\Temp\RSP5BF.tmp" with contents
+[
+/nologo /MT /W3 /GX /O2 /D "WIN32" /D "NDEBUG" /D "_WINDOWS" /D "_MBCS" /Fp"Release/SCE.pch" /Yu"stdafx.h" /Fo"Release/" /Fd"Release/" /FD /c 
+"F:\Application\GoSun\SCE\SCE\BuildMsg.cpp"
+"F:\Application\GoSun\SCE\SCE\CellAlgorithm.cpp"
+"F:\Application\GoSun\SCE\SCE\CellAssign.cpp"
+"F:\Application\GoSun\SCE\SCE\CellDllCall.cpp"
+"F:\Application\GoSun\SCE\SCE\CellDllLib.cpp"
+"F:\Application\GoSun\SCE\SCE\CellDS.cpp"
+"F:\Application\GoSun\SCE\SCE\CellEnd.cpp"
+"F:\Application\GoSun\SCE\SCE\CellFile.cpp"
+"F:\Application\GoSun\SCE\SCE\CellIf.cpp"
+"F:\Application\GoSun\SCE\SCE\CellLog.cpp"
+"F:\Application\GoSun\SCE\SCE\CellObject.cpp"
+"F:\Application\GoSun\SCE\SCE\CellProc.cpp"
+"F:\Application\GoSun\SCE\SCE\CellRecvMsg.cpp"
+"F:\Application\GoSun\SCE\SCE\CellSendMsg.cpp"
+"F:\Application\GoSun\SCE\SCE\CellSleep.cpp"
+"F:\Application\GoSun\SCE\SCE\CellSmp.cpp"
+"F:\Application\GoSun\SCE\SCE\CellSQL.cpp"
+"F:\Application\GoSun\SCE\SCE\CellStart.cpp"
+"F:\Application\GoSun\SCE\SCE\CellVar.cpp"
+"F:\Application\GoSun\SCE\SCE\ChildFrm.cpp"
+"F:\Application\GoSun\SCE\SCE\CompileDlg.cpp"
+"F:\Application\GoSun\SCE\SCE\CompileXML.cpp"
+"F:\Application\GoSun\SCE\SCE\DlgAlgorithm.cpp"
+"F:\Application\GoSun\SCE\SCE\DlgAssign.cpp"
+"F:\Application\GoSun\SCE\SCE\DlgDllCall.cpp"
+"F:\Application\GoSun\SCE\SCE\DlgDllLib.cpp"
+"F:\Application\GoSun\SCE\SCE\DlgDS.cpp"
+"F:\Application\GoSun\SCE\SCE\DlgFile.cpp"
+"F:\Application\GoSun\SCE\SCE\DlgIf.cpp"
+"F:\Application\GoSun\SCE\SCE\DlgLog.cpp"
+"F:\Application\GoSun\SCE\SCE\DlgProc.cpp"
+"F:\Application\GoSun\SCE\SCE\DlgRecvMsg.cpp"
+"F:\Application\GoSun\SCE\SCE\DlgSendMsg.cpp"
+"F:\Application\GoSun\SCE\SCE\DlgSleep.cpp"
+"F:\Application\GoSun\SCE\SCE\DlgSmp.cpp"
+"F:\Application\GoSun\SCE\SCE\DlgSQL.cpp"
+"F:\Application\GoSun\SCE\SCE\DlgSrcHead.cpp"
+"F:\Application\GoSun\SCE\SCE\DlgVar.cpp"
+"F:\Application\GoSun\SCE\SCE\GInfo.cpp"
+"F:\Application\GoSun\SCE\SCE\GoRecNod.cpp"
+"F:\Application\GoSun\SCE\SCE\MainFrm.cpp"
+"F:\Application\GoSun\SCE\SCE\PrjCreate.cpp"
+"F:\Application\GoSun\SCE\SCE\scbarg.cpp"
+"F:\Application\GoSun\SCE\SCE\SCE.cpp"
+"F:\Application\GoSun\SCE\SCE\SCEDoc.cpp"
+"F:\Application\GoSun\SCE\SCE\SCEView.cpp"
+"F:\Application\GoSun\SCE\SCE\sizecbar.cpp"
+"F:\Application\GoSun\SCE\SCE\Splash.cpp"
+"F:\Application\GoSun\SCE\SCE\Utils.cpp"
+]
+Creating command line "cl.exe @e:\Temp\RSP5BF.tmp" 
+Creating temporary file "e:\Temp\RSP5C0.tmp" with contents
+[
+/nologo /MT /W3 /GX /O2 /D "WIN32" /D "NDEBUG" /D "_WINDOWS" /D "_MBCS" /Fp"Release/SCE.pch" /Yc"stdafx.h" /Fo"Release/" /Fd"Release/" /FD /c 
+"F:\Application\GoSun\SCE\SCE\StdAfx.cpp"
+]
+Creating command line "cl.exe @e:\Temp\RSP5C0.tmp" 
+Creating temporary file "e:\Temp\RSP5C1.tmp" with contents
+[
+/nologo /subsystem:windows /incremental:no /pdb:"Release/SCE.pdb" /machine:I386 /out:"Release/SCE.exe" 
+.\Release\BuildMsg.obj
+.\Release\CellAlgorithm.obj
+.\Release\CellAssign.obj
+.\Release\CellDllCall.obj
+.\Release\CellDllLib.obj
+.\Release\CellDS.obj
+.\Release\CellEnd.obj
+.\Release\CellFile.obj
+.\Release\CellIf.obj
+.\Release\CellLog.obj
+.\Release\CellObject.obj
+.\Release\CellProc.obj
+.\Release\CellRecvMsg.obj
+.\Release\CellSendMsg.obj
+.\Release\CellSleep.obj
+.\Release\CellSmp.obj
+.\Release\CellSQL.obj
+.\Release\CellStart.obj
+.\Release\CellVar.obj
+.\Release\ChildFrm.obj
+.\Release\CompileDlg.obj
+.\Release\CompileXML.obj
+.\Release\DlgAlgorithm.obj
+.\Release\DlgAssign.obj
+.\Release\DlgDllCall.obj
+.\Release\DlgDllLib.obj
+.\Release\DlgDS.obj
+.\Release\DlgFile.obj
+.\Release\DlgIf.obj
+.\Release\DlgLog.obj
+.\Release\DlgProc.obj
+.\Release\DlgRecvMsg.obj
+.\Release\DlgSendMsg.obj
+.\Release\DlgSleep.obj
+.\Release\DlgSmp.obj
+.\Release\DlgSQL.obj
+.\Release\DlgSrcHead.obj
+.\Release\DlgVar.obj
+.\Release\GInfo.obj
+.\Release\GoRecNod.obj
+.\Release\MainFrm.obj
+.\Release\PrjCreate.obj
+.\Release\scbarg.obj
+.\Release\SCE.obj
+.\Release\SCEDoc.obj
+.\Release\SCEView.obj
+.\Release\sizecbar.obj
+.\Release\Splash.obj
+.\Release\StdAfx.obj
+.\Release\Utils.obj
+.\Release\SCE.res
+]
+Creating command line "link.exe @e:\Temp\RSP5C1.tmp"
+<h3>Output Window</h3>
+Compiling resources...
+Compiling...
+StdAfx.cpp
+Compiling...
+BuildMsg.cpp
+CellAlgorithm.cpp
+CellAssign.cpp
+CellDllCall.cpp
+CellDllLib.cpp
+CellDS.cpp
+CellEnd.cpp
+CellFile.cpp
+CellIf.cpp
+CellLog.cpp
+CellObject.cpp
+CellProc.cpp
+CellRecvMsg.cpp
+CellSendMsg.cpp
+CellSleep.cpp
+CellSmp.cpp
+CellSQL.cpp
+Will link with GO++ library named: go32sr (Static MFC, MBCS, Release Mode)
+CellStart.cpp
+CellVar.cpp
+ChildFrm.cpp
+Generating Code...
+Will link with GO++ library named: go32sr (Static MFC, MBCS, Release Mode)
+Compiling...
+CompileDlg.cpp
+CompileXML.cpp
+DlgAlgorithm.cpp
+Will link with GO++ library named: go32sr (Static MFC, MBCS, Release Mode)
+DlgAssign.cpp
+DlgDllCall.cpp
+DlgDllLib.cpp
+DlgDS.cpp
+DlgFile.cpp
+DlgIf.cpp
+DlgLog.cpp
+DlgProc.cpp
+DlgRecvMsg.cpp
+DlgSendMsg.cpp
+DlgSleep.cpp
+DlgSmp.cpp
+DlgSQL.cpp
+Will link with GO++ library named: go32sr (Static MFC, MBCS, Release Mode)
+DlgSrcHead.cpp
+DlgVar.cpp
+GInfo.cpp
+GoRecNod.cpp
+Generating Code...
+Will link with GO++ library named: go32sr (Static MFC, MBCS, Release Mode)
+Compiling...
+MainFrm.cpp
+Will link with GO++ library named: go32sr (Static MFC, MBCS, Release Mode)
+F:\Application\GoSun\SCE\SCE\MainFrm.cpp(865) : warning C4102: 'end' : unreferenced label
+PrjCreate.cpp
+scbarg.cpp
+Will link with GO++ library named: go32sr (Static MFC, MBCS, Release Mode)
+SCE.cpp
+SCEDoc.cpp
+Will link with GO++ library named: go32sr (Static MFC, MBCS, Release Mode)
+Will link with GO++ library named: go32sr (Static MFC, MBCS, Release Mode)
+F:\Application\GoSun\SCE\SCE\SCEDoc.cpp(426) : warning C4101: 'e' : unreferenced local variable
+SCEView.cpp
+sizecbar.cpp
+Will link with GO++ library named: go32sr (Static MFC, MBCS, Release Mode)
+Splash.cpp
+Utils.cpp
+Generating Code...
+Will link with GO++ library named: go32sr (Static MFC, MBCS, Release Mode)
+Linking...
+
+
+
+<h3>Results</h3>
+SCE.exe - 0 error(s), 2 warning(s)
+</pre>
+</body>
+</html>

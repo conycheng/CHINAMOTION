@@ -1,0 +1,27 @@
+archive	extracted	skipped	error
+designer/legacy_releases/release2/console/tui.tar	4	22	
+designer/legacy_releases/release2/console/common/clripc.tar	0	18	
+designer/legacy_releases/release2/console/common/com.tar	0	13	
+designer/legacy_releases/release2/gui2.0/gui-h.tar	40	1	
+designer/legacy_releases/release2/gui2.0/gui.tar	5	0	
+designer/legacy_releases/release2/gui2.0/install-gui/install-gui.tar	4	0	
+designer/legacy_releases/release2/gui2.0/install-rload/install-rload.tar	4	0	
+designer/legacy_releases/release2/gw-reader/install-ree/install-ree.tar	3	0	
+designer/legacy_releases/release2/momt/momt_src.tar	6	19	
+designer/legacy_releases/release2/momt/install/momt_install.tar	5	0	
+designer/legacy_releases/release2/momt/src/gg.tar	1	14	
+designer/legacy_releases/release2/smsomc/smsomc_src.tar	1	37	
+designer/legacy_releases/release2/smsomc/install/install_smsomc.tar	8	0	
+designer/legacy_releases/release2/vslink/back.tar	117	0	
+designer/legacy_releases/release2/vslink/smlink_src.tar	22	90	
+designer/legacy_releases/release2/vslink/install/smlink_install.tar	8	0	
+designer/legacy_releases/release2/xmlparser/src_xmlparser.tar	0	17	
+designer/legacy_releases/TinyXML/t.tar	0	4	
+gateway/config/smgfe-1.0-bin.tar	0	17	
+gateway/config/smgfe-1.0-bin.tar.gz	0	16	
+gateway/smgp_release/dbtest.tar.gz	0	8	
+messaging/engine/smmain/smmid-bin.tar.gz	13	1	
+platform/third_party/freeradius/freeradius-0.5.tar.gz	0	483	
+platform/third_party/freeradius/freeradius-0.7.1.tar.gz	0	945	
+designer/legacy_releases/release2/vslink/vslink/smlink_src.tar	0	105	
+designer/legacy_releases/release2/vslink/vslink/install/smlink_install.tar	8	0	

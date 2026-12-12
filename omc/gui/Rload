@@ -1,0 +1,27 @@
+CPP = c++
+OBJS = \
+	../console/common/ComZoneBase.o \
+	../console/common/SHMConsole.o \
+	tinyxml.o \
+	tinyxmlerror.o \
+	tinyxmlparser.o \
+	tinystr.o
+
+all::	listen.o tcplink.o um.o rload 
+
+
+listen.o::	listen.cpp
+	$(CPP) -c listen.cpp
+
+tcplink.o::	tcplink.cpp
+	$(CPP) -c tcplink.cpp
+
+um.o::	um.cpp
+	$(CPP) -c um.cpp
+
+rload::	rload.cpp
+	$(CPP) -lpthread $(OBJS) rload.cpp listen.o tcplink.o um.o -o rload
+
+clr::
+	rm  tcplink.o  rload
+

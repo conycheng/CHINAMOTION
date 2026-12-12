@@ -1,0 +1,15 @@
+stty dec
+tset -I -Q
+MAIL=/usr/spool/mail/$USER
+DISPLAY=0:0.0; export DISPLAY;
+ORACLE_BASE=/user/oracle/app/oracle; export ORACLE_BASE;
+ORACLE_HOME=/user/oracle/app/oracle/product/8.1.5; export ORACLE_HOME;
+ORACLE_OWNER=oracle; export ORACLE_OWNER;
+ORACLE_TERM=vt220; export ORACLE_TERM;
+ORACLE_SID=szgsm; export ORACLE_SID;
+TNS_ADMIN=$ORACLE_HOME/network/admin; export TNS_ADMIN;
+NLS_LANG=AMERICAN_AMERICA.ZHS16CGB231280; export NLS_LANG;
+TERM=vt100; export TERM;
+PATH=$ORACLE_HOME/bin:$ORACLE_HOME/lib:$/usr:$/etc:/usr/bin:.:/usr/sbin
+LD_LIBRARY_PATH=$ORACLE_HOME/lib;export LD_LIBRARY_PATH
+export PATH

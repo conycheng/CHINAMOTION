@@ -1,0 +1,43 @@
+<?xml version="1.0" standalone="no" ?>
+<!-- CM_MLogic - China Motion middleware archive (1992-2004) -->
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!-- Archived source code. No open-source license is granted. -->
+<!-- See LICENSE and NOTICE for details. -->
+<ServConf>
+	<!-- cell phone -->
+	<!-- UPath Host=127.0.0.1 Port = 30326 Status = y / -->
+	<!-- DPath Host=127.0.0.1 Port = 20034 Status = y -->
+	<UPath Host=192.168.100.96 Port=5001 Status = y/>
+	<DPath Host=192.168.100.96 Port=5000 Status = y>
+		<Filter AttrName = Dest_Terminal_Id>
+			<attr value=* filter = eq />
+		</Filter>
+	</DPath>
+	
+	<!-- fixed phone -->
+	<UPath Host=192.168.100.96 Port=5005 Status = n />
+	<DPath Host=192.168.100.96 Port=5004 Status = n>
+		<Filter AttrName = Dest_Terminal_Id>
+			<attr value=133 filter = reserve />
+			<attr value=135 filter = reserve />
+ 			<attr value=136 filter = reserve />
+ 			<attr value=137 filter = reserve />
+			<attr value=138 filter = reserve />
+			<attr value=139 filter = reserve />
+ 		</Filter>
+	</DPath>
+	
+    	<PIPE ToSCP="/var/gw_to_smmid_pipe" FromSCP="/var/smmid_to_gw_pipe" />
+	<!-- 系统重新连接时间:秒-->
+	<ReConnect rTime = 10 />
+
+	<!-- Test Up Channel -->
+	<!-- status :	A -- active
+					D -- deactive 
+					-->
+	<Test Host=127.0.0.1 Port = 30326 Status = "A"/>
+	<!-- Test Down Channel -->
+	<Echo Host=127.0.0.1 Port = 20034 Status = "A"/>
+
+</ServConf>
+

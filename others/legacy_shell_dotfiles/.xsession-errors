@@ -1,0 +1,23 @@
+/etc/X11/xdm/Xsession: [: too many arguments
+SESSION_MANAGER=local/mid:/tmp/.ICE-unix/2976,tcp/mid:2234
+DEF /usr/share/enlightenment/themes/CleanBig
+subshell.c: couldn't get terminal settings: Inappropriate ioctl for device
+
+GnomeUI-WARNING **: Could not open help topics file NULL
+
+Gdk-WARNING **: GdkWindow 0x3400005 unexpectedly destroyed
+
+Gdk-WARNING **: GdkWindow 0x3000060 unexpectedly destroyed
+
+Gdk-WARNING **: GdkWindow 0x300005f unexpectedly destroyed
+
+Gdk-WARNING **: GdkWindow 0x300005e unexpectedly destroyed
+
+Gdk-WARNING **: GdkWindow 0x3000034 unexpectedly destroyed
+
+Gdk-WARNING **: GdkWindow 0x3000033 unexpectedly destroyed
+
+Gdk-WARNING **: GdkWindow 0x3000032 unexpectedly destroyed
+
+Gdk-WARNING **: GdkWindow 0x300002f unexpectedly destroyed
+Gdk-ERROR **: X connection to 0:0.0 broken (explicit kill or server shutdown).

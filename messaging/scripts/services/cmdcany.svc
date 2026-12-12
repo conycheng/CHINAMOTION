@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="ISO8859-1" standalone="no"?>
+<!-- CM_MLogic - China Motion middleware archive (1992-2004) -->
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!-- Archived source code. No open-source license is granted. -->
+<!-- See LICENSE and NOTICE for details. -->
+<!DOCTYPE smpxml SYSTEM "smpxml2.dtd">
+
+<smpxml>
+	<description>
+		<Introduction>ÈóÑ¸µ÷²é·þÎñ</Introduction>
+		<VSP_ID>cmims</VSP_ID>
+		<Service_Id>YX</Service_Id>
+		<Fee_User_Type>0</Fee_User_Type>
+		<Fee_Type>02</Fee_Type>
+		<Fee_Code>20</Fee_Code>
+	</description>
+	<smp name="cmdcany">
+	   <assign name="@DATA_TYPE" 	value="0"/>
+	   <assign name="@DATA_ENCODE" value="2"/>
+	   <assign name="@FEE_USER_TYPE" value="0"/>
+
+	   <var    name="socketstr" type="STRING" value=""/>
+	   <var    name="respcode" type="STRING" value=""/>
+	   <var    name="menu" type="STRING" value=""/>
+	   <var    name="menu1" type="STRING" value=""/>
+	   <var    name="comid" type="STRING" value=""/>
+	   <var    name="outcode" type="STRING" value=""/>
+
+
+	   <recvmsg command="DC" separator=" ">
+	       <field name="inputstr" type="STRING"/>
+	       <onError>
+	          <log msg="receive user input error"/>
+	          <sleep period="1000000"/>
+	          <exit/>
+	       </onError>
+	   </recvmsg>
+
+	   <ds label="cmis" dbname="dbcmis" usr="editor" passwd="<REDACTED:DB_PASSWORD>">
+	       <onError>
+	          <log msg="error occured when connect to database"/>
+       	          <sleep period="1000000"/>
+	          <exit/>
+               </onError>
+	       <onDBError>
+	          <log msg="Can't connect to database dbcmis"/>
+	          <sleep period="1000000"/>
+	          <exit/>
+	       </onDBError>
+	   </ds>
+	   <log msg="gsmno is : @ORGIMOBILE" />
+	   <log msg="@MSGCONTENT" />
+
+	   <procedure label="splog1" use="cmis" name="sp_mot_log">
+	      <parameter direct="INPUT" value="cmims"/>
+	      <parameter direct="INPUT" value="MO"/>
+	      <parameter direct="INPUT" value="@SERVICE_NUM"/>
+	      <parameter direct="INPUT" value="@ORGIMOBILE"/>
+	      <parameter direct="INPUT" value="@CMD"/>
+	      <parameter direct="INPUT" value="@inputstr"/>
+	      <parameter direct="OUTPUT" value="@respcode"/>
+
+              <onError>
+				<log msg="onError: mot_log PROC´íÎó,ÍË³ö"/>
+                <sleep period="1000000"/>
+		        <exit/>
+              </onError>
+              <onDBError>
+				<log msg="onDBError: mot_log PROC´íÎó,ÍË³ö"/>
+				<log msg="out code is: @respcode "/>
+                <sleep period="1000000"/>
+		        <exit/>
+              </onDBError>
+           </procedure>
+
+	   <procedure label="splfee" use="cmis" name="sp_get_feeparm_action">
+	      <parameter direct="INPUT" value="@CMD"/>
+	      <parameter direct="INPUT" value="N"/>
+	      <parameter direct="INPUT" value="@SERVICE_NUM"/>
+	      <parameter direct="OUTPUT" value="@SERVICE_ID"/>
+	      <parameter direct="OUTPUT" value="@FEE_TYPE"/>
+	      <parameter direct="OUTPUT" value="@FEE_CODE"/>
+	      <parameter direct="OUTPUT" value="@MOT_FLAG"/>
+	      <parameter direct="OUTPUT" value="@FEE_USER_TYPE"/>
+	      <parameter direct="OUTPUT" value="@REGISTERED_DELIVERY"/>
+	      <parameter direct="OUTPUT" value="@respcode"/>
+
+              <onError>
+		<log msg="onError: fee_parm PROC´íÎó,ÍË³ö"/>
+                <sleep period="1000000"/>
+	        <exit/>
+              </onError>
+              <onDBError>
+		<log msg="onDBError: fee_parm PROC´íÎó,ÍË³ö"/>
+		<log msg="out code is: @respcode "/>
+                <sleep period="1000000"/>
+	        <exit/>
+              </onDBError>
+           </procedure>
+           <if condition="@respcode != '0'">
+               <onTrue>
+                   <log msg="ÊÕ·Ñ´úÂë»òÒµÎñ´úÂëÃ»¶¨Òå"/>
+                   <sleep period="1000000"/>
+	           <exit/>
+               </onTrue>
+               <onFalse>
+                   <log msg="service_id= @SERVICE_ID"/>
+                   <log msg="fee_type= @FEE_TYPE"/>
+                   <log msg="fee_code= @FEE_CODE"/>
+                   <log msg="mot_flag= @MOT_FLAG"/>
+               </onFalse>
+           </if>
+	   <procedure label="sp1" use="cmis" name="sp_get_dc_info">
+	      <parameter direct="INPUT" value="@ORGIMOBILE"/>
+	      <parameter direct="INPUT" value="@inputstr"/>
+
+	      <parameter direct="OUTPUT" value="@socketstr"/>
+	      <parameter direct="OUTPUT" value="@menu"/>
+	      <parameter direct="OUTPUT" value="@menu1"/>
+	      <parameter direct="OUTPUT" value="@comid"/>
+	      <parameter direct="OUTPUT" value="@respcode"/>
+
+              <onError>
+		<log msg="onError: PROC´íÎó,ÍË³ö"/>
+                <sleep period="1000000"/>
+	        <exit/>
+              </onError>
+              <onDBError>
+		<log msg="onDBError: PROC´íÎó,ÍË³ö"/>
+		<log msg="out menu is: @menu "/>
+		<log msg="out code is: @respcode "/>
+
+                <sleep period="1000000"/>
+	        <exit/>
+              </onDBError>
+           </procedure>
+           <log msg="inputstr: @inputstr"/>
+           <log msg="out menu: @menu"/>
+           <log msg="out socketstr: @socketstr"/>
+           <log msg="out socketstr: @comid"/>
+           <log msg="out respcode: @respcode"/>
+
+           <if condition="@respcode!='0'">
+                 <onTrue>
+                     <log  msg="Excute sp return Error"/>
+                     <sleep period="1000000"/>
+	             <exit/>
+                 </onTrue>
+                 <onFalse>
+                      <log msg="respcode is 0 ok"/>
+                     <if condition="@menu=='*'">
+                         <onTrue>
+                            <log msg="menu is null"/>
+                         </onTrue>
+                         <onFalse>
+                            <log msg="menu is not null"/>
+ 	                    <sendmsg sendto="@ORGIMOBILE" content="@menu" decode="FALSE">
+	                       <onError>
+	                              <log msg="send msg:@ORGIMOBILE error"/>
+	                              <sleep period="1000000"/>
+	                              <exit/>
+	                        </onError>
+	                   </sendmsg>
+
+	                   <procedure label="splog2" use="cmis" name="sp_mot_log">
+	                         <parameter direct="INPUT" value="cmims"/>
+	                         <parameter direct="INPUT" value="MT"/>
+			      			<parameter direct="INPUT" value="@SERVICE_NUM"/>
+			      			<parameter direct="INPUT" value="@ORGIMOBILE"/>
+			      			<parameter direct="INPUT" value="@CMD"/>
+			     			<parameter direct="INPUT" value="@menu"/>
+			      			<parameter direct="OUTPUT" value="@respcode"/>
+
+		           			 <onError>
+								<log msg="onError: mt_log PROC´íÎó,ÍË³ö"/>
+	               				 <sleep period="1000000"/>
+			        			<exit/>
+	             			 </onError>
+	              			<onDBError>
+								<log msg="onDBError: mt_log PROC´íÎó,ÍË³ö"/>
+								<log msg="out code is: @respcode "/>
+	                			<sleep period="1000000"/>
+			        			<exit/>
+	              			</onDBError>
+		           		</procedure>
+                         </onFalse>
+                     </if>
+
+                 </onFalse>
+           </if>
+	</smp>
+
+</smpxml>

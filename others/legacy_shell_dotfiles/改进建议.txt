@@ -1,0 +1,56 @@
+ 1: DS元素对文件的处理
+      目前DS有2种,1-DB,2-File,如果文件内容以格式化的方式提供短信义务数据,那么2者可以统一处理.
+      但是我们使用文件数据源只是以文件名的一种对应关系.所以2种关系是不对对称的.
+      建议:建立文件元素.
+      <file  name = "filename.bmp"  to = "@aa"  encode = "TRUE" />
+      <file  name = "notify.txt" to = "@aa" />
+  
+ 2: 元素对象的创立规则.
+      建议SMP对建通过Service创立,SME对象通过SMP对象创立.
+      
+ 3: 系统支持哪些信号处理:
+      系统屏蔽所有的信号处理(除了SIGTERM),所以只有kill -TERM / kill / kill -9 PID.可以终止系统.其他信号无效.
+      
+      
+ 4: 加载服务的信息保存: 
+      加载过程  /service/unload/aaa.xml  ---> /service/load/aaa.xml      
+                                                        |
+                                                        V  
+                                                     Runtime                         
+      系统启动的时候不加载任何xxx.xml
+    
+ 5: 服务的动态和静态信息    
+      工作中的动态和静态信息CCommBridge反馈到外部实体.
+ 
+ 6: Manager的命令信息
+      加载,卸载,通过命令管道与Runtime通信.Manager专门一个线程处理命令接口.
+    
+ 7: SendMsg增加precode.表示要对内容解码.
+     <sendmsg to="@mobile" content="@binarymsg" decode="TRUE" />   
+     
+ 8: 增加DLL支持，通过调用DLL函数扩充系统的能力。
+     <dllcall function="int2string" library="/usr/lib/libutil.so">
+        <param name="a" type="INT" direct="INPUT" value="123"/>
+        <param name="b" type="STRING" direct="OUTPUT" value="@result" />
+        <onOK>
+        
+        </onOK>
+        <onError>
+        
+        </onError>
+     </dllcall>
+
+9: 废弃上面8,改变Dll的调用规则，使用方法类似DS
+   <dlllib label="mylib" library="/usr/lib/libutil.so" />
+   <dllcall use="mylib" function="int2string">
+        <param name="a" type="INT" direct="INPUT" value="123"/>
+        <param name="b" type="STRING" direct="OUTPUT" value="@result" />
+        <onOK>
+        
+        </onOK>
+        <onError>
+        
+        </onError>
+   </dllcall>   
+   
+   

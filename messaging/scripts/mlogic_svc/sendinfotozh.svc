@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="ISO8859-1" standalone="no"?> 
+<!-- CM_MLogic - China Motion middleware archive (1992-2004) -->
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!-- Archived source code. No open-source license is granted. -->
+<!-- See LICENSE and NOTICE for details. -->
+<!DOCTYPE smpxml SYSTEM "smpxml.dtd">
+
+<smpxml>
+	<description>
+		<Introduction>½«Öéº£·¢ÍùÁªÍ¨ÓÃ»§µÄ¶ÌÐÅËÍÖéº£¶ÌÐÅÍø¹Ø</Introduction>
+		<VSP_ID>cmims</VSP_ID>
+		<Service_Id>CMCCTEST</Service_Id>
+		<Fee_User_Type>0</Fee_User_Type>
+		<Fee_Type>01</Fee_Type>
+		<Fee_Code>0</Fee_Code>
+	</description>
+	<smp name="sendzh">
+	   <var name="content" type="STRING" value=""/>
+	   <var name="userno" type="STRING" value=""/>
+	   <var name="msgid" type="STRING" value=""/>
+	   <var name="as_respcode" type="STRING" value=""/>
+	   <var name="call_id" type="STRING" value=""/>
+	   
+	   <ds label="cmis" dbname="dbcmis" usr="editor" passwd="<REDACTED:DB_PASSWORD>">
+	       <onDBError>
+	          <log msg="Can't connect to database dbcmis"/>
+	          <sleep period="1000000"/>
+	          <exit/>
+	       </onDBError>
+	       <onError>
+	          <log msg="error occured when connect to database"/>
+       	          <sleep period="1000000"/>
+	          <exit/>
+               </onError>
+	   </ds>	   
+	   <log msg="dbcmis connect success"/>
+	   <ds label="zhdbs" dbname="zhdbs" usr="bms" passwd="<REDACTED:DB_PASSWORD>">
+	       <onDBError>
+	          <log msg="Can't connect to database zhdbs"/>
+	          <sleep period="1000000"/>
+	          <exit/>
+	       </onDBError>
+	       <onError>
+	          <log msg="error occured when connect to zh database"/>
+       	          <sleep period="1000000"/>
+	          <exit/>
+               </onError>
+	   </ds>
+	   <log msg="zhdbs connect success"/>
+	   
+
+           <sql label="selSendOne" use="cmis" execsql="SELECT call_id @call_id,user_no @userno,content @content FROM m_callmsg WHERE (call_type='Z' AND term_flag='U') and due_flag='N'">
+			<onDBError>
+				<log msg="onDBError: Ñ¡È¡·¢ËÍÊý¾ÝÊ§°Ü£¬ÍË³ö"/>
+				<sleep period="1000000"/>
+				<exit/>
+			</onDBError>
+         		<onError>
+				<log msg="onError: Ñ¡È¡·¢ËÍÊý¾ÝÊ§°Ü£¬ÍË³ö"/>
+				<sleep period="1000000"/>
+				<exit/>
+			</onError>
+			<onNOData>
+				<sleep period="1000000"/>
+				<goto label="selSendOne"/>
+			</onNOData>
+	   </sql>
+	   <log msg="user_no: @userno"/>
+
+           <procedure label="filter" use="cmis" name="sp_msg_filter">
+			<param  type="INPUT" value="@content"/>
+			<param  type="OUTPUT" value="@as_respcode"/>			
+			<onDBError>
+				<log msg="onDBError: PROC´íÎó,ÍË³ö"/>
+				<log msg="¹ýÂË´æ´¢¹ý³Ì·µ»Ø´úÂë : @as_respcode"/>
+				<goto label="selSendOne"/>
+                        </onDBError>
+			<onError>
+				<log msg="onError: PROC´íÎó,ÍË³ö"/>
+				<goto label="selSendOne"/>
+			</onError>                        		
+	   </procedure>	 
+	   <if label="filterok" condition="@as_respcode=='0'">	     
+	          <onTrue>
+                                <log msg="no filter respcode=0"/>
+                                <sql label="zhsql" use="zhdbs" execsql="SELECT seq_msgid.nextval @msgid FROM dual">	                      
+			             <onDBError>
+				            <log msg="onDBError: Ñ¡È¡·¢ËÍÊý¾ÝÊ§°Ü£¬ÍË³ö"/>
+				            <sleep period="1000000"/>
+					    <goto label="selSendOne"/>
+
+			             </onDBError>                                
+                                </sql>
+                                <log msg="msgid= @msgid"/>
+
+                                <sql label="cmissql1" use="cmis" execsql="Update m_callmsg set due_flag='Y',memo='ËÍÖéº£³É¹¦' where call_id=@call_id">	                      
+			             <onDBError>
+				            <log msg="onDBError: update m_callmsg error£¬ÍË³ö"/>
+				            <sleep period="1000000"/>
+				            <goto label="selSendOne"/>
+			             </onDBError> 
+         		             <onError>
+				             <log msg="onError: update m_callmsg  error£¬ÍË³ö"/>
+				             <sleep period="1000000"/>
+				             <goto label="selSendOne"/>
+			             </onError>	
+            
+                                </sql> 
+                                
+                                <sql label="zhsql2" use="zhdbs" execsql="insert into sms_transmit(msg_id,called_no,content,tran_date,sendflag,userid,memo) values(@msgid,@userno,@content,sysdate,'N','szinfo','ÉîÛÚËÍ»Ø')">	                      
+			             <onDBError>
+				            <log msg="onDBError: insert into sms_transmit error£¬ÍË³ö"/>
+				            <sleep period="1000000"/>
+          			             <goto label="selSendOne"/>
+			             </onDBError> 
+         		             <onError>
+				             <log msg="onError: insert into sms_transmit error£¬ÍË³ö"/>
+				             <sleep period="1000000"/>
+				             <goto label="selSendOne"/>
+			             </onError>			                                            
+                                </sql>  
+
+                                <goto label="selSendOne"/>	
+                  </onTrue>                                                                            
+	          <onFalse>
+		                <log msg="update callmsg set flag='E' for filter msg flag"/>
+				<sql use="cmis" execsql="UPDATE m_callmsg SET due_flag='E',memo='ÓÐ·Ç·¨×Ö·û±»¹ýÂË' WHERE call_id=@call_id">
+					<onDBError>
+						<log msg="onDBError: UPDATE±êÖ¾Î»Îª'E'´íÎó£¬ÖÂÃü´íÎó"/>
+						<sleep period="1000000"/>
+						<goto label="selSendOne"/>
+					</onDBError>
+					<onError>
+						<log msg="onError: UPDATE±êÖ¾Î»Îª'E'´íÎó£¬ÖÂÃü´íÎó"/>
+						<sleep period="1000000"/>
+						<goto label="selSendOne"/>
+					</onError>
+				</sql>
+
+				<goto label="selSendOne"/>
+		       	          
+	          </onFalse>
+	   </if>
+
+ 	</smp>
+</smpxml>	

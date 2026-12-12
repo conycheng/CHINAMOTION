@@ -1,0 +1,4 @@
+#!/bin/sh
+tui -n<<!
+unload $1 
+exit

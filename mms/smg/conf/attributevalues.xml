@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!-- CM_MLogic - China Motion middleware archive (1992-2004) -->
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!-- Archived source code. No open-source license is granted. -->
+<!-- See LICENSE and NOTICE for details. -->
+<!--
+    Attribute Value Definition
+-->
+<AttributeValue>
+	<Attribute name="Data_Type">
+		<ValueItem name="Character String" value="0"/>
+		<ValueItem name="OTA Operation" value="1"/>
+		<ValueItem name="Image" value="2"/>
+		<ValueItem name="Ring Tong" value="3"/>
+		<ValueItem name="Other Binary Octets" value="4"/>
+	</Attribute>
+	<Attribute name="Data_Encode">
+		<ValueItem name="Default Alphabet" value="0"/>
+		<ValueItem name="English" value="1"/>
+		<ValueItem name="GB" value="2"/>
+		<ValueItem name="B5" value="3"/>
+		<ValueItem name="Other UCS2" value="4"/>
+		<ValueItem name="JPG" value="65"/>
+		<ValueItem name="BMP" value="65"/>
+		<ValueItem name="Monophonemic" value="129"/>
+		<ValueItem name="Chord" value="130"/>
+	</Attribute>
+	<Attribute name="Fee_User_Type">
+		<ValueItem name="Charge to Dest_Terminal_Id" value="0"/>
+		<ValueItem name="Charge to Src_Terminal_Id" value="1"/>
+		<ValueItem name="Charge to VSP" value="2"/>
+		<ValueItem name="Charge by Fee_Terminal_Id" value="3"/>
+	</Attribute>
+	<Attribute name="Error_Code">
+		<ValueItem name="OK" value="0"/>
+		<ValueItem name="Invalid Message Type" value="1"/>
+		<ValueItem name="Invalid Sequence" value="2"/>
+		<ValueItem name="Require More Attribute" value="3"/>
+		<ValueItem name="Invalid Src_Terminal_Id" value="5"/>
+		<ValueItem name="Invalid Dest_Terminal_Id" value="6"/>
+		<ValueItem name="Invalid Time Value" value="7"/>
+		<ValueItem name="Invalid Content" value="8"/>
+		<ValueItem name="Invalid Attribute Value" value="9"/>
+		<ValueItem name="Invalid Fee_Code" value="10"/>
+		<ValueItem name="Invalid Service_Id" value="11"/>
+		<ValueItem name="Invalid Fee_Type" value="12"/>
+		<ValueItem name="Invalid Fee_User_Type" value="13"/>
+		<ValueItem name="System Error" value="128"/>
+		<ValueItem name="Invalid VSP_ID" value="129"/>
+		<ValueItem name="Invalid SMG_ID" value="130"/>
+		<ValueItem name="No route" value="131"/>
+		<ValueItem name="Filtered" value="132"/>
+		<ValueItem name="Unknown Error" value="255"/>
+	</Attribute>
+	<Attribute name="Message_State">
+		<ValueItem name="ENROUTE" value="1"/>
+		<ValueItem name="DELIVERED" value="2"/>
+		<ValueItem name="EXPIRED" value="3"/>
+		<ValueItem name="DELETED" value="4"/>
+		<ValueItem name="UNDELIVERABLE" value="5"/>
+		<ValueItem name="ACCEPTED" value="6"/>
+		<ValueItem name="UNKNOWN" value="7"/>
+		<ValueItem name="REJECTED" value="8"/>
+	</Attribute>
+	<Attribute name="Mobile_Type">
+		<ValueItem name="Reserved" value="0"/>
+		<ValueItem name="Nokia" value="1"/>
+		<ValueItem name="Motolora" value="2"/>
+		<ValueItem name="Ericsson" value="3"/>
+	</Attribute>
+        <Attribute name="Message_Style">
+                <ValueItem name="Reserved" value="0"/>
+                <ValueItem name="Remove Subscribe" value="1"/>
+                <ValueItem name="Subscribe Request" value="2"/>
+                <ValueItem name="Order Programme" value="3"/>
+                <ValueItem name="Subscribe" value="4"/>
+                <ValueItem name="Interactive Subscribe" value="5"/>
+                <ValueItem name="Information Query" value="6"/>
+        </Attribute>
+        <Attribute name="Subscribe_Type">
+                <ValueItem name="Remove Subscribe" value="0"/>
+                <ValueItem name="Subscribe Infomation" value="1"/>
+                <ValueItem name="Order Information" value="2"/>
+                <ValueItem name="Interactinve Subscribe and Order" value="3"/>
+                <ValueItem name="Reserved" value="4"/>
+        </Attribute>
+        <Attribute name="Request_Method">
+                <ValueItem name="Reserved" value="0"/>
+                <ValueItem name="Menu or Single-Chioce" value="1"/>
+                <ValueItem name="Confirmation" value="2"/>
+                <ValueItem name="Multi-Chioce" value="3"/>
+                <ValueItem name="Data Input" value="4"/>
+                <ValueItem name="Screen Infomation Input" value="5"/>
+                <ValueItem name="Main Menu Return" value="6"/>
+        </Attribute>
+        <Attribute name="Area_Code">
+                <ValueItem name="Local Service" value="0"/>
+                <ValueItem name="National Service" value="1"/>
+        </Attribute>
+        <Attribute name="Operation_Code">
+                <ValueItem name="Other" value="0x0000"/>
+                <ValueItem name="Interative Subscribe" value="0x8081"/>
+                <ValueItem name="Non-Interative Subscribe" value="0x8082"/>
+                <ValueItem name="Information Order" value="0x8083"/>
+                <ValueItem name="Software Upgrade" value="0x8084"/>
+                <ValueItem name="Ring-Tone Download" value="0x8085"/>
+                <ValueItem name="Locution" value="0x8086"/>
+                <ValueItem name="CDR Details Query" value="0x8087"/>
+                <ValueItem name="CDR Query" value="0x8088"/>
+        </Attribute>
+</AttributeValue>

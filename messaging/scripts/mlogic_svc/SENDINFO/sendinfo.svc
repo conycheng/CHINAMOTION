@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="ISO8859-1" standalone="no"?>
+<!-- CM_MLogic - China Motion middleware archive (1992-2004) -->
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!-- Archived source code. No open-source license is granted. -->
+<!-- See LICENSE and NOTICE for details. -->
+<!DOCTYPE smpxml SYSTEM "smpxml.dtd">
+<smpxml>
+	<description>
+		<Introduction>send info test</Introduction>
+		<VSP_ID>szptt</VSP_ID>
+		<Service_Id>PSW</Service_Id>
+		<Fee_User_Type>0</Fee_User_Type>
+		<Fee_Type>01</Fee_Type>
+		<Fee_Code>0</Fee_Code>
+	</description>
+
+	<smp name="sendinfo">
+		<assign label="Assign6" value="0" name="@DATA_TYPE" >
+			<onOK>
+				<goto label="Assign7"/>
+			</onOK>
+		</assign>
+		<assign label="Assign7" value="2" name="@DATA_ENCODE" >
+			<onOK>
+				<goto label="RecvMsg10"/>
+			</onOK>
+		</assign>
+		<recvmsg label="RecvMsg10" command="PP" seperate="" >
+			<onOk>
+				<goto label="SendMsg1"/>
+			</onOk>
+			<onError>
+				<goto label="Log11"/>
+			</onError>
+		</recvmsg>
+		<log label="Log11" msg="receive error" >
+			<onOK>
+				<goto label="Sleep12"/>
+			</onOK>
+		</log>
+		<sleep label="Sleep12" period="1000000" >
+			<onOK>
+				<exit/>
+			</onOK>
+		</sleep>
+		<sendmsg label="SendMsg1" sendto="@ORGIMOBILE" content="@MSGCONTENT" decode="FALSE" >
+			<onOK>
+				<goto label="Log3"/>
+			</onOK>
+			<onError>
+				<goto label="Sleep4"/>
+			</onError>
+		</sendmsg>
+		<sleep label="Sleep4" period="10000000" >
+			<onOK>
+				<exit/>
+			</onOK>
+		</sleep>
+		<log label="Log3" msg="sendinfo success to @MSGCONTENT content id @ORGIMOBILE" >
+			<onOK>
+				<goto label="Sleep4"/>
+			</onOK>
+		</log>
+	</smp>
+
+</smpxml>

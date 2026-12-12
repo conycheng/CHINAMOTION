@@ -1,0 +1,2 @@
+rm -r -f /home/smrun/smmid/log/db2mob.svc/smp1/*.bak
+

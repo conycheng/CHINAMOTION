@@ -1,0 +1,678 @@
+
+;; Function main
+
+53 registers.
+
+Register 21 used 3 times across 0 insns; pref DIREG, else GENERAL_REGS; pointer.
+
+Register 22 used 2 times across 0 insns; pref AREG, else GENERAL_REGS.
+
+Register 23 used 3 times across 0 insns; pref DIREG, else GENERAL_REGS; pointer.
+
+Register 24 used 2 times across 0 insns; pref AREG, else GENERAL_REGS.
+
+Register 25 used 3 times across 0 insns; pref DIREG, else GENERAL_REGS; pointer.
+
+Register 26 used 2 times across 0 insns; pref AREG, else GENERAL_REGS.
+
+Register 27 used 2 times across 0 insns; GENERAL_REGS or none; pointer.
+
+Register 28 used 2 times across 0 insns; GENERAL_REGS or none.
+
+Register 30 used 2 times across 0 insns; pref AREG, else GENERAL_REGS.
+
+Register 31 used 2 times across 0 insns; pref AREG, else GENERAL_REGS.
+
+Register 32 used 2 times across 0 insns; GENERAL_REGS or none.
+
+Register 33 used 2 times across 0 insns; GENERAL_REGS or none; pointer.
+
+Register 34 used 2 times across 0 insns; GENERAL_REGS or none.
+
+Register 35 used 2 times across 0 insns; GENERAL_REGS or none; pointer.
+
+Register 36 used 2 times across 0 insns; GENERAL_REGS or none.
+
+Register 37 used 2 times across 0 insns; GENERAL_REGS or none; pointer.
+
+Register 38 used 2 times across 0 insns; GENERAL_REGS or none; pointer.
+
+Register 39 used 2 times across 0 insns; GENERAL_REGS or none; pointer.
+
+Register 40 used 2 times across 0 insns; GENERAL_REGS or none; pointer.
+
+Register 41 used 2 times across 0 insns; GENERAL_REGS or none; pointer.
+
+Register 42 used 2 times across 0 insns; GENERAL_REGS or none; pointer.
+
+Register 43 used 2 times across 0 insns; GENERAL_REGS or none.
+
+Register 44 used 2 times across 0 insns; GENERAL_REGS or none; pointer.
+
+Register 45 used 2 times across 0 insns; GENERAL_REGS or none.
+
+Register 46 used 2 times across 0 insns; crosses 1 call; GENERAL_REGS or none; pointer.
+
+Register 47 used 2 times across 0 insns; pref AREG, else GENERAL_REGS.
+
+Register 48 used 2 times across 0 insns; GENERAL_REGS or none; pointer.
+
+Register 49 used 2 times across 0 insns; GENERAL_REGS or none; pointer.
+
+Register 50 used 2 times across 0 insns; GENERAL_REGS or none; pointer.
+
+Register 51 used 2 times across 0 insns; GENERAL_REGS or none.
+
+0 basic blocks.
+
+;; Register 21 in 5.
+;; Register 22 in 0.
+;; Register 23 in 5.
+;; Register 24 in 0.
+;; Register 25 in 5.
+;; Register 26 in 0.
+;; Register 27 in 0.
+;; Register 28 in 1.
+;; Register 29 in 0.
+;; Register 30 in 0.
+;; Register 31 in 0.
+;; Register 32 in 0.
+;; Register 33 in 0.
+;; Register 34 in 1.
+;; Register 35 in 0.
+;; Register 36 in 1.
+;; Register 37 in 0.
+;; Register 38 in 0.
+;; Register 39 in 0.
+;; Register 40 in 0.
+;; Register 41 in 0.
+;; Register 42 in 0.
+;; Register 43 in 1.
+;; Register 44 in 0.
+;; Register 45 in 1.
+;; Register 46 in 3.
+;; Register 47 in 0.
+;; Register 48 in 0.
+;; Register 49 in 0.
+;; Register 50 in 0.
+;; Register 51 in 0.
+;; Register 52 in 0.
+(note 2 0 3 "" NOTE_INSN_DELETED)
+
+(note 3 2 4 "" NOTE_INSN_FUNCTION_BEG)
+
+(note 4 3 6 "" NOTE_INSN_DELETED)
+
+(note 6 4 9 0 NOTE_INSN_BLOCK_BEG)
+
+;; Insn is not within a basic block
+(insn 9 6 12 (set (mem:SI (plus:SI (reg:SI 6 %ebp)
+                (const_int -8)))
+        (const_int 0)) 54 {movsi+2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 12 9 13 (set (reg:SI 21)
+        (plus:SI (reg:SI 6 %ebp)
+            (const_int -40))) 143 {addsi3+1} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 13 12 14 (set (reg:SI 22)
+        (const_int 0)) 54 {movsi+2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 14 13 16 (parallel[ 
+            (set (mem:BLK (reg:SI 21))
+                (const_int 0))
+            (use (const_int 30))
+            (use (const_int 1))
+            (use (reg:SI 22))
+            (clobber (scratch:SI))
+            (clobber (reg:SI 21))
+        ] ) 353 {clrstrsi+1} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 16 14 17 (set (reg:SI 23)
+        (plus:SI (reg:SI 6 %ebp)
+            (const_int -240))) 143 {addsi3+1} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 17 16 18 (set (reg:SI 24)
+        (const_int 0)) 54 {movsi+2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 18 17 20 (parallel[ 
+            (set (mem:BLK (reg:SI 23))
+                (const_int 0))
+            (use (const_int 200))
+            (use (const_int 1))
+            (use (reg:SI 24))
+            (clobber (scratch:SI))
+            (clobber (reg:SI 23))
+        ] ) 353 {clrstrsi+1} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 20 18 21 (set (reg:SI 25)
+        (plus:SI (reg:SI 6 %ebp)
+            (const_int -440))) 143 {addsi3+1} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 21 20 22 (set (reg:SI 26)
+        (const_int 0)) 54 {movsi+2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 22 21 24 (parallel[ 
+            (set (mem:BLK (reg:SI 25))
+                (const_int 0))
+            (use (const_int 200))
+            (use (const_int 1))
+            (use (reg:SI 26))
+            (clobber (scratch:SI))
+            (clobber (reg:SI 25))
+        ] ) 353 {clrstrsi+1} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 24 22 26 (set (mem/s:HI (plus:SI (reg:SI 6 %ebp)
+                (const_int -444)))
+        (const_int 0)) 58 {movhi+1} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 26 24 28 (set (mem/s:QI (plus:SI (reg:SI 6 %ebp)
+                (const_int -442)))
+        (const_int 0)) 64 {movqi+1} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 28 26 29 (set (cc0)
+        (compare (mem:SI (reg:SI 16 %argp))
+            (const_int 5))) 12 {cmpsi_1} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(jump_insn 29 28 31 (set (pc)
+        (if_then_else (eq (cc0)
+                (const_int 0))
+            (label_ref 50)
+            (pc))) 280 {beq+1} (nil)
+    (nil))
+
+(note 31 29 33 "" NOTE_INSN_DELETED)
+
+;; Insn is not within a basic block
+(insn 33 31 35 (set (reg:SI 27)
+        (mem:SI (plus:SI (reg:SI 16 %argp)
+                (const_int 4)))) 54 {movsi+2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 35 33 36 (set (reg:SI 28)
+        (mem:SI (reg:SI 27))) 54 {movsi+2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 36 35 38 (set (mem:SI (pre_dec:SI (reg:SI 7 %esp)))
+        (reg:SI 28)) 50 {movsi-2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 38 36 40 (set (mem:SI (pre_dec:SI (reg:SI 7 %esp)))
+        (symbol_ref:SI ("*.LC0"))) 50 {movsi-2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(call_insn 40 38 42 (set (reg:SI 0 %eax)
+        (call (mem:QI (symbol_ref:SI ("printf")))
+            (const_int 8))) 333 {call_value+1} (nil)
+    (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 42 40 45 (set (reg:SI 7 %esp)
+        (plus:SI (reg:SI 7 %esp)
+            (const_int 8))) 143 {addsi3+1} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 45 42 46 (set (reg/i:SI 0 %eax)
+        (const_int -1)) 54 {movsi+2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 46 45 47 (use (reg/i:SI 0 %eax)) -1 (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(jump_insn 47 46 48 (set (pc)
+        (label_ref 196)) 309 {jump} (nil)
+    (nil))
+
+(barrier 48 47 50)
+
+;; Insn is not within a basic block
+(code_label 50 48 53 2 "")
+
+;; Insn is not within a basic block
+(insn 53 50 55 (set (mem:SI (pre_dec:SI (reg:SI 7 %esp)))
+        (const_int 2)) 50 {movsi-2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 55 53 57 (set (mem:SI (pre_dec:SI (reg:SI 7 %esp)))
+        (symbol_ref:SI ("*.LC1"))) 50 {movsi-2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(call_insn 57 55 59 (set (reg:SI 0 %eax)
+        (call (mem:QI (symbol_ref:SI ("dlopen")))
+            (const_int 8))) 333 {call_value+1} (nil)
+    (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 59 57 61 (set (reg:SI 7 %esp)
+        (plus:SI (reg:SI 7 %esp)
+            (const_int 8))) 143 {addsi3+1} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 61 59 63 (set (reg:SI 30)
+        (reg:SI 0 %eax)) 54 {movsi+2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 63 61 65 (set (mem:SI (plus:SI (reg:SI 6 %ebp)
+                (const_int -4)))
+        (reg:SI 30)) 54 {movsi+2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 65 63 66 (set (cc0)
+        (mem:SI (plus:SI (reg:SI 6 %ebp)
+                (const_int -4)))) 0 {tstsi_1} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(jump_insn 66 65 68 (set (pc)
+        (if_then_else (ne (cc0)
+                (const_int 0))
+            (label_ref 90)
+            (pc))) 282 {bne+1} (nil)
+    (nil))
+
+(note 68 66 70 "" NOTE_INSN_DELETED)
+
+;; Insn is not within a basic block
+(call_insn 70 68 72 (parallel[ 
+            (set (reg:SI 0 %eax)
+                (call (mem:QI (symbol_ref:SI ("dlerror")))
+                    (const_int 0)))
+            (set (reg:SI 7 %esp)
+                (plus:SI (reg:SI 7 %esp)
+                    (const_int 0)))
+        ] ) 331 {call_value-1} (nil)
+    (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 72 70 74 (set (reg:SI 31)
+        (reg:SI 0 %eax)) 54 {movsi+2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 74 72 76 (set (mem:SI (pre_dec:SI (reg:SI 7 %esp)))
+        (reg:SI 31)) 50 {movsi-2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 76 74 78 (set (mem:SI (pre_dec:SI (reg:SI 7 %esp)))
+        (symbol_ref:SI ("*.LC2"))) 50 {movsi-2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(call_insn 78 76 80 (set (reg:SI 0 %eax)
+        (call (mem:QI (symbol_ref:SI ("printf")))
+            (const_int 8))) 333 {call_value+1} (nil)
+    (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 80 78 83 (set (reg:SI 7 %esp)
+        (plus:SI (reg:SI 7 %esp)
+            (const_int 8))) 143 {addsi3+1} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 83 80 85 (set (mem:SI (pre_dec:SI (reg:SI 7 %esp)))
+        (const_int 1)) 50 {movsi-2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(call_insn 85 83 87 (call (mem:QI (symbol_ref:SI ("exit")))
+        (const_int 4)) 327 {call+1} (nil)
+    (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 87 85 88 (set (reg:SI 7 %esp)
+        (plus:SI (reg:SI 7 %esp)
+            (const_int 4))) 143 {addsi3+1} (nil)
+    (nil))
+
+(barrier 88 87 90)
+
+;; Insn is not within a basic block
+(code_label 90 88 93 3 "")
+
+;; Insn is not within a basic block
+(call_insn 93 90 96 (parallel[ 
+            (set (reg:SI 0 %eax)
+                (call (mem:QI (symbol_ref:SI ("dlerror")))
+                    (const_int 0)))
+            (set (reg:SI 7 %esp)
+                (plus:SI (reg:SI 7 %esp)
+                    (const_int 0)))
+        ] ) 331 {call_value-1} (nil)
+    (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 96 93 98 (set (mem:SI (pre_dec:SI (reg:SI 7 %esp)))
+        (symbol_ref:SI ("*.LC3"))) 50 {movsi-2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 98 96 99 (set (reg:SI 32)
+        (mem:SI (plus:SI (reg:SI 6 %ebp)
+                (const_int -4)))) 54 {movsi+2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 99 98 101 (set (mem:SI (pre_dec:SI (reg:SI 7 %esp)))
+        (reg:SI 32)) 50 {movsi-2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(call_insn 101 99 103 (set (reg:SI 0 %eax)
+        (call (mem:QI (symbol_ref:SI ("dlsym")))
+            (const_int 8))) 333 {call_value+1} (nil)
+    (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 103 101 105 (set (reg:SI 7 %esp)
+        (plus:SI (reg:SI 7 %esp)
+            (const_int 8))) 143 {addsi3+1} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 105 103 108 (set (mem:SI (plus:SI (reg:SI 6 %ebp)
+                (const_int -448)))
+        (reg:SI 0 %eax)) 54 {movsi+2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 108 105 110 (set (reg:SI 33)
+        (plus:SI (mem:SI (plus:SI (reg:SI 16 %argp)
+                    (const_int 4)))
+            (const_int 16))) 143 {addsi3+1} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 110 108 111 (set (reg:SI 34)
+        (mem/s:SI (reg:SI 33))) 54 {movsi+2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 111 110 113 (set (mem:SI (pre_dec:SI (reg:SI 7 %esp)))
+        (reg:SI 34)) 50 {movsi-2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 113 111 115 (set (reg:SI 35)
+        (plus:SI (mem:SI (plus:SI (reg:SI 16 %argp)
+                    (const_int 4)))
+            (const_int 12))) 143 {addsi3+1} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 115 113 116 (set (reg:SI 36)
+        (mem/s:SI (reg:SI 35))) 54 {movsi+2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 116 115 118 (set (mem:SI (pre_dec:SI (reg:SI 7 %esp)))
+        (reg:SI 36)) 50 {movsi-2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 118 116 120 (set (mem:SI (pre_dec:SI (reg:SI 7 %esp)))
+        (symbol_ref:SI ("*.LC4"))) 50 {movsi-2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 120 118 122 (set (reg:SI 37)
+        (plus:SI (reg:SI 6 %ebp)
+            (const_int -40))) 143 {addsi3+1} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 122 120 124 (set (mem:SI (pre_dec:SI (reg:SI 7 %esp)))
+        (reg:SI 37)) 50 {movsi-2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(call_insn 124 122 126 (set (reg:SI 0 %eax)
+        (call (mem:QI (symbol_ref:SI ("sprintf")))
+            (const_int 16))) 333 {call_value+1} (nil)
+    (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 126 124 129 (set (reg:SI 7 %esp)
+        (plus:SI (reg:SI 7 %esp)
+            (const_int 16))) 143 {addsi3+1} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 129 126 131 (set (reg:SI 38)
+        (plus:SI (reg:SI 6 %ebp)
+            (const_int -444))) 143 {addsi3+1} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 131 129 133 (set (mem:SI (pre_dec:SI (reg:SI 7 %esp)))
+        (reg:SI 38)) 50 {movsi-2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 133 131 135 (set (reg:SI 39)
+        (plus:SI (reg:SI 6 %ebp)
+            (const_int -440))) 143 {addsi3+1} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 135 133 137 (set (mem:SI (pre_dec:SI (reg:SI 7 %esp)))
+        (reg:SI 39)) 50 {movsi-2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 137 135 139 (set (reg:SI 40)
+        (plus:SI (reg:SI 6 %ebp)
+            (const_int -240))) 143 {addsi3+1} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 139 137 141 (set (mem:SI (pre_dec:SI (reg:SI 7 %esp)))
+        (reg:SI 40)) 50 {movsi-2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 141 139 143 (set (reg:SI 41)
+        (plus:SI (reg:SI 6 %ebp)
+            (const_int -40))) 143 {addsi3+1} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 143 141 145 (set (mem:SI (pre_dec:SI (reg:SI 7 %esp)))
+        (reg:SI 41)) 50 {movsi-2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 145 143 147 (set (reg:SI 42)
+        (plus:SI (mem:SI (plus:SI (reg:SI 16 %argp)
+                    (const_int 4)))
+            (const_int 8))) 143 {addsi3+1} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 147 145 148 (set (reg:SI 43)
+        (mem/s:SI (reg:SI 42))) 54 {movsi+2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 148 147 150 (set (mem:SI (pre_dec:SI (reg:SI 7 %esp)))
+        (reg:SI 43)) 50 {movsi-2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 150 148 152 (set (reg:SI 44)
+        (plus:SI (mem:SI (plus:SI (reg:SI 16 %argp)
+                    (const_int 4)))
+            (const_int 4))) 143 {addsi3+1} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 152 150 153 (set (reg:SI 45)
+        (mem/s:SI (reg:SI 44))) 54 {movsi+2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 153 152 155 (set (mem:SI (pre_dec:SI (reg:SI 7 %esp)))
+        (reg:SI 45)) 50 {movsi-2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 155 153 157 (set (reg:SI 46)
+        (mem:SI (plus:SI (reg:SI 6 %ebp)
+                (const_int -448)))) 54 {movsi+2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(call_insn 157 155 159 (set (reg:SI 0 %eax)
+        (call (mem:QI (reg:SI 46))
+            (const_int 24))) 333 {call_value+1} (nil)
+    (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 159 157 161 (set (reg:SI 7 %esp)
+        (plus:SI (reg:SI 7 %esp)
+            (const_int 24))) 143 {addsi3+1} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 161 159 163 (set (reg:SI 47)
+        (reg:SI 0 %eax)) 54 {movsi+2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 163 161 166 (set (mem:SI (plus:SI (reg:SI 6 %ebp)
+                (const_int -8)))
+        (reg:SI 47)) 54 {movsi+2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 166 163 168 (set (reg:SI 48)
+        (plus:SI (reg:SI 6 %ebp)
+            (const_int -444))) 143 {addsi3+1} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 168 166 170 (set (mem:SI (pre_dec:SI (reg:SI 7 %esp)))
+        (reg:SI 48)) 50 {movsi-2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 170 168 172 (set (reg:SI 49)
+        (plus:SI (reg:SI 6 %ebp)
+            (const_int -440))) 143 {addsi3+1} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 172 170 174 (set (mem:SI (pre_dec:SI (reg:SI 7 %esp)))
+        (reg:SI 49)) 50 {movsi-2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 174 172 176 (set (reg:SI 50)
+        (plus:SI (reg:SI 6 %ebp)
+            (const_int -240))) 143 {addsi3+1} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 176 174 178 (set (mem:SI (pre_dec:SI (reg:SI 7 %esp)))
+        (reg:SI 50)) 50 {movsi-2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 178 176 179 (set (reg:SI 51)
+        (mem:SI (plus:SI (reg:SI 6 %ebp)
+                (const_int -8)))) 54 {movsi+2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 179 178 181 (set (mem:SI (pre_dec:SI (reg:SI 7 %esp)))
+        (reg:SI 51)) 50 {movsi-2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 181 179 183 (set (mem:SI (pre_dec:SI (reg:SI 7 %esp)))
+        (symbol_ref:SI ("*.LC5"))) 50 {movsi-2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(call_insn 183 181 185 (set (reg:SI 0 %eax)
+        (call (mem:QI (symbol_ref:SI ("printf")))
+            (const_int 20))) 333 {call_value+1} (nil)
+    (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 185 183 188 (set (reg:SI 7 %esp)
+        (plus:SI (reg:SI 7 %esp)
+            (const_int 20))) 143 {addsi3+1} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 188 185 189 (set (reg/i:SI 0 %eax)
+        (const_int 0)) 54 {movsi+2} (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(insn 189 188 190 (use (reg/i:SI 0 %eax)) -1 (nil)
+    (nil))
+
+;; Insn is not within a basic block
+(jump_insn 190 189 191 (set (pc)
+        (label_ref 196)) 309 {jump} (nil)
+    (nil))
+
+(barrier 191 190 193)
+
+(note 193 191 194 0 NOTE_INSN_BLOCK_END)
+
+(note 194 193 196 "" NOTE_INSN_FUNCTION_END)
+
+;; Insn is not within a basic block
+(code_label 196 194 0 1 "")
+

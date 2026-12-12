@@ -1,0 +1,36 @@
+(1)加MMS_Category字段
+CATEGORYID-->mms.prop的CategoryId
+FILEPATH---->根目录+mms.prop的GwId
+
+(2)程序读取表MMS_CATEGORY中自己的
+strFILEPATH
+
+=================plsql block start:==================
+mms_mo_get_category_path
+========================================================
+
+public static String getCatpath()
+{
+	String cat = profile.getCategoryId();
+	String catpath = messageDao.mms_mo_get_category_path(cat);	
+
+	return catPath;
+}
+
+(3)每次执行时
+(3.1)检查日期目录是否存在，没有则用
+FileManager.createEnforce(strFILEPATH,strData)
+建立该目录
+
+
+(3.2)赋值
+strPrix = strFILEPATH + strData
+建立目录mms_id<----本地机器ID+MSG_DELIVER.LOG_I_SN
+创建索引文件cmind.idx在该目录下
+其他目录....
+
+
+insert into mms_category(category_id,filepath)
+values ('szpptmo80122','c:\mmsmo\80122')
+
+

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="ISO8859-1" standalone="no"?>
+<!-- CM_MLogic - China Motion middleware archive (1992-2004) -->
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!-- Archived source code. No open-source license is granted. -->
+<!-- See LICENSE and NOTICE for details. -->
+<!DOCTYPE smpxml SYSTEM "smpxml.dtd">
+<smpxml>
+	<description>
+		<Introduction>send msg test</Introduction>
+		<VSP_ID>szptt</VSP_ID>
+		<Service_Id>PSW</Service_Id>
+		<Fee_User_Type>0</Fee_User_Type>
+		<Fee_Type>01</Fee_Type>
+		<Fee_Code>0</Fee_Code>
+	</description>
+
+	<smp name="SmpName0">
+		<assign label="Assign2" value="0" name="@DATA_TYPE" >
+			<onOK>
+				<goto label="Assign3"/>
+			</onOK>
+		</assign>
+		<assign label="Assign3" value="2" name="@DATA_ENCODE" >
+			<onOK>
+				<goto label="Var11"/>
+			</onOK>
+		</assign>
+		<var label="Var11" value="½ÓÊÜµÄÐÅÏ¢ÊÇ" type="STRING" name="@content" >
+			<onOK>
+				<goto label="RecvMsg8"/>
+			</onOK>
+		</var>
+		<recvmsg label="RecvMsg8" command="PP" seperate="" >
+			<onOK>
+				<goto label="Algorithm12"/>
+			</onOK>
+		</recvmsg>
+		<algorithm label="Algorithm12" express="@content = @content+@MSGCONTENT" >
+			<onOK>
+				<goto label="SendMsg4"/>
+			</onOK>
+		</algorithm>
+		<sendmsg label="SendMsg4" sendto="@ORGIMOBILE" content="@content" decode="FALSE" >
+			<onOK>
+				<goto label="Log5"/>
+			</onOK>
+		</sendmsg>
+		<log label="Log5" msg="·¢ËÍ³É¹¦:@content" >
+			<onOK>
+				<goto label="Sleep6"/>
+			</onOK>
+		</log>
+		<sleep label="Sleep6" period="10000000" >
+			<onOK>
+				<exit/>
+			</onOK>
+		</sleep>
+	</smp>
+
+</smpxml>

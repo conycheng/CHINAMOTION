@@ -1,0 +1,5 @@
+192.168.100.98  devp/devp
+ 
+    /devp/release2/   是目前所有地方的最新版本(支持固网和短信)
+ 
+    /devp/release3/   是支持BOSS的版本

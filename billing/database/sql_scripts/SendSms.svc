@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="ISO8859-1" standalone="no"?> 
+<!-- CM_MLogic - China Motion middleware archive (1992-2004) -->
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!-- Archived source code. No open-source license is granted. -->
+<!-- See LICENSE and NOTICE for details. -->
+<!DOCTYPE smpxml SYSTEM "smpxml.dtd">
+
+<smpxml>
+	<description>
+		<Introduction>´ÓÊý¾Ý¿âÖÐÑ¡È¡¼ÇÂ¼·¢ËÍ</Introduction>
+		<VSP_ID>szptt</VSP_ID>
+		<Service_Id>3</Service_Id>
+		<Fee_User_Type>0</Fee_User_Type>
+		<Fee_Type>05</Fee_Type>
+		<Fee_Code>8</Fee_Code>
+	</description>
+	<smp name="DB2MT">
+		<var name="sid" 	type="INT"    value=""/>
+		<var name="targetno" 	type="STRING" value=""/>
+		<var name="sendcontent" type="STRING" value=""/>
+		<var name="servicetype" type="STRING" value=""/>
+		<var name="encodetype" 	type="STRING" value=""/>
+		<var name="feeno" 	type="STRING" value=""/>
+		<var name="feetype" 	type="STRING" value=""/>
+		<var name="feevalue" 	type="STRING" value=""/>
+		<var name="moflag" 	type="STRING" value=""/>
+							
+		<var name="busy_prompt" type="STRING" value="ÏµÍ³Ã¦£¬ÇëÉÔºóÔÙÊÔ"/>
+ 
+		<ds label="db" dbname="uas" usr="uas" passwd="<REDACTED:DB_PASSWORD>">
+			<onDBError>
+				<log msg="²»ÄÜÁ¬½Óµ½Êý¾Ý¿âuas"/>
+				<exit/>
+			</onDBError>
+			<onError>
+				<log msg="²»ÄÜÁ¬½Óµ½Êý¾Ý¿âuas"/>
+				<exit/>
+			</onError>
+		</ds>		                
+
+		<sql label="selSendOne" use="db" execsql="SELECT SID @sid,TARGETNO @targetno,SENDCONTENT @sendcontent,SERVICETYPE @servicetype,ENCODETYPE @encodetype,FEENO @feeno,FEETYPE @feetype,FEEVALUE @feevalue,MOFLAG @moflag FROM p_SmsSwitch WHERE SENDFLAG='N'">
+			<onDBError>
+				<log msg="onDBError: Ñ¡È¡·¢ËÍÊý¾ÝÊ§°Ü£¬ÍË³ö"/>
+				<sleep period="1000000"/>
+				<exit/>
+			</onDBError>
+			<onError>
+				<log msg="onError: Ñ¡È¡·¢ËÍÊý¾ÝÊ§°Ü£¬ÍË³ö"/>
+				<sleep period="1000000"/>
+				<exit/>
+			</onError>
+			<onNOData>
+				<sleep period="1000000"/>
+				<goto label="selSendOne"/>
+			</onNOData>
+		</sql>
+
+		<assign name="@DATA_TYPE" 	value="@encodetype"/>
+		<assign name="@DATA_ENCODE" value="2"/>
+		<assign name="@SERVICE_ID" 	value="@servicetype"/>
+		<assign name="@FEE_TYPE" 	value="@feetype"/>
+		<assign name="@FEE_CODE" 	value="@feevalue"/>
+		<assign name="@MOT_FLAG"	value="@moflag"/>
+		<assign name="@FEE_USER_TYPE" value="@feeno"/>
+			
+		<sendmsg sendto="@targetno" content="@sendcontent" decode="FALSE">
+			<onError>
+				<log msg="sendto : @targetno: @sendcontent : Error"/>
+				<sleep period="1000000"/>
+				<exit/>
+			</onError>
+		</sendmsg>
+		
+		<sql use="db" execsql="UPDATE p_SmsSwitch SET SENDFLAG='Y' WHERE SID=@sid">
+			<onDBError>
+				<log msg="onDBError: UPDATE±êÖ¾Î»Îª'Y'´íÎó£¬ÖÂÃü´íÎó"/>
+				<sleep period="1000000"/>
+				<exit/>
+			</onDBError>
+			<onError>
+				<log msg="onError: UPDATE±êÖ¾Î»Îª'Y'´íÎó£¬ÖÂÃü´íÎó"/>
+				<sleep period="1000000"/>
+				<exit/>
+			</onError>
+		</sql>
+		<goto label="selSendOne"/>		
+	</smp>
+</smpxml>
+

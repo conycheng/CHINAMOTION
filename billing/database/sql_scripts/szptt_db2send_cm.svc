@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="ISO8859-1" standalone="no"?> 
+<!-- CM_MLogic - China Motion middleware archive (1992-2004) -->
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!-- Archived source code. No open-source license is granted. -->
+<!-- See LICENSE and NOTICE for details. -->
+<!DOCTYPE smpxml SYSTEM "smpxml.dtd">
+
+<smpxml>
+	<description>
+		<Introduction>²»¼ä¶Ï·¢ËÍ²âÊÔ</Introduction>
+		<VSP_ID>cmims</VSP_ID>
+		<Service_Id>3</Service_Id>
+		<Fee_User_Type>0</Fee_User_Type>
+		<Fee_Type>05</Fee_Type>
+		<Fee_Code>8</Fee_Code>
+	</description>
+
+	<smp name="DB2SEND">
+		<var name="sid"				type="INT" 	  value=""/>
+		<var name="sourceno"  		type="STRING" value=""/>
+		<var name="targetno" 		type="STRING" value=""/>
+		<var name="sendcontent" 	type="STRING" value=""/>
+		<var name="smscenterid"		type="STRING" value=""/>
+		<var name="servicetype" 	type="STRING" value=""/>
+		
+		<var name="encodetype" 		type="INT" value=""/>
+		<var name="feeno" 			type="STRING" value=""/>
+		<var name="feetype" 		type="STRING" value=""/>
+		<var name="feevalue" 		type="STRING" value=""/>
+		
+		<var name="moflag" 			type="INT" value=""/>
+		<var name="sendflag" 		type="STRING" value=""/>
+		<var name="fee_user_type" 	type="INT" value=""/>
+		<var name="data_type" 		type="INT" value=""/>
+		<var name="mobile_vendor" 	type="INT" value=""/>
+		<var name="mobile_model" 	type="STRING" value=""/>		
+		
+    	<var name="pic_prefix" 		type="STRING" value="/home/smrun/smmid/file/pic/"/>
+	   	<var name="ring_prefix"		type="STRING" value="/home/smrun/smmid/file/ring/"/>
+	   	<var name="pic_ext"			type="STRING" value=".otb"/>
+	   	<var name="ring_ext" 		type="STRING" value=".ott"/>
+        <var name="destfile" 		type="STRING" value=""/>
+		<var name="SendContent"		type="STRING" value=""/>								
+		<var name="busy_prompt" type="STRING" value="ÏµÍ³Ã¦£¬ÇëÉÔºóÔÙÊÔ"/>
+		<var name="nodata_prompt" type="STRING" value="Ã»ÓÐÏà¹ØÊý¾Ý£¬ÇëÉÔºóÔÙÊÔ"/>
+		 
+		<ds label="db" dbname="zy1258" usr="sms" passwd="<REDACTED:DB_PASSWORD>">
+			<onDBError>
+				<log msg="²»ÄÜÁ¬½Óµ½Êý¾Ý¿âzy1258"/>
+				<exit/>
+			</onDBError>
+			<onError>
+				<log msg="²»ÄÜÁ¬½Óµ½Êý¾Ý¿âzy1258"/>
+				<exit/>
+			</onError>
+		</ds>		 
+                
+		<sql label="selSendOne" use="db" execsql="SELECT sid @sid,sourceno @sourceno,targetno @targetno,sendcontent @sendcontent,smscenterid @smscenterid,servicetype @servicetype,encodetype  @encodetype,feeno @feeno,feetype @feetype,feevalue @feevalue,moflag @moflag,sendflag @sendflag,fee_user_type @fee_user_type,data_type @data_type,mobile_vendor @mobile_vendor,mobile_model @mobile_model FROM p_SmsSwitch WHERE (smscenterid!='G' and sendflag='N' AND ROWNUM&lt;=1)">
+			<onDBError>
+				<log msg="onDBError: Ñ¡È¡·¢ËÍÊý¾ÝÊ§°Ü£¬ÍË³ö"/>
+				<sleep period="1000000"/>
+				<exit/>
+			</onDBError>
+			<onError>
+				<log msg="onError: Ñ¡È¡·¢ËÍÊý¾ÝÊ§°Ü£¬ÍË³ö"/>
+				<sleep period="1000000"/>
+				<exit/>
+			</onError>
+			<onNOData>
+				<log msg="onNoData: Ã»ÓÐÊý¾Ý£¬µÈ´ý"/>
+				<sleep period="1000000"/>
+				<goto label="selSendOne"/>
+			</onNOData>
+		</sql>
+		
+		<log msg="sid = @sid"/>
+		<log msg="sourceno = @sourceno"/>
+		<log msg="targetno = @targetno"/>
+		<log msg="data_type= @data_type"/>
+		
+		<assign name="@DATA_TYPE" 	value="@data_type"/>
+		<assign name="@SERVICE_ID" 	value="@servicetype"/>
+		<assign name="@FEE_TYPE" 	value="@feetype"/>
+		<assign name="@FEE_CODE" 	value="@feevalue"/>
+		<assign name="@SERVICE_NUM" value="09580"/>
+		<assign name="@MOBILE_VENDOR" value="@mobile_vendor"/>
+		
+		<if label="judgeType0" condition="@data_type==0">
+			<onTrue>			
+				<assign name="@DATA_ENCODE" value="2"/>
+												
+				<sendmsg sendto="@targetno" content="@sendcontent" decode="FALSE">
+					<onError>
+						<log msg="onError: ·¢ËÍ¶ÌÐÅµ½@targetno Ê§°Ü£¬´¦ÀíÏÂÒ»¸ö¼ÇÂ¼"/>
+						<sleep period="1000000"/>
+						<goto label="selSendOne"/>
+					</onError>
+				</sendmsg>
+				
+				<log msg="SEND TEXT OK..."/>
+
+				<sql use="db" execsql="UPDATE p_SmsSwitch set sendflag='Y' where sid=@sid">
+					<onDBError>
+						<log msg="onDBError: UPDATE±êÖ¾Î»Îª'Y'Ê±´íÎó£¬DB´íÎó"/>
+						<exit/>
+					</onDBError>
+					<onError>
+						<log msg="onError: UPDATE±êÖ¾Î»Îª'Y'Ê±´íÎó£¬ÖÂÃü´íÎó"/>
+						<exit/>
+					</onError>
+				</sql>
+				<log msg="UPDATE OK ..."/>
+			</onTrue>
+			<onFalse>
+				<log msg="Not Text,next judgement"/>
+			</onFalse>
+		</if>
+		
+		<if label="judgeType2" condition="@data_type==2">		
+			<onTrue>
+				<log msg="Í¼Æ¬"/>
+		        <algorithm express="@destfile = @pic_prefix + @sendcontent"/>
+		        <log msg="destfile = @destfile"/>
+		                        
+		        <file filename="@destfile" to="@SendContent" encode="TRUE">
+		        	<onError>
+		        		<log msg="file not exist"/>
+		        		<sendmsg sendto="@targetno" content="@nodata_prompt" decode="FALSE"/>
+
+						<sql use="db" execsql="UPDATE p_SmsSwitch set sendflag='E' where sid=@sid">
+							<onDBError>
+								<log msg="sid=@sid : onDBError: UPDATE±êÖ¾Î»Îª'E'Ê±´íÎó£¬DB´íÎó"/>
+								<exit/>
+							</onDBError>
+							<onError>
+								<log msg="sid=@sid : onError: UPDATE±êÖ¾Î»Îª'E'Ê±´íÎó£¬ÖÂÃü´íÎó"/>
+								<exit/>
+							</onError>
+						</sql>
+
+						<goto label="selSendOne"/>
+		        	</onError>
+		        </file>
+
+				<log msg="file : @destfile  OK ..."/>
+				
+				<assign name="@DATA_ENCODE" value="@encodetype"/>
+
+				<log msg="Data_TYPE = @DATA_TYPE"/>
+
+				<sendmsg sendto="@targetno" content="@SendContent" decode="TRUE">
+					<onError>
+						<log msg="onError: ·¢ËÍLogoµ½@targetnoÊ§°Ü£¬´¦ÀíÏÂÒ»¸ö¼ÇÂ¼"/>
+						<sleep period="1000000"/>
+						<goto label="selSendOne"/>
+					</onError>
+				</sendmsg>
+				
+				<log msg="send : @destfile to : @targetno OK..."/>
+				
+				<sql use="db" execsql="UPDATE p_SmsSwitch set sendflag='Y' where sid=@sid">
+					<onDBError>
+						<log msg="sid=@sid : onDBError: UPDATE±êÖ¾Î»Îª'Y'Ê±´íÎó£¬DB´íÎó"/>
+						<exit/>
+					</onDBError>
+					<onError>
+						<log msg="sid=@sid : onError: UPDATE±êÖ¾Î»Îª'Y'Ê±´íÎó£¬ÖÂÃü´íÎó"/>
+						<exit/>
+					</onError>
+				</sql>
+				
+				<log msg="UPDATE : @sid OK ..."/>
+			</onTrue>
+			<onFalse>
+				<log msg="Not Pic,next judgement"/>
+			</onFalse>
+		</if>
+		
+		<if label="judgeType3" condition="@data_type==3">
+			<onTrue>
+				<log msg="ÁåÉù"/>
+		        <algorithm express="@destfile = @ring_prefix + @sendcontent"/>
+		        <log msg="destfile = @destfile"/>
+		                        
+		        <file filename="@destfile" to="@SendContent" encode="TRUE">
+		        	<onError>
+		        		<sendmsg sendto="@targetno" content="@nodata_prompt" decode="FALSE"/>
+		        		
+		        		<log msg="File : @destfile NOT EXISTS! UPDATE SENDFLAG 2 ERROR"/>
+
+						<sql use="db" execsql="UPDATE p_SmsSwitch set sendflag='E' where sid=@sid">
+							<onDBError>
+								<log msg="sid=@sid : onDBError: UPDATE±êÖ¾Î»Îª'E'Ê±´íÎó£¬DB´íÎó"/>
+								<exit/>
+							</onDBError>
+							<onError>
+								<log msg="sid=@sid : onError: UPDATE±êÖ¾Î»Îª'E'Ê±´íÎó£¬ÖÂÃü´íÎó"/>
+								<exit/>
+							</onError>
+						</sql>
+
+		        		<exit/>
+		        	</onError>
+		        </file>
+				
+				<log msg="file : @destfile  OK ..."/>
+				
+				<assign name="@DATA_ENCODE" value="@encodetype"/>
+	
+				<sendmsg sendto="@targetno" content="@SendContent" decode="TRUE">
+					<onError>
+						<log msg="onError: ·¢ËÍRingµ½@targetnoÊ§°Ü£¬´¦ÀíÏÂÒ»¸ö¼ÇÂ¼"/>
+						<goto label="selSendOne"/>
+					</onError>
+				</sendmsg>
+
+				<log msg="send : @destfile to : @targetno OK..."/>
+
+				<sql use="db" execsql="UPDATE p_SmsSwitch set sendflag='Y' where sid=@sid">
+					<onDBError>
+						<log msg="sid=@sid : onDBError: UPDATE±êÖ¾Î»Îª'Y'Ê±´íÎó£¬DB´íÎó"/>
+						<exit/>
+					</onDBError>
+					<onError>
+						<log msg="sid=@sid : onError: UPDATE±êÖ¾Î»Îª'Y'Ê±´íÎó£¬ÖÂÃü´íÎó"/>
+						<exit/>
+					</onError>
+				</sql>
+
+				<log msg="UPDATE : @sid OK ..."/>
+			</onTrue>
+			<onFalse>
+				<log msg="Not Ring,get another request after sleep 1 second"/>
+			</onFalse>
+		</if>
+		
+		<sleep period="5000000"/>
+		<goto label="selSendOne"/>		       	
+	</smp>
+</smpxml>

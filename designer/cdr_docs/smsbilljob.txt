@@ -1,0 +1,41 @@
+/* 每天凌晨2:00 生成前一天的清单数据 */
+var a number;
+exec dbms_job.submit(:a,'GenList;',trunc(sysdate,'DD')+2/24,'trunc(sysdate,''DD'')+2/24+1',true);
+commit;
+
+create or replace procedure GenList
+is
+  ListDate   Date;
+  from_date  varchar2(8);
+  to_date    varchar2(8);
+  ReturnRow  number(9);
+  ReturnCode varchar2(1);
+  errdesc    varchar2(200);
+begin
+  select sysdate-1 into ListDate from dual;
+  from_date := to_char(ListDate, 'yyyymmdd');
+  to_date   := to_char(ListDate, 'yyyymmdd');
+  
+  build_cdr(from_date, to_date, ReturnRow, ReturnCode);
+  
+  if ReturnCode = '0' then
+    insert into listlog (listdate, listrow, status, errordesc)
+      values (ListDate, ReturnRow, '0', '');
+  else
+    errdesc := sqlerrm;
+    insert into listlog (listdate, listrow, status, errordesc)
+      values (ListDate, ReturnRow, '1', errdesc);
+  end if;
+  commit;
+  insert into smscdr@to_smsbill_link select * from smscdr;
+  commit;
+exception
+  when others then
+    rollback;
+    errdesc := sqlerrm;
+    insert into listerr (processtime, errordesc)
+      values (sysdate, errdesc);
+    commit;
+end;
+/
+show errors;

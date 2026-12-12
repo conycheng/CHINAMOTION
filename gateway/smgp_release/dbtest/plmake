@@ -1,0 +1,3 @@
+proc SQLCHECK=FULL USERID=smsgw/smsgw iname=$1.pc oname=$1.c
+rm *.cod *.cud *.dcl
+cc -c $1.c -ggdb -I/home/oracle/precomp/public 
