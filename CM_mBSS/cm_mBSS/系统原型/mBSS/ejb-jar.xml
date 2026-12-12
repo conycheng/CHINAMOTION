@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<!--
+  Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+-->
+
+<!DOCTYPE ejb-jar PUBLIC '-//Sun Microsystems, Inc.//DTD Enterprise JavaBeans 1.1//EN' 'http://java.sun.com/j2ee/dtds/ejb-jar_1_1.dtd'>
+
+<ejb-jar>
+	<enterprise-beans>
+		<session>
+			<ejb-name>mBSSController</ejb-name>
+			<home>cm.ejb.controller.EJBClientControllerHome</home>
+			<remote>cm.ejb.controller.EJBClientController</remote>
+			<ejb-class>cm.ejb.controller.EJBClientControllerEJB</ejb-class>
+			<session-type>Stateless</session-type>
+			<transaction-type>Container</transaction-type>
+		</session>
+	</enterprise-beans>
+	<assembly-descriptor>
+		<container-transaction>
+			<method>
+	  		<ejb-name>mBSSController</ejb-name>
+	  			<method-intf>Remote</method-intf>
+	  			<method-name>*</method-name>
+			</method>
+			<trans-attribute>Required</trans-attribute>
+		</container-transaction>
+	</assembly-descriptor>
+</ejb-jar>

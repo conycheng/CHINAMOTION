@@ -1,0 +1,131 @@
+<?xml version="1.0"?>
+
+<!--
+ Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+ 
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions
+ are met:
+ 
+ - Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+ 
+ - Redistribution in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in
+   the documentation and/or other materials provided with the
+   distribution.
+ 
+ Neither the name of Sun Microsystems, Inc. or the names of
+ contributors may be used to endorse or promote products derived
+ from this software without specific prior written permission.
+ 
+ This software is provided "AS IS," without a warranty of any
+ kind. ALL EXPRESS OR IMPLIED CONDITIONS, REPRESENTATIONS AND
+ WARRANTIES, INCLUDING ANY IMPLIED WARRANTY OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE OR NON-INFRINGEMENT, ARE HEREBY
+ EXCLUDED. SUN AND ITS LICENSORS SHALL NOT BE LIABLE FOR ANY DAMAGES
+ SUFFERED BY LICENSEE AS A RESULT OF USING, MODIFYING OR
+ DISTRIBUTING THE SOFTWARE OR ITS DERIVATIVES. IN NO EVENT WILL SUN
+ OR ITS LICENSORS BE LIABLE FOR ANY LOST REVENUE, PROFIT OR DATA, OR
+ FOR DIRECT, INDIRECT, SPECIAL, CONSEQUENTIAL, INCIDENTAL OR
+ PUNITIVE DAMAGES, HOWEVER CAUSED AND REGARDLESS OF THE THEORY OF
+ LIABILITY, ARISING OUT OF THE USE OF OR INABILITY TO USE SOFTWARE,
+ EVEN IF SUN HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+ 
+ You acknowledge that Software is not designed, licensed or intended
+ for use in the design, construction, operation or maintenance of
+ any nuclear facility.
+-->
+
+
+<!-- =================================================================== -->
+<!-- $Id: build.xml,v 1.18.2.4.4.6 2002/06/24 18:42:29 inder Exp $              -->
+<!-- =================================================================== -->
+
+<project name="mbss-ejb" default="all" basedir=".">
+
+  <property file="build.properties"/>
+  
+  <!-- =================== Initialize Property Values ===================== -->
+  <property name="ejbapp.name"   value="mbssejb" />
+
+  <path id="classpath">
+    <pathelement location="${src}/"/>
+    <fileset dir="${lib}" includes="**/*.jar" />
+    <fileset dir="${appserverhome}/lib" includes="**/*.jar" />
+  </path>
+
+  <target name="clean" >
+    <delete dir="${jars}"/>
+    <delete>
+      <fileset dir="${classes}" includes="**/*.class" />
+    </delete>
+  </target>
+
+  <target name="post-clean" >
+    <delete>
+      <fileset dir="${classes}" includes="**/*.class" />
+    </delete>
+  </target>
+
+  <target name="prepare" depends="clean">
+  	<echo message="Building EJB Component...."/>
+    <mkdir dir="${jars}"/>
+    <mkdir dir="${jars}/META-INF"/>
+    <copy todir="${jars}/META-INF">
+      <fileset dir="${src}">
+        <include name="*.xml"/>
+      </fileset>
+    </copy>
+    <unjar src="${lib}/framework.jar"  dest="${jars}" />
+  </target>
+
+  <!-- Compile ejb classes into the build directory (jar preparation) -->
+  <target name="compile" depends="prepare">
+    <javac srcdir="${src}" destdir="${jars}" deprecation="off" debug="${debug}">
+      <classpath refid="classpath"/>
+    </javac>
+  </target>
+
+  <!-- Make a standard ejb jar file, including XML deployment descriptors -->
+  <target name="jar" depends="compile">
+    <jar jarfile="${jars}/${ejbapp.name}_temp.jar">
+      <fileset dir="${jars}" includes="**/*.class" />
+      <fileset dir="${jars}" includes="**/*.xml" />
+      <fileset dir="${src}" includes="debug.properties" />
+    </jar>
+  </target>
+  
+  <!-- Run ejbc to create the deployable jar file -->
+  <target name="ejbc" depends="jar">
+    <java classname="weblogic.ejbc" fork="yes">
+      <sysproperty key="weblogic.home" value="${appserverhome}"/>
+      <arg line="-compiler javac ${jars}/${ejbapp.name}_temp.jar ${jars}/${ejbapp.name}.jar"/>
+      <classpath>
+        <pathelement path="${appserverhome}/lib/weblogic_sp.jar;${appserverhome}/lib/weblogic.jar"/>
+      </classpath>
+    </java>
+  </target>
+  
+  <target name="all" depends="jar,ejbc,deploy,post-clean" />
+
+  <target name="deploy" depends="ejbc">
+    <!--<java classname="weblogic.deploy" fork="yes">
+      <sysproperty key="weblogic.home" value="${appserverhome}"/>
+      <arg line="-url ${appserverurl} -component ${ejbapp.name}:myserver deploy ${appserverpasswd} ${ejbapp.name} ${jars}/${ejbapp.name}.jar"/>
+      <classpath>
+        <pathelement path="${appserverhome}/lib/weblogic_sp.jar;${appserverhome}/lib/weblogic.jar"/>
+      </classpath>
+    </java>
+    -->
+    <java classname="weblogic.deploy" fork="yes">
+      <sysproperty key="weblogic.home" value="${appserverhome}"/>
+      <arg line="-url ${appserverurl} update ${appserverpasswd} ${ejbapp.name} ${jars}/${ejbapp.name}.jar"/>
+      <classpath>
+        <pathelement path="${appserverhome}/lib/weblogic_sp.jar;${appserverhome}/lib/weblogic.jar"/>
+      </classpath>
+    </java>
+    
+  </target>
+  
+</project>

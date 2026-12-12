@@ -1,0 +1,498 @@
+<!--
+  Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+-->
+{ TABLE "informix".tbloperator row size = 100 number of columns = 7 index size = 18 }
+create table "informix".tbloperator 
+  (
+    operator_id char(8) not null constraint "informix".n100_2,
+    operator_pwd char(8) not null constraint "informix".n100_3,
+    operator_name char(30),
+    last_login datetime year to fraction(3),
+    last_logoff datetime year to fraction(3),
+    email_addr char(30),
+    level char(4) not null constraint "informix".n100_4,
+    primary key (operator_id) constraint "informix".u100_1
+  );
+revoke all on "informix".tbloperator from "public";
+
+{ TABLE "informix".tblcustomers row size = 268 number of columns = 18 index size = 55 }
+create table "informix".tblcustomers 
+  (
+    account_code char(9) not null constraint "informix".n101_8,
+    account_name char(30) not null constraint "informix".n101_9,
+    record_class char(1) not null constraint "informix".n101_10,
+    status_code char(1) not null constraint "informix".n101_11,
+    address char(40) not null constraint "informix".n101_12,
+    city char(10),
+    province char(10),
+    country char(10),
+    postalcode char(10) not null constraint "informix".n101_13,
+    fax char(15),
+    phone1 char(15),
+    phone2 char(15),
+    service_date datetime year to fraction(3),
+    create_opr char(8) not null constraint "informix".n101_14,
+    create_time datetime year to fraction(3),
+    mod_opr char(8),
+    mod_time datetime year to fraction(3),
+    notes text,
+    primary key (account_code) constraint "informix".u101_5
+  );
+revoke all on "informix".tblcustomers from "public";
+
+{ TABLE "informix".tblcustprof row size = 86 number of columns = 7 index size = 30}
+create table "informix".tblcustprof 
+  (
+    account_code char(9) not null constraint "informix".n102_17,
+    business_code char(3) not null constraint "informix".n102_18,
+    business_desc char(40),
+    num_employee integer,
+    revenue decimal(16),
+    ytd_margin decimal(16),
+    ytd_revenue decimal(16),
+    primary key (account_code) constraint "informix".u102_15
+  );
+revoke all on "informix".tblcustprof from "public";
+
+{ TABLE "informix".tblcustrel row size = 21 number of columns = 2 index size = 7 }
+create table "informix".tblcustrel 
+  (
+    relationship char(1) not null constraint "informix".n103_20,
+    relation_desc char(20) not null constraint "informix".n103_21,
+    primary key (relationship) constraint "informix".u103_19
+  );
+revoke all on "informix".tblcustrel from "public";
+
+{ TABLE "informix".tblcusthier row size = 19 number of columns = 3 index size = 46 }
+create table "informix".tblcusthier 
+  (
+    relationship char(1) not null constraint "informix".n104_26,
+    account_a char(9) not null constraint "informix".n104_27,
+    account_b char(9) not null constraint "informix".n104_28
+  );
+revoke all on "informix".tblcusthier from "public";
+
+{ TABLE "informix".tblcontper row size = 13 number of columns = 2 index size = 57 }
+create table "informix".tblcontper 
+  (
+    user_id integer not null constraint "informix".n106_40,
+    account_code char(9) not null constraint "informix".n106_41,
+    primary key (user_id,account_code) constraint "informix".u106_37
+  );
+revoke all on "informix".tblcontper from "public";
+
+{ TABLE "informix".tblinvoicetrack row size = 68 number of columns = 9 index size = 12 }
+create table "informix".tblinvoicetrack 
+  (
+    invoice_id serial not null constraint "informix".n109_58,
+    billing_id char(9) not null constraint "informix".n109_59,
+    last_invoice_id integer,
+    invoice_date datetime year to fraction(3),
+    due_date datetime year to fraction(3),
+    pre_balance decimal(16,3),
+    outstanding decimal(16,3),
+    settled char(1) 
+        default 'f',
+    settle_date datetime year to fraction(3),
+    primary key (invoice_id) constraint "informix".u109_55
+  );
+revoke all on "informix".tblinvoicetrack from "public";
+
+{ TABLE "informix".tblaccbillinginfo row size = 180 number of columns = 14 index size = 43 }
+create table "informix".tblaccbillinginfo 
+  (
+    billing_id char(9) not null constraint "informix".n108_53,
+    method integer not null constraint "informix".n108_54,
+    cc_holder char(30),
+    cc_expiration datetime year to fraction(3),
+    cc_type char(20),
+    cc_number char(20),
+    autopay_code char(20),
+    autopay_bank char(30),
+    sttmnt_media char(1),
+    last_invoice_id integer,
+    cur_invoice_id integer,
+    next_statement datetime year to fraction(3),
+    service_agent char(8),
+    balance decimal(16,3) 
+        default 0,
+    primary key (billing_id) constraint "informix".u108_51
+  );
+revoke all on "informix".tblaccbillinginfo from "public";
+
+{ TABLE "informix".tblbillingrectype row size = 36 number of columns = 4 index size = 12 }
+create table "informix".tblbillingrectype 
+  (
+    record_type integer not null constraint "informix".n111_63,
+    record_descr char(30),
+    recurrent char(1) 
+        default 'f' not null constraint "informix".n111_64,
+    credit char(1) 
+        default 'f' not null constraint "informix".n111_65,
+    primary key (record_type) constraint "informix".u111_62
+  );
+revoke all on "informix".tblbillingrectype from "public";
+
+{ TABLE "informix".tblbillingrecord row size = 167 number of columns = 16 index size = 75 }
+create table "informix".tblbillingrecord 
+  (
+    record_id serial not null constraint "informix".n119_117,
+    billing_id char(9) not null constraint "informix".n119_118,
+    customer_id char(9),
+    service_id char(10),
+    user_id char(8),
+    record_type integer not null constraint "informix".n119_120,
+    record_unit float,
+    record_date datetime year to fraction(3),
+    record_opr char(8) not null constraint "informix".n119_121,
+    amount decimal(16,3),
+    proc_amount decimal(16,3),
+    unit_descr char(15),
+    credit char(1) 
+        default 'f' not null constraint "informix".n119_123,
+    processed char(1) 
+        default 'f' not null constraint "informix".n119_124,
+    invoice_id integer,
+    notes text,
+    primary key (record_id) constraint "informix".u119_111
+  );
+revoke all on "informix".tblbillingrecord from "public";
+
+{ TABLE "informix".tblserviceplan row size = 128 number of columns = 7 index size = 21 }
+create table "informix".tblserviceplan 
+  (
+    plan_id char(10) not null constraint "informix".n113_80,
+    plan_descr char(30),
+    start_date datetime year to fraction(3),
+    stop_date datetime year to fraction(3),
+    discount_rate float,
+    discount_type integer 
+        default 0 not null constraint "informix".n113_81,
+    notes text,
+    primary key (plan_id) constraint "informix".u113_79
+  );
+revoke all on "informix".tblserviceplan from "public";
+
+{ TABLE "informix".tblserviceplancomp row size = 28 number of columns = 4 index size = 78 }
+create table "informix".tblserviceplancomp 
+  (
+    plan_id char(10) not null constraint "informix".n114_85,
+    srvc_id char(10) not null constraint "informix".n114_86,
+    units integer 
+        default 1,
+    max_units integer,
+    primary key (plan_id,srvc_id) constraint "informix".u114_82
+  );
+revoke all on "informix".tblserviceplancomp from "public";
+
+{ TABLE "informix".tblcustplan row size = 23 number of columns = 3 index size = 52 }
+create table "informix".tblcustplan 
+  (
+    custplan_id serial not null constraint "informix".n115_90,
+    billing_id char(9) not null constraint "informix".n115_91,
+    plan_id char(10) not null constraint "informix".n115_92,
+    primary key (custplan_id) constraint "informix".u115_87
+  );
+revoke all on "informix".tblcustplan from "public";
+
+{ TABLE "informix".tblcustservice row size = 51 number of columns = 9 index size = 103 }
+create table "informix".tblcustservice 
+  (
+    custsvc_id serial not null constraint "informix".n116_98,
+    billing_id char(9) not null constraint "informix".n116_99,
+    custplan_id integer not null constraint "informix".n116_100,
+    srvc_id char(10) not null constraint "informix".n116_101,
+    charge_type integer not null constraint "informix".n116_102,
+    units integer,
+    discount_rate float,
+    discount_type integer,
+    bill_month integer,
+    unique (custsvc_id) constraint "informix".cs_uni,
+    primary key (custplan_id,srvc_id) constraint "informix".u116_93
+  );
+revoke all on "informix".tblcustservice from "public";
+
+{ TABLE "informix".tblcustsvcunit row size = 28 number of columns = 4 index size = 24 }
+create table "informix".tblcustsvcunit 
+  (
+    svcunit_id serial not null constraint "informix".n117_104,
+    custsvc_id integer not null constraint "informix".n117_105,
+    start_date datetime year to fraction(3) not null constraint "informix".n117_106,
+    last_charged datetime year to fraction(3),
+    primary key (svcunit_id) constraint "informix".u117_103
+  );
+revoke all on "informix".tblcustsvcunit from "public";
+
+{ TABLE "informix".tblaccountusage row size = 43 number of columns = 6 index size = 0 }
+create table "informix".tblaccountusage 
+  (
+    user_id char(8) not null constraint "informix".n118_108,
+    session_id char(10) not null constraint "informix".n118_109,
+    usage_time integer,
+    start_time datetime year to fraction(3),
+    end_time datetime year to fraction(3),
+    processed char(1) 
+        default 'f' not null constraint "informix".n118_110
+  );
+revoke all on "informix".tblaccountusage from "public";
+
+{ TABLE "informix".tblcoffinfo row size = 67 number of columns = 4 index size = 34 }
+create table "informix".tblcoffinfo 
+  (
+    corp_id char(10) not null constraint "informix".n121_133,
+    coff_id char(9) not null constraint "informix".n121_134,
+    email char(40) not null constraint "informix".n121_135,
+    user_id char(8) not null constraint "informix".n121_136,
+    primary key (corp_id,coff_id) constraint "informix".coff_key
+  );
+revoke all on "informix".tblcoffinfo from "public";
+
+{ TABLE "informix".tblusers row size = 340 number of columns = 23 index size = 49 }
+create table "informix".tblusers 
+  (
+    user_id serial not null constraint "informix".n105_32,
+    name char(30) not null constraint "informix".n105_33,
+    account_code char(9) not null constraint "informix".n105_34,
+    status_flag char(1) 
+        default 'a',
+    title char(20),
+    sex char(1) 
+        default 'm',
+    address char(40),
+    city char(10),
+    province char(10),
+    country char(10),
+    postal_code char(10),
+    email char(40),
+    phone1 char(15),
+    phone2 char(15),
+    fax char(15),
+    beeper char(15),
+    comm_mode char(1),
+    user_group integer,
+    network_id char(8),
+    network_pwd char(8),
+    mod_opr char(8) not null constraint "informix".n105_35,
+    mod_time datetime year to fraction(3),
+    notes text,
+    primary key (user_id) constraint "informix".u105_29
+  );
+revoke all on "informix".tblusers from "public";
+
+{ TABLE "informix".tblsettings row size = 151 number of columns = 14 index size = 19 }
+create table "informix".tblsettings 
+  (
+    company_acc_code char(9) not null constraint "informix".n107_44,
+    billing_type integer 
+        default 1 not null constraint "informix".n107_45,
+    grace_period integer not null constraint "informix".n107_46,
+    overdue_warn_1st integer not null constraint "informix".n107_47,
+    overdue_warn_2nd integer not null constraint "informix".n107_48,
+    overdue_warn_3rd integer not null constraint "informix".n107_49,
+    overdue_email char(30),
+    billing_offset integer,
+    server_billing char(20),
+    server_usage char(20),
+    server_transation char(20),
+    server_mail char(20),
+    payment_due integer,
+    record_keep_days integer not null constraint "informix".n107_50,
+    primary key (company_acc_code) constraint "informix".u107_42
+  );
+revoke all on "informix".tblsettings from "public";
+
+{ TABLE "informix".tblbustype row size = 23 number of columns = 2 index size = 10 }
+create table "informix".tblbustype 
+  (
+    business_code char(3) not null constraint "informix".n129_149,
+    business_type char(20) not null constraint "informix".n129_150
+  );
+revoke all on "informix".tblbustype from "public";
+
+create unique index "informix".ix129_1 on "informix".tblbustype (business_code);
+    
+alter table "informix".tblbustype add constraint primary key (business_code) 
+    constraint "informix".business_code  ;
+{ TABLE "informix".tbltransactionlog row size = 45 number of columns = 6 index size = 55 }
+create table "informix".tbltransactionlog 
+  (
+    user_id char(8) not null constraint "informix".n120_126,
+    trans_type char(15) not null constraint "informix".n120_127,
+    trans_time datetime year to fraction(3) not null constraint "informix".n120_128,
+    approval char(1) not null constraint "informix".n120_129,
+    customs_code char(10) not null constraint "informix".n130_153,
+    processed char(1) 
+        default 'f' not null constraint "informix".n120_131,
+    primary key (user_id,trans_type,trans_time) constraint "informix".pri_key
+  );
+revoke all on "informix".tbltransactionlog from "public";
+
+{ TABLE "informix".tblservices row size = 168 number of columns = 17 index size = 33 }
+create table "informix".tblservices 
+  (
+    srvc_id char(10) not null constraint "informix".n112_68,
+    descr char(30),
+    var_charge_type integer not null constraint "informix".n112_69,
+    recurrent char(1) 
+        default 'f' not null constraint "informix".n112_70,
+    price_waived char(1) 
+        default 'f' not null constraint "informix".n112_71,
+    unit_price decimal(16,8) not null constraint "informix".n132_155,
+    unit_block float 
+        default 1.0000000000000000 not null constraint "informix".n111_139,
+    block_round_up char(1),
+    unit_prorated char(1),
+    base_rate float,
+    base_type integer 
+        default 0 not null constraint "informix".n112_74,
+    base_usage integer not null constraint "informix".n112_75,
+    ceiling float,
+    ceiling_type integer,
+    cal_interval integer not null constraint "informix".n112_78,
+    unit_descr char(15),
+    note text,
+    primary key (srvc_id) constraint "informix".u112_66
+  );
+revoke all on "informix".tblservices from "public";
+
+{ TABLE "informix".tbltmpcustdoc row size = 111 number of columns = 5 index size = 0 }
+create table "informix".tbltmpcustdoc 
+  (
+    doc_id char(30) not null constraint "informix".n135_159,
+    doc_type char(4) not null constraint "informix".n127_142,
+    doc_date datetime year to fraction(5) not null constraint "informix".n127_143,
+    doc_unit char(10) not null constraint "informix".n127_144,
+    doc_body text
+  );
+revoke all on "informix".tbltmpcustdoc from "public";
+
+{ TABLE "informix".tblcustdocuments row size = 111 number of columns = 5 index size = 0 }
+create table "informix".tblcustdocuments 
+  (
+    doc_id char(30) not null constraint "informix".n141_164,
+    doc_type char(4) not null constraint "informix".n141_165,
+    doc_date datetime year to fraction(5) not null constraint "informix".n141_166,
+    doc_unit char(10) not null constraint "informix".n141_167,
+    doc_body text
+  );
+revoke all on "informix".tblcustdocuments from "public";
+
+{ TABLE "informix".tbltmpcd row size = 111 number of columns = 5 index size = 0 }
+create table "informix".tbltmpcd 
+  (
+    doc_id char(30) not null constraint "informix".n146_181,
+    doc_type char(4) not null constraint "informix".n146_182,
+    doc_date datetime year to fraction(5) not null constraint "informix".n146_183,
+    doc_unit char(10) not null constraint "informix".n146_184,
+    doc_body text
+  );
+revoke all on "informix".tbltmpcd from "public";
+
+{ TABLE "informix".tblcd row size = 111 number of columns = 5 index size = 0 }
+create table "informix".tblcd 
+  (
+    doc_id char(30) not null constraint "informix".n147_185,
+    doc_type char(4) not null constraint "informix".n147_186,
+    doc_date datetime year to fraction(5) not null constraint "informix".n147_187,
+    doc_unit char(10) not null constraint "informix".n147_188,
+    doc_body text
+  );
+revoke all on "informix".tblcd from "public";
+
+
+alter table "informix".tblcustomers add constraint (foreign key (create_opr) 
+    references "informix".tbloperator  constraint "informix".r101_6);
+
+alter table "informix".tblcustomers add constraint (foreign key (mod_opr) 
+    references "informix".tbloperator  constraint "informix".r101_7);
+
+alter table "informix".tblcustprof add constraint (foreign key (account_code) 
+    references "informix".tblcustomers  constraint "informix".r102_16);
+
+alter table "informix".tblcustprof add constraint (foreign key (business_code) 
+    references "informix".tblbustype  constraint "informix".bus_code);
+
+alter table "informix".tblcusthier add constraint (foreign key (relationship) 
+    references "informix".tblcustrel  constraint "informix".r104_23);
+
+alter table "informix".tblcusthier add constraint (foreign key (account_a) 
+    references "informix".tblcustomers  constraint "informix".r104_24);
+
+alter table "informix".tblcusthier add constraint (foreign key (account_b) 
+    references "informix".tblcustomers  constraint "informix".r104_25);
+
+alter table "informix".tblcontper add constraint (foreign key (user_id) 
+    references "informix".tblusers  constraint "informix".r106_38);
+
+alter table "informix".tblcontper add constraint (foreign key (account_code) 
+    references "informix".tblcustomers  constraint "informix".r106_39);
+
+alter table "informix".tblaccbillinginfo add constraint (foreign key 
+    (billing_id) references "informix".tblcustomers  constraint "informix".r108_52);
+    
+
+alter table "informix".tblaccbillinginfo add constraint (foreign key 
+    (cur_invoice_id) references "informix".tblinvoicetrack  constraint 
+    "informix".r110_60);
+
+alter table "informix".tblaccbillinginfo add constraint (foreign key 
+    (last_invoice_id) references "informix".tblinvoicetrack  constraint 
+    "informix".r110_61);
+
+alter table "informix".tblbillingrecord add constraint (foreign key (billing_id) 
+    references "informix".tblaccbillinginfo  constraint "informix".r119_112);
+
+alter table "informix".tblbillingrecord add constraint (foreign key (customer_id) 
+    references "informix".tblcustomers  constraint "informix".r119_113);
+
+alter table "informix".tblbillingrecord add constraint (foreign key (record_type) 
+    references "informix".tblbillingrectype  constraint "informix".r119_115);
+
+alter table "informix".tblbillingrecord add constraint (foreign key (invoice_id) 
+    references "informix".tblinvoicetrack  constraint "informix".r119_116);
+
+alter table "informix".tblserviceplancomp add constraint (foreign key 
+    (plan_id) references "informix".tblserviceplan  constraint "informix".r114_83);
+    
+
+alter table "informix".tblserviceplancomp add constraint (foreign key 
+    (srvc_id) references "informix".tblservices  constraint "informix".r114_84);
+    
+
+alter table "informix".tblcustplan add constraint (foreign key (billing_id) 
+    references "informix".tblaccbillinginfo  constraint "informix".r115_88);
+
+alter table "informix".tblcustplan add constraint (foreign key (plan_id) 
+    references "informix".tblserviceplan  constraint "informix".r115_89);
+
+alter table "informix".tblcustservice add constraint (foreign key (billing_id) 
+    references "informix".tblaccbillinginfo  constraint "informix".r116_94);
+
+alter table "informix".tblcustservice add constraint (foreign key (custplan_id) 
+    references "informix".tblcustplan  constraint "informix".r116_95);
+
+alter table "informix".tblcustservice add constraint (foreign key (srvc_id) 
+    references "informix".tblservices  constraint "informix".r116_96);
+
+alter table "informix".tblcustservice add constraint (foreign key (charge_type) 
+    references "informix".tblbillingrectype  constraint "informix".r116_97);
+
+alter table "informix".tblcustsvcunit add constraint (foreign key (custsvc_id) 
+    references "informix".tblcustservice (custsvc_id) constraint "informix".csu_rel);
+    
+
+alter table "informix".tblusers add constraint (foreign key (account_code) 
+    references "informix".tblcustomers  constraint "informix".r105_30);
+
+alter table "informix".tblusers add constraint (foreign key (mod_opr) 
+    references "informix".tbloperator  constraint "informix".r105_31);
+
+alter table "informix".tblsettings add constraint (foreign key (company_acc_code) 
+    references "informix".tblcustomers  constraint "informix".r107_43);
+
+alter table "informix".tblservices add constraint (foreign key (var_charge_type) 
+    references "informix".tblbillingrectype  constraint "informix".r112_67);
+
+
+
+

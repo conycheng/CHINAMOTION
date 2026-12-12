@@ -1,0 +1,11 @@
+<!--
+  Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+-->
+<project name="mBSS" default="mbss">
+
+  <target name="mbss">
+    <ant dir="." antfile="build-ejb.xml"/>
+    <ant dir="." antfile="build-web.xml"/>
+  </target>
+
+</project>

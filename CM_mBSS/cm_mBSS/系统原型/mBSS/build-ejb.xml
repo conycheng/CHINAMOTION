@@ -1,0 +1,75 @@
+<!--
+  Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+-->
+<project name="mbss-EJBController" default="all" basedir=".">
+
+  <!-- set global properties for this build -->
+  
+  <property name="src" value="."/>
+  <property name="build" value="${src}/build"/>
+  <property name="dist" value="."/>
+  <property name="WL_HOME" value="d:/bea/wlserver6.1"/>
+
+  <target name="all" depends="clean, init, compile_ejb, jar_ejb, ejbc,copy_jar"/>
+
+  <target name="init">
+    <!-- Create the time stamp -->
+    <tstamp/>
+    <!-- Create the build directory structure used by compile
+    and copy the deployment descriptors into it-->
+    <mkdir dir="${build}"/>
+    <mkdir dir="${build}/META-INF"/>
+    <copy todir="${build}/META-INF">
+      <fileset dir="${src}">
+        <include name="*.xml"/>
+      </fileset>
+    </copy>
+  </target>
+
+  <!-- Compile ejb classes into the build directory (jar preparation) -->
+  <target name="compile_ejb">
+      <javac   srcdir="${src}/src"
+             destdir="${build}"
+        includes="cm/ejb/controller/*.java,cm/ejb/controller/action/*.java,
+        cm/ejb/controller/event/*.java,
+        cm/mbss/dao/*.java,
+        cm/mbss/ejb/action/*.java,
+        cm/util/*.java,
+        cm/exception/*.java,
+        cm/web/controller/event/*.java,
+        cm/mbss/web/event/*.java"
+        classpath="${WL_HOME}/lib/weblogic.jar"
+             deprecation="off" debug="on" optimize="off">
+    </javac>
+  </target>
+
+  <!-- Make a standard ejb jar file, including XML deployment descriptors -->
+  <target name="jar_ejb" depends="compile_ejb">
+    <jar jarfile="${dist}/mbss_temp.jar"
+      basedir="${build}">
+    </jar>
+  </target>
+
+  <!-- Run ejbc to create the deployable jar file -->
+  <target name="ejbc" depends="jar_ejb">
+    <java classname="weblogic.ejbc" fork="yes">
+      <sysproperty key="weblogic.home" value="${WL_HOME}"/>
+      <arg line="-compiler javac ${dist}/mbss_temp.jar ./mbss.jar"/>
+      <classpath>
+        <pathelement path="${WL_HOME}/lib/weblogic.jar"/>
+      </classpath>
+    </java>
+    
+  </target>
+  <target name="copy_jar" depends="ejbc">
+    <copy todir="${WL_HOME}/config/mydomain/applications">
+      <fileset dir="${src}">
+        <include name="mbss.jar"/>
+      </fileset>
+    </copy>
+  </target>
+
+  <target name="clean">
+    <delete dir="${build}"/>
+  </target>
+</project> 

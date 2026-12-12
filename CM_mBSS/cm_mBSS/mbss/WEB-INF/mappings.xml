@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!--
+  Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+-->
+
+<mappings>
+
+    <default-screen>logon_demo_1.screen</default-screen>
+   
+   <url-mapping url="logon.do" screen="logon_demo_2.screen" isAction="true">
+        <action-class>cm.mbss.presentation.action.LogonHTMLAction</action-class>
+   </url-mapping>
+   
+</mappings >

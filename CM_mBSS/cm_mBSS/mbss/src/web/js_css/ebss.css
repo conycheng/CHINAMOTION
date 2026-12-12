@@ -1,0 +1,13 @@
+/*
+ * Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+ */
+.pt9 {  font-family: "宋体"; font-size: 9pt; text-decoration: none}
+.button {  background-color: E68F00; border: E68F00; border-style: double; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; color: #FFFFFF; font-family: "宋体"; font-size: 9pt; height: 18px}
+.px14 {  font-family: "宋体"; font-size: 14px; font-weight: bold; color: #E68F00; text-decoration: none}
+a:link {  color: #E68F00; text-decoration: none}
+a:visited {  color: #000000; text-decoration: none}
+a:hover {  color: #0099CC; text-decoration: none}
+.pt9color { font-family: "宋体"; font-size: 9pt; text-decoration: none ; font-weight: bold; color: E68F00}
+.pt12green {  font-family: "宋体"; font-size: 12pt; color: #006600; text-decoration: none; font-weight: bold}    
+.bluetable {  font-family: "宋体"; font-size: 9pt; text-decoration: none; background-color: #F9B942} 
+.noborder {  font-size: 9pt; border-style: none}            

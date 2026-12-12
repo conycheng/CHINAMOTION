@@ -1,0 +1,43 @@
+<!--
+  Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+-->
+<%@ page contentType="text/html;charset=gb2312" %>
+<%@ taglib uri="/WEB-INF/tld/template.tld" prefix="template" %>
+<html>
+<head>
+<title>MBSS</title>
+<meta http-equiv="Content-Type" content="text/html; charset=gb2312">
+<link rel="stylesheet" href="js_css/ebss.css" type="text/css">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000" topmargin="0" leftmargin="0">
+<table width="100%" border="0" cellspacing="1" cellpadding="0" bgcolor="006699">
+  <tr> 
+    <td bgcolor="#FFFFFF" width="100%" valign="top"> 
+	<%@ include file="/banner.jsp"%>
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" height="100%">
+        <tr> 
+          <td width="178" valign="top" height="11" bgcolor="EBEFF2"> 
+            <table width="100%" border="0" cellspacing="0" cellpadding="0" height="100%">
+              <tr> 
+                <td align="center" bgcolor="#FFFFFF"> 
+                  <%@ include file="/inc/menu.inc"%>
+                  <br>
+                  <img src="img/index_leftmap.gif" width="113" height="115"></td>
+                <td bgcolor="#006699" width="1" rowspan="2"><img src="img/spacer.gif" width="1" height="1"></td>
+              </tr>
+              <tr> 
+                <td align="center">&nbsp; </td>
+              </tr>
+            </table>
+          </td>
+          <td align="center">  <template:insert parameter="body" /> 
+          </td>
+        </tr>
+      </table>
+      <%@ include file="/footer.jsp"%>
+    </td>
+  </tr>
+</table>
+</body>
+</html>

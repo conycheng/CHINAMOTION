@@ -1,0 +1,37 @@
+# 归档保真：保留原始字节（GBK/GB18030 与 CRLF），禁止 Git 自动换行转换
+* -text
+
+# 二进制资产
+*.jar binary
+*.class binary
+*.doc binary
+*.DOC binary
+*.xls binary
+*.bmp binary
+*.gif binary
+*.jpg binary
+*.png binary
+*.pdb binary
+*.pdm binary
+*.mdl binary
+*.vsd binary
+*.zip binary
+*.rar binary
+*.exe binary
+*.dll binary
+*.so binary
+*.war binary
+*.ear binary
+
+# 文本源码（仅做差异统计，不做换行转换）
+*.java -text
+*.jsp -text
+*.xml -text
+*.tld -text
+*.properties -text
+*.ini -text
+*.bat -text
+*.sql -text
+*.md text eol=lf
+*.py text eol=lf
+*.sh text eol=lf

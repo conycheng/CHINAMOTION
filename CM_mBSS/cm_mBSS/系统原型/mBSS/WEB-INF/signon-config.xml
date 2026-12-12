@@ -1,0 +1,60 @@
+<!--
+  Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+-->
+<signon-config>
+
+ <!-- Form Sign On Page-->
+ <signon-form-login-page>
+  signon.screen
+ </signon-form-login-page>
+ <!-- Error Page When Sign On fails-->
+ <signon-form-error-page>
+  signon_error.screen
+ </signon-form-error-page>
+
+ <!-- A Protected Resource-->
+ <security-constraint>
+   <web-resource-collection>
+    <web-resource-name>Customer Screen</web-resource-name>
+    <url-pattern>customer.screen</url-pattern>
+   </web-resource-collection>
+ </security-constraint>
+ 
+ <security-constraint>
+   <web-resource-collection>
+    <web-resource-name>01 Screen</web-resource-name>
+    <url-pattern>01.screen</url-pattern>
+   </web-resource-collection>
+ </security-constraint>
+ 
+ <security-constraint>
+   <web-resource-collection>
+    <web-resource-name>02 Screen</web-resource-name>
+    <url-pattern>02.screen</url-pattern>
+   </web-resource-collection>
+ </security-constraint>
+ 
+ <security-constraint>
+   <web-resource-collection>
+    <web-resource-name>03 Screen</web-resource-name>
+    <url-pattern>03.screen</url-pattern>
+   </web-resource-collection>
+ </security-constraint>
+
+ <!-- A Protected Resource-->
+ <security-constraint>
+   <web-resource-collection>
+    <web-resource-name>Enter Order Information Screen</web-resource-name>
+    <url-pattern>enter_order_information.screen</url-pattern>
+   </web-resource-collection>
+ </security-constraint>
+
+ <!-- A Protected Resource-->
+ <security-constraint>
+   <web-resource-collection>
+    <web-resource-name>Sign On Welcome SCreen</web-resource-name>
+    <url-pattern>signon_welcome.screen</url-pattern>
+   </web-resource-collection>
+ </security-constraint>
+
+</signon-config>

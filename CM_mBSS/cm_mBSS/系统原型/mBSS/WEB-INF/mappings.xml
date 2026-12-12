@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!--
+  Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+-->
+
+<mappings>
+
+    <default-screen>main.screen</default-screen>
+
+    <url-mapping url="order.do" screen="order_complete.screen" isAction="true">
+        <action-class>com.sun.j2ee.blueprints.petstore.controller.web.actions.OrderHTMLAction</action-class>
+   </url-mapping>
+   
+   
+   <url-mapping url="01.do" screen="03.screen" isAction="true">
+        <action-class>cm.web.controller.action.PaymentHTMLAction</action-class>
+   </url-mapping>
+
+    <url-mapping url="signoff.do" screen="signoff.screen" isAction="true">
+        <action-class>com.sun.j2ee.blueprints.petstore.controller.web.actions.SignOffHTMLAction</action-class>
+   </url-mapping>
+   
+   <url-mapping url="sign.do" screen="main.screen" isAction="true">
+        <action-class>cm.web.controller.action.SignONHTMLAction</action-class>
+   </url-mapping>
+
+    <url-mapping url="createuser.do" screen="create_customer.screen" isAction="true">
+        <action-class>cm.web.controller.action.CreateUserHTMLAction</action-class>
+   </url-mapping>
+
+    <url-mapping url="customer.do" screen="customer.screen" isAction="true">
+        <action-class>com.sun.j2ee.blueprints.petstore.controller.web.actions.CustomerHTMLAction</action-class>
+   </url-mapping>
+
+    <url-mapping url="changelocale.do" screen="main.screen" isAction="true">
+        <action-class>cm.web.controller.action.ChangeLocaleHTMLAction</action-class>
+   </url-mapping>
+   
+   <url-mapping url="register.do" screen="mms_activation_3.screen" isAction="true">
+        <action-class>cm.mbss.web.action.RegisterHTMLAction</action-class>
+   </url-mapping>
+
+    <url-mapping url="cart.do" screen="cart.screen" isAction="true">
+        <action-class>com.sun.j2ee.blueprints.petstore.controller.web.actions.CartHTMLAction</action-class>
+   </url-mapping>
+
+    <exception-mapping exception-class="com.sun.j2ee.blueprints.petstore.controller.exceptions.ShoppingCartEmptyOrderException" screen="cart_empty_order_error.screen"/>
+    <exception-mapping exception-class="com.sun.j2ee.blueprints.petstore.controller.exceptions.DuplicateAccountException" screen="duplicate_account.screen"/>
+    <exception-mapping exception-class="com.sun.j2ee.blueprints.petstore.controller.exceptions.GeneralFailureException" screen="error.screen"/>
+
+</mappings >

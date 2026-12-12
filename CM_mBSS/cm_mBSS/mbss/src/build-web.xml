@@ -1,0 +1,169 @@
+<?xml version="1.0"?>
+
+<!--
+ Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+ 
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions
+ are met:
+ 
+ - Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+ 
+ - Redistribution in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in
+   the documentation and/or other materials provided with the
+   distribution.
+ 
+ Neither the name of Sun Microsystems, Inc. or the names of
+ contributors may be used to endorse or promote products derived
+ from this software without specific prior written permission.
+ 
+ This software is provided "AS IS," without a warranty of any
+ kind. ALL EXPRESS OR IMPLIED CONDITIONS, REPRESENTATIONS AND
+ WARRANTIES, INCLUDING ANY IMPLIED WARRANTY OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE OR NON-INFRINGEMENT, ARE HEREBY
+ EXCLUDED. SUN AND ITS LICENSORS SHALL NOT BE LIABLE FOR ANY DAMAGES
+ SUFFERED BY LICENSEE AS A RESULT OF USING, MODIFYING OR
+ DISTRIBUTING THE SOFTWARE OR ITS DERIVATIVES. IN NO EVENT WILL SUN
+ OR ITS LICENSORS BE LIABLE FOR ANY LOST REVENUE, PROFIT OR DATA, OR
+ FOR DIRECT, INDIRECT, SPECIAL, CONSEQUENTIAL, INCIDENTAL OR
+ PUNITIVE DAMAGES, HOWEVER CAUSED AND REGARDLESS OF THE THEORY OF
+ LIABILITY, ARISING OUT OF THE USE OF OR INABILITY TO USE SOFTWARE,
+ EVEN IF SUN HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+ 
+ You acknowledge that Software is not designed, licensed or intended
+ for use in the design, construction, operation or maintenance of
+ any nuclear facility.
+-->
+
+
+<!-- =================================================================== -->
+<!-- $Id: build.xml,v 1.18.2.4.4.6 2002/06/24 18:42:29 inder Exp $              -->
+<!-- =================================================================== -->
+
+<project name="mbss-web" default="all" basedir=".">
+
+  <property file="build.properties"/>
+  
+  <!-- =================== Initialize Property Values ===================== -->
+  <property name="webapp.name"   value="mbssweb" />
+  <property name="ejbapp.name"   value="mbssejb" />
+
+  <path id="classpath">
+    <pathelement location="${src}/"/>
+    <fileset dir="${lib}" includes="**/*.jar" />
+  </path>
+
+  <target name="clean" >
+    <delete dir="${wars}"/>
+    <delete>
+      <fileset dir="${classes}" includes="**/*.class" />
+    </delete>
+  </target>
+
+  <target name="post-clean" >
+    <delete>
+      <fileset dir="${classes}" includes="**/*.class" />
+    </delete>
+  </target>
+
+  <target name="prepare" depends="clean">
+  	<echo message="Building WEB Component...."/>
+    <mkdir dir="${wars}"/>
+    <mkdir dir="${wars}/WEB-INF"/>
+    <mkdir dir="${wars}/WEB-INF/classes"/>
+    <mkdir dir="${wars}/WEB-INF/lib"/>
+    <copy todir="${wars}">
+      <fileset dir="${webappsrc}/applet" includes="**/*" />
+    </copy>
+    <copy todir="${wars}">
+      <fileset dir="${webappsrc}/web" includes="**/*" />
+    </copy>
+    <copy todir="${wars}/WEB-INF">
+      <fileset dir="${webappsrc}/WEB-INF" includes="**/*" />
+    </copy>
+  </target>
+
+  <!-- Compile ejb classes into the build directory (jar preparation) -->
+  <target name="compile" depends="prepare">
+    <javac srcdir="${src}" destdir="${wars}/WEB-INF/classes" deprecation="off" debug="${debug}">
+      <classpath refid="classpath"/>
+    </javac>
+  </target>
+  
+  <!-- Make a standard ejb jar file, including XML deployment descriptors -->
+  <target name="jar" depends="compile">
+    <unjar src="${jars}/${ejbapp.name}.jar"  dest="${jars}" />
+    <copy todir="${jars}">
+      <fileset dir="${wars}/WEB-INF/classes" includes="**/*" />
+    </copy>
+    <jar jarfile="${jars}/${ejbapp.name}.jar">
+      <fileset dir="${jars}" includes="**/*.class" />
+      <fileset dir="${jars}" includes="**/*.xml" />
+      <fileset dir="${src}" includes="debug.properties" />
+    </jar>
+    <copy todir="${wars}/WEB-INF/lib">
+      <fileset dir="${jars}" includes="${ejbapp.name}.jar"/>
+    </copy>
+  </target>
+
+  <!-- Make a standard web jar file, including XML deployment descriptors -->
+  <target name="war" depends="jar">
+    <jar jarfile="${wars}/${webapp.name}.war">
+      <fileset dir="${wars}">
+        <include name="**/*"/>
+        <exclude name="**/${webapp.name}.war"/>
+      </fileset>
+      <fileset dir="${src}" includes="debug.properties" />
+    </jar>
+  </target>
+  
+  <target name="src">
+    <jar jarfile="${wars}/${webapp.name}-src.zip">
+      <fileset dir="${src}/cm">
+        <include name="**/*"/>
+        <exclude name="**/*.class"/>
+      </fileset>
+    </jar>
+  </target>
+  
+  <!-- Creates the API documentation       -->
+  <target name="docs" depends="compile">
+  	<echo message="Generating API Javadocs...."/>
+    <mkdir dir="${basedir}/docs"/>    
+	<javadoc packagenames="cm.*"
+	         sourcepath="${src}"
+	         destdir="${basedir}/docs"
+	         author="true"
+	         version="true"
+	         windowtitle="CM MBSS API"
+	         doctitle="CM MBSS"
+	         bottom="Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved."
+	>
+	  <classpath refid="classpath"/>
+	</javadoc>
+  </target>
+  
+  <target name="all" depends="war,src,deploy,post-clean" />
+  
+  <target name="deploy" depends="war">
+    <!--<java classname="weblogic.deploy" fork="yes">
+      <sysproperty key="weblogic.home" value="${appserverhome}"/>
+      <arg line="-url ${appserverurl} -component ${webapp.name}:myserver deploy ${appserverpasswd} ${webapp.name} ${wars}/${webapp.name}.war"/>
+      <classpath>
+        <pathelement path="${appserverhome}/lib/weblogic_sp.jar;${appserverhome}/lib/weblogic.jar"/>
+      </classpath>
+    </java>
+    -->
+    <java classname="weblogic.deploy" fork="yes">
+      <sysproperty key="weblogic.home" value="${appserverhome}"/>
+      <arg line="-url ${appserverurl} update ${appserverpasswd} ${webapp.name} ${wars}/${webapp.name}.war"/>
+      <classpath>
+        <pathelement path="${appserverhome}/lib/weblogic_sp.jar;${appserverhome}/lib/weblogic.jar"/>
+      </classpath>
+    </java>
+    
+  </target>
+  
+</project>
