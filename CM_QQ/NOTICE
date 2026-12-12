@@ -1,0 +1,37 @@
+# NOTICE
+
+本文件记录归档中第三方或来源存疑组件的版权/许可信息。统一版权头 **未** 添加到下列源码。
+
+## 第三方组件
+
+| 路径 | 来源 / 署名 | 许可或处置 |
+|---|---|---|
+| `debriefingeditordlg.cpp`, `debriefingeditordlg.h` | Volition, Inc. 1999，FreeSpace2/FRED2 相关源码 | 保留原版权头；本次未修改版权信息 |
+| `chatserver/voicetalk/` | Zhaohui Xing，2000 | 保留原版权头；本次未修改版权信息 |
+| `FOicq/FOicq/FOicq/` | SourceForge FOicq 开源项目 | 本归档未发现明确许可证文件；保留原文件，待人工核实 |
+| `demos/ariannexp-0.12-src/` | Miguel Angel Blanch Lardin 等 | GNU General Public License v2，随附 `COPYING` |
+| `demos/marauroa-0.41/` | Marauroa 项目 | GNU General Public License v2，随附 `LICENSE` / `COPYING` |
+
+## 参考来源与衍生说明
+
+- `chatserver/chatserver/chatserver/` 的 ChatServer 框架原始说明称其基于 Ben Eleizer 的 CodeProject IOCP 示例（`http://www.codeproject.com/internet/iocp.asp`）并经过较大修改。原始网页快照已移入历史隔离区。
+- `Winsockiocp/Winsockiocp/` 的参考文档标题为 *Developing a Truly Scalable Winsock Server using I/O Completion Ports*，作者 Norm Almond。原始网页快照已移入历史隔离区。
+- `chatserver/TabbedViews_src/`、`chatserver/WndPos_src/` 为 AppWizard 生成的 MFC 示例结构；本归档中未发现明确第三方版权头，按第一方实验代码处理并添加 China Motion 版权头。
+- `demos/ariannexp-0.12-src/` 为第三方上游工程，其 `.vcproj` 中仍有 7 处指向不存在文件的引用（`ReadMe.txt`、`config.h`、`arianne.i`、`arianne_wrap.cxx`）；其中后三者为 SWIG 生成物。为保持第三方源码原样，未修改这些工程引用。
+
+## 统一版权声明范围
+
+以下路径中的 `.c/.cpp/.h/.hpp/.cc/.cxx` 源码，以及上述第一方 `.rc/.rc2` 资源脚本，均添加了：
+
+```
+Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+```
+
+- `chatserver/chatserver/chatserver/ChatServer/`
+- `chatserver/chatserver/chatserver/DtLibrary/`
+- `chatserver/MessageMapSimulation/MessageMapSimulation/`
+- `chatserver/TabbedViews_src/`
+- `chatserver/WndPos_src/WndPos/`
+- `Winsockiocp/Winsockiocp/`
+
+`.dsp/.dsw/.vcproj/.sln`、二进制资源、说明文档及第三方源码均未添加统一版权头。

@@ -1,0 +1,738 @@
+
+<HTML>
+<HEAD>
+<TITLE>CodeGuru: C++ Callback Demo</TITLE>
+<META Name="description" Content="See how callbacks can be done in a flexible way in C++! By Elmue.">
+<META NAME="Author" CONTENT="Elmue">
+<META Name="keywords" Content="">
+<META NAME="date" CONTENT="20030728">
+
+<link REL="stylesheet" HREF="/css/text.css" TYPE="text/css">
+<script language="JavaScript" type="text/javascript">
+<!--
+function MM_preloadImages() { //v3.0
+  var d=document; if(d.images){ if(!d.MM_p) d.MM_p=new Array();
+    var i,j=d.MM_p.length,a=MM_preloadImages.arguments; for(i=0; i<a.length; i++)
+    if (a[i].indexOf("#")!=0){ d.MM_p[j]=new Image; d.MM_p[j++].src=a[i];}}
+}
+
+function MM_swapImgRestore() { //v3.0
+  var i,x,a=document.MM_sr; for(i=0;a&&i<a.length&&(x=a[i])&&x.oSrc;i++) x.src=x.oSrc;
+}
+
+function MM_findObj(n, d) { //v3.0
+  var p,i,x;  if(!d) d=document; if((p=n.indexOf("?"))>0&&parent.frames.length) {
+    d=parent.frames[n.substring(p+1)].document; n=n.substring(0,p);}
+  if(!(x=d[n])&&d.all) x=d.all[n]; for (i=0;!x&&i<d.forms.length;i++) x=d.forms[i][n];
+  for(i=0;!x&&d.layers&&i<d.layers.length;i++) x=MM_findObj(n,d.layers[i].document); return x;
+}
+
+function MM_swapImage() { //v3.0
+  var i,j=0,x,a=MM_swapImage.arguments; document.MM_sr=new Array; for(i=0;i<(a.length-2);i+=3)
+   if ((x=MM_findObj(a[i]))!=null){document.MM_sr[j++]=x; if(!x.oSrc) x.oSrc=x.src; x.src=a[i+2];}
+}
+
+function HM_doPreload() { // dmr
+   MM_preloadImages('/img/visualc-but-on.gif',
+                    '/img/net-but-on.gif',
+                    '/img/vb-but-on.gif',
+                    '/img/forums-but-on.gif',
+                    '/img/reviews-but-on.gif',
+                    '/img/directory-but-on.gif',
+                    '/img/submit-but-on.gif',
+                    '/img/announcements-but-on.gif',
+                    '/img/guru-but-on.gif',
+                    '/img/guest-but-on.gif',
+                    '/img/about-but-on.gif',
+                    '/img/faq-but-on.gif')
+}
+window.onload=HM_doPreload;
+//-->
+</script>
+</HEAD>
+<BODY BGCOLOR="#666666" LEFTMARGIN="0" TOPMARGIN="4" MARGINWIDTH="0" MARGINHEIGHT="4">
+<script language="JavaScript1.2" src="/hierscripts/HM_Loader.js" type="text/javascript"></script>
+
+<MAP NAME="tabs_Map">
+  <AREA SHAPE="rect" ALT="Earthwebnews" COORDS="709,0,765,17" HREF="http://www.earthwebnews.com">
+  <AREA SHAPE="rect" ALT="Software Development" COORDS="559,0,707,17" HREF="http://softwaredev.earthweb.com">
+  <AREA SHAPE="rect" ALT="Hardware and Systems" COORDS="423,0,558,17" HREF="http://hardware.earthweb.com">
+  <AREA SHAPE="rect" ALT="Web Developer" COORDS="303,0,422,17" HREF="http://webdeveloper.earthweb.com/">
+  <AREA SHAPE="rect" ALT="Networking and Communications" COORDS="106,0,301,17" HREF="http://networking.earthweb.com/">
+  <AREA SHAPE="rect" ALT="IT Management" COORDS="0,0,104,17" HREF="http://itmanagement.earthweb.com">
+</MAP> 
+
+<table width="100%" cellpadding="4" cellspacing="0" border="0">
+  <tr>
+    <td align="center"><img src="/img/sp.gif" width="1" height="100" border="0" alt="" vspace="0" hspace="0" align="left"><script type="text/javascript" language="JavaScript">
+<!--
+         google_ad_client = 'internet_728x90';
+         google_ad_width = 728;
+         google_ad_height = 90;
+         google_ad_format = '728x90_sln';
+         google_safe = 'high';
+// -->
+</script>
+<script type="text/javascript" language="JavaScript" src="http://pagead2.googlesyndication.com/pagead/show_ads.js"></script>
+<noscript>
+<img height=1 width=1 border=0 src="http://pagead2.googlesyndication.com/pagead/imp.gif?client=ca-internet_728x90&event=noscript"/>
+</noscript><IMG SRC="http://www.codeguru.com/RealMedia/ads/adstream_lx.cgi/ew/ewsoftware/www.codeguru.com/Cpp/Cpp/cpp_mfc/callbacks/article/c4129i/6288841/468x60-1/Google_26e/internet_728x90.html/64333961383764303430666232396330?_RM_EMPTY_" WIDTH=1 HEIGHT=1></td>
+  </tr>
+</table>
+
+<!--Top Navigation-->
+<table width="100%" cellpadding="0" cellspacing="0" border="0">
+  <tr>
+    <td>
+      <table width="780" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td><IMG SRC="/img/tabs.gif" WIDTH=780 HEIGHT=17 BORDER=0 USEMAP="#tabs_Map" ALT="Earthweb Tabs" vspace="0" hspace="0"></td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+<table width="100%" cellpadding="0" cellspacing="0" border="0">
+  <tr>
+    <td background="/img/top-bg.gif">
+      <table width="780" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td width="272"><a href="/"><img src="/img/logo.gif" width="272" height="82" border="0" alt="CodeGuru" vspace="0" hspace="0"></a></td>
+          <td background="/img/top-bg-2.gif">
+            <table width="508" cellpadding="0" cellspacing="0" border="0" background="">
+               <tr>
+                 <td width="508" colspan="2"><img src="/img/sp.gif" width="508" height="1" border="0" alt="" vspace="0" hspace="0"></td>
+               </tr>
+               <tr><form method="post" name="myform" action="http://search.internet.com/www.codeguru.com">
+                 <td width="1"><img src="/img/sp.gif" width="1" height="54" border="0" alt="" vspace="0" hspace="0"></td>
+                 <td><a href="http://www.earthweb.com"><img src="/img/eweb.gif" width="135" height="20" border="0" align="right" alt="Earthweb"></a>
+                 <input type="hidden" name="starget" value="">
+              	 <input type="hidden" name="IC_QueryDatabase" value="">
+              	 <img src="/img/search.gif" width="50" height="23" border="0" align="absmiddle" alt="Search">
+              	 <select name="searchsite" style="color: #000000; font-family:  verdana, arial, sans-serif ; font-weight: normal; font-size: 9pt; background-color: #ffffff;">
+                 <option value="CodeGuru" selected>CodeGuru.com</option>
+                 <option value="CodeGuru-Articles">---Articles</option>
+                 <option value="CodeGuru-Comments">---Comments</option>
+                 <option value="CodeGuru-Forums">---Forums</option>
+                 <option value="Earthweb">Earthweb</option>
+                 </select>
+              <input type="text" name="IC_QueryText" size="10">
+              <input type="image" border="0" name="submit" value="Go!" src="/img/go.gif" width="40" height="23" alt="Go" align="absmiddle">
+                 </td>
+               </tr></form>
+               <tr>
+                 <td width="1"><img src="/img/sp.gif" width="1" height="27" border="0" alt="" vspace="0" hspace="0"></td>
+                 <td align="center"> 
+                 <IMG SRC="/img/eweb-nav.gif" WIDTH=330 HEIGHT=14 BORDER=0 USEMAP="#eweb_nav_Map" vspace="0" hspace="0">
+					<MAP NAME="eweb_nav_Map">
+					<AREA SHAPE="rect" ALT="Forums" COORDS="253,0,330,14" HREF="http://www.codeguru.com/forum">
+					<AREA SHAPE="rect" ALT="Wireless" COORDS="185,0,244,14" HREF="http://www.developer.com/ws/">
+					<AREA SHAPE="rect" ALT="Jars" COORDS="145,0,176,14" HREF="http://www.jars.com">
+					<AREA SHAPE="rect" ALT="Gamelan" COORDS="77,0,136,14" HREF="http://www.developer.com/java/">
+					<AREA SHAPE="rect" ALT="Developer.com" COORDS="0,0,69,14" HREF="http://www.developer.com">
+					</MAP>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+
+<!--End Top-->
+<table width="100%" cellpadding="0" cellspacing="0" border="0">
+  <tr>
+    <td width="1%" background="/img/leftnav-bg.gif" valign="top">
+    <!--Left Navigation-->
+<table width="146" bgcolor="#999999" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td>
+          <a href="/"><img src="/img/leftnav-top.gif" width="146" height="30" border="0" alt="CodeGuru Navigation"></a></td>
+        </tr>
+        <tr>
+          <td><a href="/Cpp" onMouseOver="HM_f_PopUp('HM_Menu1',event)" onMouseOut="HM_f_PopDown('HM_Menu1')"><img src="/img/visualc-but-off.gif" width="146" height="25" alt="Visual C++ / C++" border="0" name="visualc" vspace="0" hspace="0"></a></td>
+        </tr>
+        <tr>
+          <td><a href="/Csharp" onMouseOver="HM_f_PopUp('HM_Menu2',event)" onMouseOut="HM_f_PopDown('HM_Menu2')"><img src="/img/net-but-off.gif" width="146" height="25" alt=".Net / C#" border="0" name="net" vspace="0" hspace="0"></a></td>
+        </tr>
+        <tr>
+          <td><a href="/vb" onMouseOver="HM_f_PopUp('HM_Menu3',event)" onMouseOut="HM_f_PopDown('HM_Menu3')"><img src="/img/vb-but-off.gif" width="146" height="25" alt="Visual Basic" border="0" name="vb" vspace="0" hspace="0"></a></td>
+        </tr>
+        <tr>
+          <td><a href="/edit-article.php" onMouseOut="MM_swapImgRestore()" onMouseOver="MM_swapImage('submit','','/img/submit-but-on.gif',1)"><img src="/img/submit-but-off.gif" width="146" height="25" alt="Submit an Article" border="0" name="submit" vspace="0" hspace="0"></a></td>
+        </tr>
+        <tr>
+          <td><a href="/forum" onMouseOut="MM_swapImgRestore()" onMouseOver="MM_swapImage('forums','','/img/forums-but-on.gif',1)"><img src="/img/forums-but-off.gif" width="146" height="25" alt="Discussion Forums" border="0" name="forums" vspace="0" hspace="0"></a></td>
+        </tr>
+        <tr>
+          <td><a href="/resources" onMouseOut="MM_swapImgRestore()" onMouseOver="MM_swapImage('directory','','/img/directory-but-on.gif',1)"><img src="/img/directory-but-off.gif" width="146" height="25" alt="Resource Directory" border="0" name="directory" vspace="0" hspace="0"></a></td>
+        </tr>
+        <tr>
+          <td><a href="/announcements" onMouseOut="MM_swapImgRestore()" onMouseOver="MM_swapImage('announcements','','/img/announcements-but-on.gif',1)"><img src="/img/announcements-but-off.gif" width="146" height="25" alt="Announcements" border="0" name="announcements" vspace="0" hspace="0"></a></td>
+        </tr>
+        <tr>
+          <td><a href="http://extra.codeguru.com/bookList/booklist.asp" onMouseOut="MM_swapImgRestore()" onMouseOver="MM_swapImage('booklist','','/img/booklist-but-on.gif',1)"><img src="/img/booklist-but-off.gif" width="146" height="25" alt="Book List" border="0" name="booklist" vspace="0" hspace="0"></a></td>
+        </tr>
+        <tr>
+          <td><a href="http://extra.codeguru.com/default.asp" onMouseOut="MM_swapImgRestore()" onMouseOver="MM_swapImage('reviews','','/img/reviews-but-on.gif',1)"><img src="/img/reviews-but-off.gif" width="146" height="25" alt="Book Reviews" border="0" name="reviews" vspace="0" hspace="0"></a></td>
+        </tr>
+        <tr>
+          <td><a href="/gurus.php" onMouseOut="MM_swapImgRestore()" onMouseOver="MM_swapImage('guru','','/img/guru-but-on.gif',1)"><img src="/img/guru-but-off.gif" width="146" height="25" alt="Guru Lists" border="0" name="guru" vspace="0" hspace="0"></a></td>
+        </tr>
+        <tr>
+          <td><a href="http://www.theguestbook.com/read.php/608196" onMouseOut="MM_swapImgRestore()" onMouseOver="MM_swapImage('guest','','/img/guest-but-on.gif',1)"><img src="/img/guest-but-off.gif" width="146" height="25" alt="Guest Book" border="0" name="guest" vspace="0" hspace="0"></a></td>
+        </tr>
+        <tr>
+          <td><a href="/about.php" onMouseOut="MM_swapImgRestore()" onMouseOver="MM_swapImage('about','','/img/about-but-on.gif',1)"><img src="/img/about-but-off.gif" width="146" height="25" alt="About Us" border="0" name="about" vspace="0" hspace="0"></a></td>
+        </tr>
+        <tr>
+          <td><a href="/faq.php" onMouseOut="MM_swapImgRestore()" onMouseOver="MM_swapImage('faq','','/img/faq-but-on.gif',1)"><img src="/img/faq-but-off.gif" width="146" height="25" alt="FAQs" border="0" name="faq" vspace="0" hspace="0"></a></td>
+        </tr>
+        <tr>
+          <td><a href="/sitemap.php" onMouseOut="MM_swapImgRestore()" onMouseOver="MM_swapImage('sitemap','','/img/map-but-on.gif',1)"><img src="/img/map-but-off.gif" width="146" height="25" alt="Site Map" border="0" name="sitemap" vspace="0" hspace="0"></a></td>
+        </tr>
+
+</table>
+<table width="146" cellpadding="3" cellspacing="0" border="0" bgcolor="#053061">
+  <tr><form action="/login.php" method="post">
+  <input type="hidden" name="action" value="login">
+  <input type="hidden" name="url" value="/Cpp/Cpp/cpp_mfc/callbacks/article.php/c4129/">
+    <td colspan="2" align="center">
+            	  <img src="/img/member-top.gif" width="113" height="13" border="0" vspace="5" alt="Member Sign In">
+          		</td>
+        	  </tr>
+        	  <tr>
+          		<td align="right"><span class="bodycopy"><font color="#FFFFFF">User ID:</font></span></td>
+          		<td><input type="text" size="7" style="width: 60px" name="username"></td>
+        	  </tr>
+        	  <tr>
+          		<td align="right"><span class="bodycopy"><font color="#FFFFFF">Password:</font></span></td>
+          		<td><input type="password" size="7" style="width: 60px" name="password"></td>
+        	  </tr>
+                  <tr>
+          		<td align="center" colspan="2"><span class="bodycopy"><font color="#FFFFFF">Remember Me:</font></span> <input type="checkbox" name="perm" value="1"></td>
+        	  </tr>
+
+        	  <tr>
+          		<td colspan="2" align="center"><input type="image" border="0" name="member" src="/img/signin-blue.gif" width="73" height="23" align="absmiddle"></td>
+        	  </tr></form>
+						<tr>
+        	    <td colspan="2" align="center"><a href="/forgotpw.php" class="moreinfo">Forgot Password?</a></td>
+        	  </tr>
+        	  <tr>
+        	    <td colspan="2" align="center"><a href="/register.php?url=/Cpp/Cpp/cpp_mfc/callbacks/article.php/c4129/" class="moreinfo">Not a member?<br>Click here for more information and to register.</a></td>
+        	  </tr>
+        	</table>
+
+<table width="146" bgcolor="#999999" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td bgcolor="#000000"><img src="/img/sp.gif" width="1" height="1" border="0" alt=""></td>
+        </tr>
+        <tr>
+          <td bgcolor="#999999"><img src="/img/sp.gif" width="1" height="1" border="0" alt=""></td>
+        </tr>
+      </table>
+      <img src="/img/sp.gif" width="151" height="10" border="0" alt="">
+      <table width="146" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td align="center">
+          <table border=0 style='border: solid 1pt black; font-size: 8pt; font-family: Verdana, Arial, Helvetica' width=125 height=125 cellpadding=1 cellspacing=0>
+<tr>
+<td align=center bgcolor=#CC0000>	
+<font color=white><B>Travel Ideas:</b></font>
+</td>
+</tr>
+<tr>
+<td valign=top align=center bgcolor=white>
+&nbsp;<a href=http://wd-world.orlandofloridareservations.com/>Disney Vacations</a><BR>
+&nbsp;<a href=http://www.hawaiifanatic.com/>Hawaii</a><BR>
+&nbsp;<a href=http://www.neworleansfanatic.com/>New Orleans</a><BR>
+&nbsp;<a href=http://www.orlandofanatic.com/>Orlando</a><BR>
+&nbsp;<a href=http://www.springbreakrooms.com/>Spring Break</a><BR>
+&nbsp;<a href=http://www.wdwfanatic.com/>Disney World</a><BR>
+&nbsp;<a href=http://www.halfpriceorlando.com/>Disney Tickets</a><BR>
+&nbsp;<a href=http://universalstudios.orlandofloridareservations.com/>Universal Studios</a><BR>
+</td>
+</tr>
+</table><IMG SRC="http://www.codeguru.com/RealMedia/ads/adstream_lx.cgi/ew/ewsoftware/www.codeguru.com/Cpp/Cpp/cpp_mfc/callbacks/article/c4129i/2136184712/125x125-1/Reservation_System_4c/AD_C.html/64333961383764303430666232396330?_RM_EMPTY_" WIDTH=1 HEIGHT=1>          <p>
+          <a href="http://www.jobs.internet.com"><img src="/img/jobs.gif" width="120" height="35" alt="jobs.internet.com" border="0"></a>
+          <p>
+            <table width="100%" cellpadding="3" cellspacing="0" border="0" background="">
+              <tr>
+                <td bgcolor="#000000" align="center" class="bodycopy"><font color="#FFFFFF"><b>internet.commerce</b></font></td>
+              </tr>
+              <tr>
+                <td bgcolor="#CCCCCC" class="bodycopy" align="left"><a href="http://www.internet.com/partners/">Partners &amp; Affiliates</A><BR>
+<a href="http://www.dotster.com">Web Hosting</a>
+<IMG SRC="http://www.codeguru.com/RealMedia/ads/adstream_lx.cgi/ew/ewsoftware/www.codeguru.com/Cpp/Cpp/cpp_mfc/callbacks/article/c4129i/1594021363/cp1/Dotster_17e/webhosting.html/64333961383764303430666232396330?_RM_EMPTY_" WIDTH=1 HEIGHT=1 BORDER=0><br><a href="http://www.giftspeddler.com">Corporate Gifts</a>
+<IMG SRC="http://www.codeguru.com/RealMedia/ads/adstream_lx.cgi/ew/ewsoftware/www.codeguru.com/Cpp/Cpp/cpp_mfc/callbacks/article/c4129i/882446026/cp2/CorporateVIPGifts_4d/CorporateGifts.html/64333961383764303430666232396330?_RM_EMPTY_" WIDTH=1 HEIGHT=1 BORDER=0><br><a href="http://www.codeguru.com/RealMedia/ads/click_lx.cgi/ew/ewsoftware/www.codeguru.com/Cpp/Cpp/cpp_mfc/callbacks/article/c4129i/1202513827/cp3/Tradepub.com_36d/TechMagazinesFREE.html/64333961383764303430666232396330" target=new>Tech Magazines - FREE</a>
+<IMG SRC="http://www.codeguru.com/RealMedia/ads/adstream_lx.cgi/ew/ewsoftware/www.codeguru.com/Cpp/Cpp/cpp_mfc/callbacks/article/c4129i/1202513827/cp3/Tradepub.com_36d/TechMagazinesFREE.html/64333961383764303430666232396330?_RM_EMPTY_" WIDTH=1 HEIGHT=1><br><a href="http://www.bluefind.com">Web directory</a>
+<IMG SRC="http://www.codeguru.com/RealMedia/ads/adstream_lx.cgi/ew/ewsoftware/www.codeguru.com/Cpp/Cpp/cpp_mfc/callbacks/article/c4129i/1095113998/cp4/Bluefind_4a/Webdirectory.html/64333961383764303430666232396330?_RM_EMPTY_" WIDTH=1 HEIGHT=1 BORDER=0>
+<br><a href="http://www.marketingfind.com">Internet Marketing</a>
+<IMG SRC="http://www.codeguru.com/RealMedia/ads/adstream_lx.cgi/ew/ewsoftware/www.codeguru.com/Cpp/Cpp/cpp_mfc/callbacks/article/c4129i/1271499473/cp5/MarketingFind_4a/InternetMarketing.html/64333961383764303430666232396330?_RM_EMPTY_" WIDTH=1 HEIGHT=1 BORDER=0>
+
+<br><a href="http://hardwarecentral.dealtime.com/xPP-Flat_Panel_Televisions~linkin_id-3030445">Save on Flat Panel TVs</a>
+<IMG SRC="http://www.codeguru.com/RealMedia/ads/adstream_lx.cgi/ew/ewsoftware/www.codeguru.com/Cpp/Cpp/cpp_mfc/callbacks/article/c4129i/117043883/cp6/DealTime_27h/Flattv.html/64333961383764303430666232396330?_RM_EMPTY_" WIDTH=1 HEIGHT=1 BORDER=0><br><a href="http://www.music.us">Music</a>
+<IMG SRC="http://www.codeguru.com/RealMedia/ads/adstream_lx.cgi/ew/ewsoftware/www.codeguru.com/Cpp/Cpp/cpp_mfc/callbacks/article/c4129i/238214016/cp7/Music.us_1d/music.html/64333961383764303430666232396330?_RM_EMPTY_" WIDTH=1 HEIGHT=1 BORDER=0><br><a href="http://www.ratesandavailability.com/sitemap_us.htm">Hotel Reservations</a>
+<IMG SRC="http://www.codeguru.com/RealMedia/ads/adstream_lx.cgi/ew/ewsoftware/www.codeguru.com/Cpp/Cpp/cpp_mfc/callbacks/article/c4129i/832668604/cp8/RatesandAvailability.com_1d/HotelReservations.html/64333961383764303430666232396330?_RM_EMPTY_" WIDTH=1 HEIGHT=1 BORDER=0><br><A href="http://www.domain.com">Domain registration</a>
+<IMG SRC="http://www.codeguru.com/RealMedia/ads/adstream_lx.cgi/ew/ewsoftware/www.codeguru.com/Cpp/Cpp/cpp_mfc/callbacks/article/c4129i/1130349759/cp9/Domain_Bank_38d/Domainregistration.html/64333961383764303430666232396330?_RM_EMPTY_" WIDTH=1 HEIGHT=1><br><a href="http://www.newideapromos.com">Promotional Items</a>
+<IMG SRC="http://www.codeguru.com/RealMedia/ads/adstream_lx.cgi/ew/ewsoftware/www.codeguru.com/Cpp/Cpp/cpp_mfc/callbacks/article/c4129i/1830882087/cp10/New_Idea_Promos_5b/PromotionalItems.html/64333961383764303430666232396330?_RM_EMPTY_" WIDTH=1 HEIGHT=1 BORDER=0><br></td>
+              </tr>
+            </table>                
+          </td>
+        </tr>
+      </table>     
+<br>
+<br>
+<table width="146" cellpadding="4" bgcolor="#053061">
+<tr>
+<td>
+<font color="#CCCC66"><b>RSS Feeds</font></b><p>
+<a href="/icom_includes/feeds/codeguru/rss-all.xml"><img src="/img/xml.gif" width="36" height="14" border="0" align="absmiddle" hspace="5"><font color="#ffffff">All</font></a>
+<br><img src="/img/sp.gif" width="1" height="2" border="0" alt=""><br>
+<a href="/icom_includes/feeds/codeguru/rss-cpp.xml"><img src="/img/xml.gif" width="36" height="14" border="0" align="absmiddle" hspace="5"><font color="#ffffff">VC++/C++</font></a>
+<br><img src="/img/sp.gif" width="1" height="2" border="0" alt=""><br>
+<a href="/icom_includes/feeds/codeguru/rss-csharp.xml"><img src="/img/xml.gif" width="36" height="14" border="0" align="absmiddle" hspace="5"><font color="#ffffff">.NET/C#</font></a>
+<br><img src="/img/sp.gif" width="1" height="2" border="0" alt=""><br>
+<a href="/icom_includes/feeds/codeguru/rss-vb.xml"><img src="/img/xml.gif" width="36" height="14" border="0" align="absmiddle" hspace="5"><font color="#ffffff">VB</font></a>
+
+</td>
+</tr>
+</table>    </td>
+
+    <td width="99%" bgcolor="#FFFFFF" background="" valign="top">
+    <img src="/img/sp.gif" width="629" height="1" border="0" alt="">
+
+    <table width="100%" border="0" cellspacing="0" cellpadding="4" border="0">
+      <tr>
+	<td>
+
+
+
+
+<span class='bodycopy'><b><a href='/'>Home</a></b> >> <b><a href='/Cpp/'>Visual C++ / C++</a></b> >> <b><a href='/Cpp/Cpp/'>C++</a></b> >> <b><a href='/Cpp/Cpp/cpp_mfc/'>C++ & MFC</a></b> >> <b><a href='/Cpp/Cpp/cpp_mfc/callbacks/'>Callbacks</a></b><br><br>
+
+
+<!--content_start-->
+<A HREF="http://www.codeguru.com/RealMedia/ads/click_lx.cgi/ew/ewsoftware/www.codeguru.com/Cpp/Cpp/cpp_mfc/callbacks/article/c4129i/711677621/ciu/default/empty.gif/64333961383764303430666232396330" target="_top"><IMG SRC="http://www.codeguru.com/RealMedia/ads/Creatives/default/empty.gif"  WIDTH=2 HEIGHT=2 ALT="" BORDER=0 BORDER="0"></A><img src="http://www.codeguru.com/RealMedia/ads/adstream_lx.cgi/ew/ewsoftware/www.codeguru.com/Cpp/Cpp/cpp_mfc/callbacks/article/c4129i/711677621/ciu/default/empty.gif/64333961383764303430666232396330?_RM_EMPTY_" Width="1" Height="1" Border="0"><BR>
+<font class="sectionhead">C++ Callback Demo</font><br>
+<b>Rating:</b> <font color="#990000">none</font><br>
+<br>
+
+<table cellpadding="5" cellspacing="0" border="0">
+  <tr>
+    <td align="right">
+    </td>
+    <td class="bodycopy">
+    <b>Elmue</b> (<a href='/member.php/2567/'>view profile</a>)<br>
+    July 28, 2003    </td>
+  </tr>
+</table>	 
+
+
+
+<p>
+<span class="bodycopy">
+
+<p><HR>
+
+
+This article was contributed by Elmue.
+
+
+<p><u>Environment:</u> Pure C++. Runs on Windows, Mac, Linux, and so on.</p>
+
+<h3>Introduction</h3>
+
+<br>(continued)<p><center><A HREF="http://www.codeguru.com/RealMedia/ads/click_lx.cgi/ew/ewsoftware/www.codeguru.com/Cpp/Cpp/cpp_mfc/callbacks/article/c4129i/1178660300/336x280/default/empty.gif/64333961383764303430666232396330" target="_top"><IMG SRC="http://www.codeguru.com/RealMedia/ads/Creatives/default/empty.gif"  WIDTH=2 HEIGHT=2 ALT="" BORDER=0 BORDER="0"></A><img src="http://www.codeguru.com/RealMedia/ads/adstream_lx.cgi/ew/ewsoftware/www.codeguru.com/Cpp/Cpp/cpp_mfc/callbacks/article/c4129i/1178660300/336x280/default/empty.gif/64333961383764303430666232396330?_RM_EMPTY_" Width="1" Height="1" Border="0"></center><p>This fully functional example shows how in C++ callbacks can be done in an absolutely flexible way!</p>
+
+<p>This demo is written in Visual Studio 6 but the Callback class is platform independent and also runs under Linux, Mac, and so forth....</p>
+
+<p>Callbacks in C++ are not as simple as in C. Pure C functions are from the type __cdecl. C++ functions are from the type __thiscall. (They differ in the way how they pass arguments on the stack.)</p>
+
+<p>In C++, you have classes and, additionally, instances of classes. Every instance uses its own memory area for storing class variables. The pointer to this area of variables is the "this" pointer. It represents the instance. Every time you call any C++ function, the "this" pointer is passed to the function as an invisible parameter! (M$ Visual Studio 6 uses the processor register ECX to pass the "this" pointer.)</p>
+
+<p>So, in C++ it is not enough to store the address of the function, which you want to call back. You also have to store the "this" pointer!</p>
+
+<h3>Using the Callback Class</h3>
+
+<p>You can include "Callback.h" into your project. The usage it is very simple because the cCallback class has only two member functions: SetCallback() and Execute(). You can understand the following examples without knowing what is happening inside cCallback.</p>
+
+<p>cMyProject.h:</p>
+
+<pre>
+<span class='codeKeyword'>#include</span> "callback.h"
+
+<span class='codeKeyword'>private</span>:
+    <span class="codeComment">// the functions of your project</span>
+    <span class='codeKeyword'>void</span> CallbackFox   (<span class='codeKeyword'>int</span> Param);
+    <span class='codeKeyword'>void</span> CallbackRabbit(<span class='codeKeyword'>int</span> Param);
+    <span class='codeKeyword'>void</span> TestTheCallback(cCallback *pCallbackFunction, <span class='codeKeyword'>int</span> Param);
+
+    <span class="codeComment">// Some instances of the Callback class</span>
+    TCallback&lt;cMyProject&gt; i_Callback_1;
+    TCallback&lt;cMyProject&gt; i_Callback_2;
+</pre>
+
+<p>cMyProject.cpp:</p>
+
+<pre>
+<span class='codeKeyword'>void</span> cMyProject::CallbackRabbit(<span class='codeKeyword'>int</span> Param)
+{
+    <span class='codeKeyword'>char</span> Buf[50];
+    sprintf(Buf, "Now I'm in Rabbit with Param %d !\n", Param);
+    printf(Buf);
+}
+
+<span class='codeKeyword'>void</span> cMyProject::CallbackFox(<span class='codeKeyword'>int</span> Param)
+{
+    <span class='codeKeyword'>char</span> Buf[50];
+    sprintf(Buf, "Now I'm in Fox with Param %d !\n", Param);
+    printf(Buf);
+}
+
+<span class='codeKeyword'>void</span> TestTheCallback(cCallback *pCallbackFunction, <span class='codeKeyword'>int</span> Param)
+{
+    pCallbackFunction-&gt;Execute(Param * Param);
+}
+
+<span class='codeKeyword'>void</span> cMyProject::CallbackDemo()
+{
+    <span class="codeComment">// defining where the callback should jump to</span>
+    i_Callback_1.SetCallback(<span class='codeKeyword'>this</span>, &amp;cMyProject::CallbackRabbit);
+    i_Callback_2.SetCallback(<span class='codeKeyword'>this</span>, &amp;cMyProject::CallbackFox);
+    
+    <span class="codeComment">// now you can pass i_Callback like a pointer to a function</span>
+    TestTheCallback(&amp;i_Callback_1, 4);
+    TestTheCallback(&amp;i_Callback_2, 5);
+}
+</pre>
+
+<p>If you call cMyProject::CallbackDemo(), the output will be:</p>
+
+<pre>
+Now I'm in Rabbit with Param 16 !
+Now I'm <span class='codeKeyword'>in</span> Fox    with Param 25 !
+</pre>
+
+<h3>Callback Re-Definitions</h3>
+
+<p>It is also possible to re-define the callback with SetCallback() as often as you like:</p>
+
+<pre>
+<span class='codeKeyword'>void</span> cMyProject::CallbackDemo()
+{
+    i_Callback_1.SetCallback(<span class='codeKeyword'>this</span>, &amp;cMyProject::CallbackRabbit);
+    TestTheCallback(&amp;i_Callback_1, 4);
+
+    i_Callback_1.SetCallback(<span class='codeKeyword'>this</span>, &amp;cMyProject::CallbackFox);
+    TestTheCallback(&amp;i_Callback_1, 5);
+}
+</pre>
+
+<p>The output would be the same, but i_Callback_2 is not needed anymore.</p>
+
+<h3>Callback Arrays</h3>
+
+<p>It is also possible to use arrays of callbacks:</p>
+
+<p>cMyProject.h:</p>
+
+<pre>
+<span class='codeKeyword'>private</span>:
+    TCallback&lt;cMyProject&gt; i_Callback[10];
+</pre>
+
+<p>cMyProject.cpp:</p>
+
+<pre>
+<span class='codeKeyword'>void</span> TestTheCallback(<span class='codeKeyword'>int</span> Index, <span class='codeKeyword'>int</span> Param)
+{
+    i_Callback[Index].Execute(Param * Param);
+}
+
+<span class='codeKeyword'>void</span> cMyProject::CallbackDemo()
+{
+    i_Callback[0].SetCallback(<span class='codeKeyword'>this</span>, &amp;cMyProject::CallbackRabbit);
+    i_Callback[1].SetCallback(<span class='codeKeyword'>this</span>, &amp;cMyProject::CallbackFox);
+    i_Callback[2].SetCallback(.....);
+    
+    TestTheCallback(0, 4);
+    TestTheCallback(1, 5);
+}
+</pre>
+
+<h3>Callback Arrays, Part 2</h3>
+
+<p>In the above example, all callbacks are from cMyProject. In i_Callback you can ONLY store callbacks to the cMyProject class because it is defined as <code>TCallback&lt;cMyProject&gt;</code>.</p>
+
+<p>If you want to store callbacks to different classes in a callback array, you have to create the array from cCallback instead of TCallback:</p>
+
+<p>cMyProject.h:</p>
+
+<pre>
+<span class='codeKeyword'>private</span>:
+    cCallback *p_Callback[10];
+</pre>
+
+<p>cMyProject.cpp:</p>
+
+<pre>
+<span class='codeKeyword'>void</span> cMyProject::StoreCallback(cCallback *p_CallbackFunction,
+                               <span class='codeKeyword'>int</span> Index)
+{
+    p_Callback[Index] = p_CallbackFunction;
+}
+</pre>
+
+<p>StoreCallback() then can be called by ANY class to set a callback to itself. For example:</p>
+
+<p>cDemo.h:</p>
+
+<pre>
+<span class='codeKeyword'>private</span>:
+    TCallback&lt;cDemo&gt; i_MyCallback;
+</pre>
+
+<p>cDemo.cpp:</p>
+
+<pre>
+<span class='codeKeyword'>#include</span> "cMyProject.h"
+<span class='codeKeyword'>extern</span> cMyProject i_MyProject;
+......
+    i_MyCallback.SetCallback(<span class='codeKeyword'>this</span>, &amp;cDemo::MyCallbackFunction);
+    
+    i_MyProject.StoreCallback(&amp;i_MyCallback, Index);
+......
+</pre>
+
+<p>You can even later modify i_MyCallback with SetCallback() without having to call StoreCallback() again!!</p>
+
+<p>In the source code (see the download link at the end of this article) you find a different example, and additionally a demonstration of a global callback, which you need, if you want to be called back by the operating system. (Windows API callbacks always go into the global namespace.)</p>
+
+<h3>The Callback Class</h3>
+
+<p>Finally, here comes the great cCallback class itself. It consits of only a header file without a corresponding cpp file.</p>
+
+<p>Callback.h:</p>
+
+<pre>
+<span class='codeKeyword'>class</span> cCallback
+{
+    <span class='codeKeyword'>public</span>:
+        <span class='codeKeyword'>virtual</span> <span class='codeKeyword'>void</span> Execute(<span class='codeKeyword'>int</span> Param) <span class='codeKeyword'>const</span> =0;
+};
+
+
+<span class='codeKeyword'>template</span> &lt;<span class='codeKeyword'>class</span> cInstance&gt;
+<span class='codeKeyword'>class</span> TCallback : <span class='codeKeyword'>public</span> cCallback
+{
+    <span class='codeKeyword'>public</span>:
+        TCallback()    <span class="codeComment">// constructor</span>
+        {
+            pFunction = 0;
+        }
+
+        <span class='codeKeyword'>typedef</span> <span class='codeKeyword'>void</span> (cInstance::*tFunction)(<span class='codeKeyword'>int</span> Param);
+        
+        <span class='codeKeyword'>virtual</span> <span class='codeKeyword'>void</span> Execute(<span class='codeKeyword'>int</span> Param) <span class='codeKeyword'>const</span> 
+        {
+            <span class='codeKeyword'>if</span> (pFunction) (cInst-&gt;*pFunction)(Param);
+            <span class='codeKeyword'>else</span> printf("ERROR : the callback function has not
+                                 been defined !!!!");
+        }
+
+        <span class='codeKeyword'>void</span> SetCallback (cInstance  *cInstancePointer, 
+                          tFunction   pFunctionPointer)
+        {
+            cInst     = cInstancePointer;
+            pFunction = pFunctionPointer;
+        }
+
+    <span class='codeKeyword'>private</span>:
+        cInstance  *cInst;
+        tFunction  pFunction;
+};
+</pre>
+
+<p>This class defines an Execute() function that takes one integer parameter and returns no parameter (void). You can simply adapt it to your needs; for example, a callback that takes five paramaters and returns a bool. (Then, you have to modify three lines: the two lines beginning with "virtual void Execute" and the typedef.)</p>
+
+<p>To completely understand this class, you need advanced C++ knowledge. I will not explain all the details here because this would be too much.</p>
+
+<p>Instead I recommend the very good book:<br>
+Author: Andr&eacute; Willms<br>
+Title: <em>C++ Programming</em> (German title: <em>"C++ Programmierung"</em>)<br>
+Publisher: Addison Wesley<br>
+ISBN 3-8273-1495-X</p>
+
+<p>And from my <a href="http://kickme.to/elmue" target="new">homepage</a>, you can download free C++ books in the compiled HTML format.</p>
+
+<h3>Downloads</h3>
+
+<a href="/code/legacy/cpp_mfc/CallbackDemo_Src.zip">
+Download source - 21 Kb</a>
+<BR><p>
+
+
+
+
+
+</span>
+<!--content_stop-->
+
+
+<table border="0" width="100%" cellpadding="3">
+  <tr> 
+    <td align="left" valign="TOP"> <br>
+<a href="/Cpp/Cpp/cpp_mfc/callbacks/email.php/c4129/"><IMG SRC="/img/emailicon.gif" BORDER="0"></a>
+
+<a href="/Cpp/Cpp/cpp_mfc/callbacks/print.php/c4129/"><IMG SRC="/img/printicon.gif" BORDER="0"></a>           
+
+    </td>
+  </tr>
+</table>
+
+
+        </td>
+      </tr>
+
+      <tr>
+        <td>
+<a name="rating"></a>
+<table width="100%" cellpadding="4" cellspacing="0" border="1" bgcolor="#CCCCCC">
+  <tr>
+    <input type="hidden" name="url" value="/Cpp/Cpp/cpp_mfc/callbacks/article.php/c4129/">
+    <td class="bodycopy">
+    <font color="#CC0000"><b>RATE THIS ARTICLE:</B></font>&nbsp;&nbsp;
+<input type="radio" value="5" name="vote">Excellent&nbsp;&nbsp;<input type="radio" value="4" name="vote">Very Good&nbsp;&nbsp;<input type="radio" value="3" name="vote">Average&nbsp;&nbsp;<input type="radio" value="2" name="vote">Below Average&nbsp;&nbsp;<input type="radio" value="1" name="vote">Poor&nbsp;&nbsp;<input type="image" src="/img/rate.gif" border="0" width="73" height="23" align="absmiddle">
+
+<br><br><b>(You must be signed in to rank an article. Not a member? <a href="/register.php?url=/Cpp/Cpp/cpp_mfc/callbacks/article.php/c4129/">Click here</a> to register)</b>
+    </td>
+  </tr>
+</form>
+</table>
+
+
+
+<br>
+
+
+  <!--COMMENTS-->  
+<table width="100%" cellpadding="4" cellspacing="0" border="0" bgcolor="#CCCCCC">
+  <tr>
+    <td class="bodycopy" colspan="2"><font class="title">Latest Comments: </font></td>
+  </tr>
+  <tr>
+    <td class="bodycopy">
+&#149; <a href="/Cpp/Cpp/cpp_mfc/callbacks/comments.php/c4129/?thread=49564">
+
+A method for using callbacks in a c++ class</a> - Legacy CodeGuru (07/30/2003)<br>
+&#149; <a href="/Cpp/Cpp/cpp_mfc/callbacks/comments.php/c4129/?thread=49566">
+
+But why function pointers?</a> - Legacy CodeGuru (07/29/2003)<br>
+&#149; <a href="/Cpp/Cpp/cpp_mfc/callbacks/comments.php/c4129/?thread=49568">
+
+GOOD BUT...</a> - Legacy CodeGuru (07/28/2003)<br>
+ 
+<br><a href="/Cpp/Cpp/cpp_mfc/callbacks/comments.php/c4129/"><b>View All Comments</b></a>
+    <hr>
+    </td>
+  </tr> 
+  <tr>
+    <td class="bodycopy" colspan="2"><font class="title">Add a Comment: </font></td>
+  </tr>
+  <tr>
+    <td class="bodycopy">
+		    <input type="hidden" name="action" value="add">
+    <center>
+    <table class="bodycopy">
+      <tr valign="top">
+        <td align="right" class="bodycopy"><strong>Title: </strong></td>
+        <td><input type="text" name="title"  size="60" maxlength="256"></td>
+      </tr>
+      <tr valign="top">
+        <td align="right" class="bodycopy"><strong>Comment: </strong></td>
+        <td><textarea name="subject" rows=5 cols=60 wrap="physical"></textarea></td>
+      </tr>
+      <tr valign="top">
+        <td align="right" class="bodycopy"><strong>Pre-Formatted: </strong></td>
+        <td><input type="checkbox" name="preformatted" value="on">Check this if you want the text to display with the formatting as typed (good for source code)</td>
+      </tr>
+    </table>
+    <br>
+    <input type="image" src="/img/submit.gif" width="73" height="23" border="0" name="AddComment" value="Add Comment">
+    </center>
+		<br><br><b>(You must be signed in to comment on an article. Not a member? <a href="/register.php?url=/Cpp/Cpp/cpp_mfc/callbacks/article.php/c4129/">Click here</a> to register)</b>
+       </td>
+ </form>
+  </tr>
+</table>
+
+
+        </td>
+      </tr>
+
+    </table>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" bgcolor="#666666"><img src="/img/sp.gif" width="1" height="2" border="0" alt=""></td>
+  </tr>
+</table>
+
+<table width="100%" cellpadding="10" cellspacing="0" border="0" bgcolor="#FFFFFF">
+  <tr>
+    <td align="center"><A HREF="http://www.codeguru.com/RealMedia/ads/click_lx.cgi/ew/ewsoftware/www.codeguru.com/Cpp/Cpp/cpp_mfc/callbacks/article/c4129i/514006537/468x60-2/House_Windrivers_Site_1f/windrivers-750.gif/64333961383764303430666232396330" target="_top"><IMG SRC="http://www.codeguru.com/RealMedia/ads/Creatives/House_Windrivers_Site_1f/windrivers-750.gif"  ALT="The Resource For Windows Tech Support & Drivers"  BORDER="0"></A><img src="http://www.codeguru.com/RealMedia/ads/adstream_lx.cgi/ew/ewsoftware/www.codeguru.com/Cpp/Cpp/cpp_mfc/callbacks/article/c4129i/514006537/468x60-2/House_Windrivers_Site_1f/windrivers-750.gif/64333961383764303430666232396330?_RM_EMPTY_" Width="1" Height="1" Border="0"></td>
+  </tr>
+  <tr>
+    <td class="bodycopy" align="center">
+      <CENTER>
+
+<BR CLEAR="all"><center><table border="0" cellspacing="0" cellpadding="5" bgcolor="#FFFFFF">
+                <tr> 
+                  <form method="POST" action="http://search.internet.com/www.jupiterweb.com">
+                    <td align="center"><font size="-2" face="verdana, arial, helvetica"><b>JupiterWeb networks:</b></font> 
+                      <p> <a href="http://www.internet.com" class="foot"><img src="/icom_includes/footers/icom_foot.gif" alt="internet.com" width="97" height="15" hspace="0" border="0" align="absmiddle"></a><img src="/icom_includes/footers/ruledivide_foot.gif" alt="" width="1" height="25" hspace="10" border="0" align="absmiddle"><a href="http://www.earthweb.com"><img src="/icom_includes/footers/earthweb_foot2.gif" alt="earthweb.com" width="93" height="12" hspace="5" border="0" align="absmiddle"></a><img src="/icom_includes/footers/ruledivide_foot.gif" alt="" width="1" height="25" hspace="10" border="0" align="absmiddle"><a href="http://www.devx.com"><img src="/icom_includes/footers/devx_foot2.gif" alt="Devx.com" width="35" height="30" hspace="0" border="0" align="absmiddle"></a><img src="/icom_includes/footers/ruledivide_foot.gif" alt="" width="1" height="25" hspace="10" border="0" align="absmiddle"><a href="http://www.clickz.com"><img src="/icom_includes/footers/clickz_foot2.gif" alt="ClickZ" width="55" height="24" hspace="0" border="0" align="absmiddle"></a>
+                      <p> 
+                      <font size="-2" face="verdana, arial, helvetica"><b>Search JupiterWeb:</b> 
+                      <input type="HIDDEN" name="IC_Summary" value="1">
+                      <input type="HIDDEN" name="IC_StartNumber" value="0">
+                      <input type="HIDDEN" name="IC_BatchSize" value="10">
+                      <input type="HIDDEN" name="IC_RelevanceThreshold" value="50">
+                      <input type="hidden" name="IC_QueryDatabase" value="all">
+                      <input type="text" name="IC_QueryText" size="50">
+                      <input type="image" border="0" value="Find" name="SUBMIT" src="/icom_includes/footers/but_find.gif" width="41" height="20" align="absmiddle">
+                      </font>
+                      <p>
+                      <font size="-2" face="verdana, arial, helvetica">
+                     <a href="http://www.jupitermedia.com/" class="foot"> Jupitermedia Corporation</a> has four divisions:
+                      <br><a href="http://www.jupiterweb.com/" class="foot">JupiterWeb</a>, <a href="http://www.jupiterresearch.com/" class="foot">JupiterResearch</a>, <a href="http://www.jupiterevents.com/" class="foot">JupiterEvents</a> and <a href="http://www.jupiterimages.com/" class="foot">JupiterImages</a>
+                      <p>
+                      <span class="foot">Copyright <!--YEAR-->2004 Jupitermedia Corporation All Rights Reserved.<br>
+                        <a href="http://www.jupitermedia.com/corporate/legal.html" class="foot">Legal 
+                        Notices</a>, <a href="http://www.jupitermedia.com/corporate/reprints.html#Licensing1" class="foot">Licensing</a>, 
+                        <a href="http://www.jupitermedia.com/corporate/reprints.html#Reprints1" class="foot">Reprints</a>, 
+                        & <a href="http://www.jupitermedia.com/corporate/reprints.html#Permissions" class="foot">Permissions</a>, 
+                        <a href="http://www.jupitermedia.com/corporate/privacy/privacypolicy.html" class="foot">Privacy 
+                        Policy</a>. </font>
+                      <p> <font size="-2" face="verdana, arial, helvetica"><a href="http://www.jupitermedia.com/corporate/" class="foot">Jupitermedia Corporate 
+                        Info</a> | <a href="http://e-newsletters.internet.com/" class="foot">Newsletters</a> 
+                        | <a href="http://jobs.internet.com/" class="foot">Tech 
+                        Jobs</a> | <a href="http://e-newsletters.internet.com/mailinglists.html" class="foot">E-mail 
+                        Offers</a></span></font>
+
+                    </td>
+                  </form>
+                </tr>
+              </table></center>
+
+</CENTER>
+
+    </td>
+  </tr>
+  
+</table>     </BODY>
+</HTML>
+   

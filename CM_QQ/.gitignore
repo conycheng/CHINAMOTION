@@ -1,0 +1,12 @@
+# Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+# 编辑器与操作系统临时文件
+*~
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+# IDE 本地状态（当前归档中若已存在则保留，不自动删除）
+*.suo
+*.ncb
+*.opt
+*.plg

@@ -1,0 +1,108 @@
+<html>
+<body>
+<pre>
+<h1>Build Log</h1>
+<h3>
+--------------------Configuration: IOCP_Server - Win32 Debug--------------------
+</h3>
+<h3>Command Lines</h3>
+Creating command line "rc.exe /l 0x809 /fo"Debug/IOCP_Server.res" /d "_DEBUG" "F:\Documents and Settings\Administrator.TOOLS\桌面\新建文件夹\WinsockIOCP_demo\IOCP_Server\IOCP_Server.rc"" 
+Creating temporary file "F:\DOCUME~1\ADMINI~1.TOO\LOCALS~1\Temp\RSP71.tmp" with contents
+[
+/nologo /MTd /W3 /Gm /GX /ZI /Od /D "WIN32" /D "_DEBUG" /D "_WINDOWS" /D "_MBCS" /Fp"Debug/IOCP_Server.pch" /Yu"stdafx.h" /Fo"Debug/" /Fd"Debug/" /FD /GZ /c 
+"F:\Documents and Settings\Administrator.TOOLS\桌面\新建文件夹\WinsockIOCP_demo\Buffer.cpp"
+"F:\Documents and Settings\Administrator.TOOLS\桌面\新建文件夹\WinsockIOCP_demo\IOCP_Server\CpuUsage.cpp"
+"F:\Documents and Settings\Administrator.TOOLS\桌面\新建文件夹\WinsockIOCP_demo\IOCP_Server\IOCP_Server.cpp"
+"F:\Documents and Settings\Administrator.TOOLS\桌面\新建文件夹\WinsockIOCP_demo\IOCP_Server\IOCP_ServerDoc.cpp"
+"F:\Documents and Settings\Administrator.TOOLS\桌面\新建文件夹\WinsockIOCP_demo\IOCP_Server\IOCP_ServerView.cpp"
+"F:\Documents and Settings\Administrator.TOOLS\桌面\新建文件夹\WinsockIOCP_demo\IOCP_Server\IOCPServer.cpp"
+"F:\Documents and Settings\Administrator.TOOLS\桌面\新建文件夹\WinsockIOCP_demo\IOCP_Server\MainFrm.cpp"
+"F:\Documents and Settings\Administrator.TOOLS\桌面\新建文件夹\WinsockIOCP_demo\IOCP_Server\SendDlg.cpp"
+]
+Creating command line "cl.exe @F:\DOCUME~1\ADMINI~1.TOO\LOCALS~1\Temp\RSP71.tmp" 
+Creating temporary file "F:\DOCUME~1\ADMINI~1.TOO\LOCALS~1\Temp\RSP72.tmp" with contents
+[
+/nologo /MTd /W3 /Gm /GX /ZI /Od /D "WIN32" /D "_DEBUG" /D "_WINDOWS" /D "_MBCS" /Fp"Debug/IOCP_Server.pch" /Yc"stdafx.h" /Fo"Debug/" /Fd"Debug/" /FD /GZ /c 
+"F:\Documents and Settings\Administrator.TOOLS\桌面\新建文件夹\WinsockIOCP_demo\IOCP_Server\StdAfx.cpp"
+]
+Creating command line "cl.exe @F:\DOCUME~1\ADMINI~1.TOO\LOCALS~1\Temp\RSP72.tmp" 
+Creating temporary file "F:\DOCUME~1\ADMINI~1.TOO\LOCALS~1\Temp\RSP73.tmp" with contents
+[
+/nologo /subsystem:windows /incremental:yes /pdb:"Debug/IOCP_Server.pdb" /debug /machine:I386 /out:"Debug/IOCP_Server.exe" /pdbtype:sept 
+".\Debug\Buffer.obj"
+".\Debug\CpuUsage.obj"
+".\Debug\IOCP_Server.obj"
+".\Debug\IOCP_ServerDoc.obj"
+".\Debug\IOCP_ServerView.obj"
+".\Debug\IOCPServer.obj"
+".\Debug\MainFrm.obj"
+".\Debug\SendDlg.obj"
+".\Debug\StdAfx.obj"
+".\Debug\IOCP_Server.res"
+]
+Creating command line "link.exe @F:\DOCUME~1\ADMINI~1.TOO\LOCALS~1\Temp\RSP73.tmp"
+<h3>Output Window</h3>
+Compiling resources...
+Compiling...
+StdAfx.cpp
+d:\program files\microsoft visual studio\vc98\include\buffer.h(33) : warning C4200: nonstandard extension used : zero-sized array in struct/union
+d:\program files\microsoft visual studio\vc98\include\buffer.h(98) : warning C4200: nonstandard extension used : zero-sized array in struct/union
+Compiling...
+Buffer.cpp
+CpuUsage.cpp
+IOCP_Server.cpp
+f:\documents and settings\administrator.tools\桌面\新建文件夹\winsockiocp_demo\iocp_server\iocpserver.h(94) : error C2146: syntax error : missing ';' before identifier 'm_ReadBuffer'
+f:\documents and settings\administrator.tools\桌面\新建文件夹\winsockiocp_demo\iocp_server\iocpserver.h(94) : error C2501: 'CBuffer' : missing storage-class or type specifiers
+f:\documents and settings\administrator.tools\桌面\新建文件夹\winsockiocp_demo\iocp_server\iocpserver.h(94) : error C2501: 'm_ReadBuffer' : missing storage-class or type specifiers
+f:\documents and settings\administrator.tools\桌面\新建文件夹\winsockiocp_demo\iocp_server\iocpserver.h(95) : error C2146: syntax error : missing ';' before identifier 'm_WriteBuffer'
+f:\documents and settings\administrator.tools\桌面\新建文件夹\winsockiocp_demo\iocp_server\iocpserver.h(95) : error C2501: 'CBuffer' : missing storage-class or type specifiers
+f:\documents and settings\administrator.tools\桌面\新建文件夹\winsockiocp_demo\iocp_server\iocpserver.h(95) : error C2501: 'm_WriteBuffer' : missing storage-class or type specifiers
+IOCP_ServerDoc.cpp
+IOCP_ServerView.cpp
+f:\documents and settings\administrator.tools\桌面\新建文件夹\winsockiocp_demo\iocp_server\iocpserver.h(94) : error C2146: syntax error : missing ';' before identifier 'm_ReadBuffer'
+f:\documents and settings\administrator.tools\桌面\新建文件夹\winsockiocp_demo\iocp_server\iocpserver.h(94) : error C2501: 'CBuffer' : missing storage-class or type specifiers
+f:\documents and settings\administrator.tools\桌面\新建文件夹\winsockiocp_demo\iocp_server\iocpserver.h(94) : error C2501: 'm_ReadBuffer' : missing storage-class or type specifiers
+f:\documents and settings\administrator.tools\桌面\新建文件夹\winsockiocp_demo\iocp_server\iocpserver.h(95) : error C2146: syntax error : missing ';' before identifier 'm_WriteBuffer'
+f:\documents and settings\administrator.tools\桌面\新建文件夹\winsockiocp_demo\iocp_server\iocpserver.h(95) : error C2501: 'CBuffer' : missing storage-class or type specifiers
+f:\documents and settings\administrator.tools\桌面\新建文件夹\winsockiocp_demo\iocp_server\iocpserver.h(95) : error C2501: 'm_WriteBuffer' : missing storage-class or type specifiers
+IOCPServer.cpp
+f:\documents and settings\administrator.tools\桌面\新建文件夹\winsockiocp_demo\iocp_server\iocpserver.h(94) : error C2146: syntax error : missing ';' before identifier 'm_ReadBuffer'
+f:\documents and settings\administrator.tools\桌面\新建文件夹\winsockiocp_demo\iocp_server\iocpserver.h(94) : error C2501: 'CBuffer' : missing storage-class or type specifiers
+f:\documents and settings\administrator.tools\桌面\新建文件夹\winsockiocp_demo\iocp_server\iocpserver.h(94) : error C2501: 'm_ReadBuffer' : missing storage-class or type specifiers
+f:\documents and settings\administrator.tools\桌面\新建文件夹\winsockiocp_demo\iocp_server\iocpserver.h(95) : error C2146: syntax error : missing ';' before identifier 'm_WriteBuffer'
+f:\documents and settings\administrator.tools\桌面\新建文件夹\winsockiocp_demo\iocp_server\iocpserver.h(95) : error C2501: 'CBuffer' : missing storage-class or type specifiers
+f:\documents and settings\administrator.tools\桌面\新建文件夹\winsockiocp_demo\iocp_server\iocpserver.h(95) : error C2501: 'm_WriteBuffer' : missing storage-class or type specifiers
+F:\Documents and Settings\Administrator.TOOLS\桌面\新建文件夹\WinsockIOCP_demo\IOCP_Server\IOCPServer.cpp(742) : error C2039: 'm_WriteBuffer' : is not a member of 'ClientContext'
+        f:\documents and settings\administrator.tools\桌面\新建文件夹\winsockiocp_demo\iocp_server\iocpserver.h(88) : see declaration of 'ClientContext'
+F:\Documents and Settings\Administrator.TOOLS\桌面\新建文件夹\WinsockIOCP_demo\IOCP_Server\IOCPServer.cpp(742) : error C2228: left of '.Write' must have class/struct/union type
+F:\Documents and Settings\Administrator.TOOLS\桌面\新建文件夹\WinsockIOCP_demo\IOCP_Server\IOCPServer.cpp(744) : error C2039: 'm_WriteBuffer' : is not a member of 'ClientContext'
+        f:\documents and settings\administrator.tools\桌面\新建文件夹\winsockiocp_demo\iocp_server\iocpserver.h(88) : see declaration of 'ClientContext'
+F:\Documents and Settings\Administrator.TOOLS\桌面\新建文件夹\WinsockIOCP_demo\IOCP_Server\IOCPServer.cpp(744) : error C2228: left of '.Write' must have class/struct/union type
+F:\Documents and Settings\Administrator.TOOLS\桌面\新建文件夹\WinsockIOCP_demo\IOCP_Server\IOCPServer.cpp(750) : error C2039: 'm_WriteBuffer' : is not a member of 'ClientContext'
+        f:\documents and settings\administrator.tools\桌面\新建文件夹\winsockiocp_demo\iocp_server\iocpserver.h(88) : see declaration of 'ClientContext'
+F:\Documents and Settings\Administrator.TOOLS\桌面\新建文件夹\WinsockIOCP_demo\IOCP_Server\IOCPServer.cpp(750) : error C2228: left of '.GetBufferLen' must have class/struct/union type
+F:\Documents and Settings\Administrator.TOOLS\桌面\新建文件夹\WinsockIOCP_demo\IOCP_Server\IOCPServer.cpp(814) : error C2039: 'm_ReadBuffer' : is not a member of 'ClientContext'
+        f:\documents and settings\administrator.tools\桌面\新建文件夹\winsockiocp_demo\iocp_server\iocpserver.h(88) : see declaration of 'ClientContext'
+F:\Documents and Settings\Administrator.TOOLS\桌面\新建文件夹\WinsockIOCP_demo\IOCP_Server\IOCPServer.cpp(814) : error C2228: left of '.Write' must have class/struct/union type
+F:\Documents and Settings\Administrator.TOOLS\桌面\新建文件夹\WinsockIOCP_demo\IOCP_Server\IOCPServer.cpp(820) : error C2039: 'm_ReadBuffer' : is not a member of 'ClientContext'
+        f:\documents and settings\administrator.tools\桌面\新建文件夹\winsockiocp_demo\iocp_server\iocpserver.h(88) : see declaration of 'ClientContext'
+F:\Documents and Settings\Administrator.TOOLS\桌面\新建文件夹\WinsockIOCP_demo\IOCP_Server\IOCPServer.cpp(820) : error C2228: left of '.GetBufferLen' must have class/struct/union type
+F:\Documents and Settings\Administrator.TOOLS\桌面\新建文件夹\WinsockIOCP_demo\IOCP_Server\IOCPServer.cpp(820) : fatal error C1903: unable to recover from previous error(s); stopping compilation
+MainFrm.cpp
+f:\documents and settings\administrator.tools\桌面\新建文件夹\winsockiocp_demo\iocp_server\iocpserver.h(94) : error C2146: syntax error : missing ';' before identifier 'm_ReadBuffer'
+f:\documents and settings\administrator.tools\桌面\新建文件夹\winsockiocp_demo\iocp_server\iocpserver.h(94) : error C2501: 'CBuffer' : missing storage-class or type specifiers
+f:\documents and settings\administrator.tools\桌面\新建文件夹\winsockiocp_demo\iocp_server\iocpserver.h(94) : error C2501: 'm_ReadBuffer' : missing storage-class or type specifiers
+f:\documents and settings\administrator.tools\桌面\新建文件夹\winsockiocp_demo\iocp_server\iocpserver.h(95) : error C2146: syntax error : missing ';' before identifier 'm_WriteBuffer'
+f:\documents and settings\administrator.tools\桌面\新建文件夹\winsockiocp_demo\iocp_server\iocpserver.h(95) : error C2501: 'CBuffer' : missing storage-class or type specifiers
+f:\documents and settings\administrator.tools\桌面\新建文件夹\winsockiocp_demo\iocp_server\iocpserver.h(95) : error C2501: 'm_WriteBuffer' : missing storage-class or type specifiers
+SendDlg.cpp
+Generating Code...
+Error executing cl.exe.
+
+
+
+<h3>Results</h3>
+IOCP_Server.exe - 35 error(s), 2 warning(s)
+</pre>
+</body>
+</html>

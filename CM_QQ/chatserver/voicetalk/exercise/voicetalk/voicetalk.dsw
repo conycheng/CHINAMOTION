@@ -1,0 +1,49 @@
+Microsoft Developer Studio Workspace File, Format Version 6.00
+# WARNING: DO NOT EDIT OR DELETE THIS WORKSPACE FILE!
+
+###############################################################################
+
+Project: "talkclient"=.\talkclient\talkclient.dsp - Package Owner=<4>
+
+Package=<5>
+{{{
+    begin source code control
+    "$/TalkClient", QAAAAAAA
+    .\talkclient
+    end source code control
+}}}
+
+Package=<4>
+{{{
+}}}
+
+###############################################################################
+
+Project: "talkserver"=.\talkserver\talkserver.dsp - Package Owner=<4>
+
+Package=<5>
+{{{
+    begin source code control
+    "$/Talkserver", BAAAAAAA
+    .\talkserver
+    end source code control
+}}}
+
+Package=<4>
+{{{
+}}}
+
+###############################################################################
+
+Global:
+
+Package=<5>
+{{{
+}}}
+
+Package=<3>
+{{{
+}}}
+
+###############################################################################
+
