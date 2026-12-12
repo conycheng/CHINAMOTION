@@ -1,0 +1,17 @@
+-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+-- 录入单据时,取得新单据即将使用的新编号
+/*
+** 参数: table_name-表名(如"inbill"),field_name-编号字段名(如billno)
+**       return_num-返回新编号(如表中当前最大编号为00000008,则返回000000009)
+*/
+
+Procedure get_NewBill_No(table_name,field_name,return_num);
+
+-----------------------
+-- 检查单据重号
+/*
+** 参数: table_name-表名(如"inbill"),new_billno-需要检查的编号
+** 返回: true 表示重号; false 表示不重号
+*/
+Function Chk_Dupl_No(table_name in varchar2,new_billno in varchar2)
+       return boolean;

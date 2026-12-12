@@ -1,0 +1,20 @@
+-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+Create or Replace Procedure ess.Inc_Reserve(i_equipname in varchar2,i_equipspec in varchar2,
+         i_unit in varchar2,i_qty in number) is
+cursor c1(name varchar2,spec varchar2) is	
+       select equipname from reserve where 
+         (equipname=name and equipspec=spec);
+this_name c1%rowtype;
+begin
+   open c1(i_equipname,i_equipspec);
+   fetch c1 into this_name;
+   if c1%notfound then
+      insert into Reserve (EquipName,EquipSpec,Unit,Quantity,ActQty) values
+         (i_equipname,i_equipspec,i_unit,i_qty,i_qty);
+   else
+      update Reserve set quantity=quantity+i_qty,actqty=actqty+i_qty
+         Where equipname=i_equipname and equipspec=i_equipspec;
+   end if;
+   close c1;
+   commit;
+end;

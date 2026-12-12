@@ -1,0 +1,196 @@
+-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+将导入的数据表中的中文转换为相应的代码
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+create or replace procedure change is
+cursor c1 is
+       select id,name from equipname;
+i_id varchar2(6);
+i_name varchar2(30);
+i_num number(5);
+
+begin
+   open c1; 
+   loop
+   	fetch c1 into i_id,i_name;
+  	exit when c1%notfound;
+  	select count(*) into i_num from ess_sto_outbill where equipname=i_name;
+  	if i_num<>0 then
+           update ess_sto_outbill set equipname=i_id where equipname=i_name;
+        end if;
+   end loop;
+   close c1;
+   commit;
+end;
+/
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~      
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+      
+select count(*) from ess_sto_outbill where company is null and station is null;
+
+ess_sto:outbill(pipeline:outbill"ADD TABLE") -> ess:ess_outbill(pipeline:ess_outbill"INSERT ROW") -> ess:ess_sto_outbill
+backup_ess_sto_outbill: 备份(11-2)
+
+ess_sto: inbill(pipeline: inbill "ADD TABLE") -> ess:ess_inbill;
+backup_ess_inbill; 备份(11-2)
+
+ess_sto: maintain(pipeline: maintain "ADD TABLE") -> ess: ess_maintain;
+
+    
+update ess_sto_outbill set companyid = (select company.id from company,ess_sto_outbill where company.name=ess_sto_outbill.companyid);   
+
+select count(a.companyid) from backup_equipment a,backup_equipment b
+where a.equipseq=b.equipseq and a.rowid<>b.rowid;
+//select distinct equipspec.id,equipspec.name from equipspec,ess_sto_outbill where equipspec.name=ess_sto_outbill.equipspec;
+//select distinct stationid from ess_sto_outbill where substr(stationid,1,1) not in ('0','1','2','3','4','5','6','7','8','9');
+//create sequence equip_seq increment by 1 start with 1 maxvalue 9999999999 minvalue 1 cycle nocache order;
+//select distinct station from ess_sto_outbill
+//where substr(station,1,1) not in ('0') and station<>'备用' and station<>'仓库';
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+将从SEQUENCE中取出的值放入设备清单表中
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+create or replace procedure set_seq is
+cursor c1 is
+       select equip_seq.nextval from dual;
+cursor c2 is
+       select rowid from backup_equipment_data where equipseq=99999;
+i_seq number(15);
+i_rowid  varchar2(20);
+
+begin
+    open c2;
+    loop
+       fetch c2 into i_rowid;
+       exit when c2%notfound;
+       open c1;
+       fetch c1 into i_seq;
+       update backup_equipment_data set equipseq=i_seq where rowid=i_rowid;
+       close c1;
+    end loop;
+    close c2;
+    commit;
+end;
+/
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+create or replace procedure get_id is  
+cursor c1 is
+       select equipseq,equipspec from backup_id where id is null;
+i_equipseq  number(10);
+i_equipspec varchar2(6);
+i_id        varchar2(11);
+i_num       number(11);
+begin
+  open c1;
+  loop
+    fetch c1 into i_equipseq,i_equipspec;
+    exit when c1%notfound;
+    select to_number(max(id)) into i_num from backup_id where equipspec=i_equipspec;
+    if i_num is null then
+       i_id:=i_equipspec||'00001';
+    else
+       i_id:=lpad(to_char(i_num+1),11,'0');
+    end if;
+    update backup_id set id=i_id where equipseq=i_equipseq;
+    commit;
+  end loop;
+  close c1;
+end;
+/
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+将退库数据放入 backup_equipment 表中
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+create or replace procedure dao_inbill is  
+cursor c1 is
+          select equipspec,freqseg,equipfreq,companyid,stationid from ess_inbill;
+cursor c2(station varchar2,spec varchar2) is
+          select rowid from backup_equipment where stationid=station and equipspec=spec;
+cursor c3(com varchar2,equip varchar2) is
+          select rowid from backup_equipment where companyid=com and (stationid is null) and equipspec=equip;
+i_equipspec  varchar2(10);
+i_freqseg    varchar2(10);
+i_equipfreq  varchar2(10);
+i_companyid  varchar2(10);
+i_stationid  varchar2(20);
+i_rowid      varchar2(20);
+i_num        number(4);
+
+begin
+    open c1;
+    i_num:=0;
+    loop
+       fetch c1 into i_equipspec,i_freqseg,i_equipfreq,i_companyid,i_stationid;
+       exit when c1%notfound;
+       if i_stationid is not null then
+          select count(*) into i_num from backup_equipment 
+          where stationid=i_stationid and equipspec=i_equipspec;
+          if i_num>1 then
+             if (i_freqseg is not null) and (i_equipfreq is null) then
+                update backup_equipment 
+                set companyid='020',stationid=null,status='01'
+                where stationid=i_stationid and equipspec=i_equipspec and freqseg=i_freqseg;
+             elsif (i_freqseg is null) and (i_equipfreq is not null) then
+                update backup_equipment 
+                set companyid='020',stationid=null,status='01'
+                where stationid=i_stationid and equipspec=i_equipspec and equipfreq=i_equipfreq;
+             elsif (i_freqseg is not null) and (i_equipfreq is not null)then
+                update backup_equipment 
+                set companyid='020',stationid=null,status='01'
+                where stationid=i_stationid and equipspec=i_equipspec and freqseg=i_equipfreq and equipfreq=i_equipfreq;
+             else
+                open c2(i_stationid,i_equipspec);
+                fetch c2 into i_rowid;
+                update backup_equipment 
+                set companyid='020',stationid=null,status='01'
+                where rowid=i_rowid;
+                close c2;
+             end if;
+          elsif i_num=1 then
+             update backup_equipment 
+             set companyid='020',stationid=null,status='01'
+             where stationid=i_stationid and equipspec=i_equipspec;
+          else
+             insert into ess_inbill_dao(equipspec,freqseg,equipfreq,companyid,stationid)
+                    values(i_equipspec,i_freqseg,i_equipfreq,i_companyid,i_stationid);
+          end if;
+       else
+          select count(*) into i_num from backup_equipment 
+          where (stationid is null) and companyid=i_companyid and equipspec=i_equipspec;
+          if i_num>1 then
+             if isnull(i_freqseg is not null) and isnull(i_equipfreq) then
+                 update backup_equipment 
+                set companyid='020',stationid=null,status='01'
+                where (stationid is null) and companyid=i_companyid and equipspec=i_equipspec and freqseg=i_freqseg;
+             elsif isnull(i_freqseg) and isnull(i_equipfreq) = false then
+                update backup_equipment 
+                set companyid='020',stationid=null,status='01'
+                where (stationid is null) and companyid=i_companyid and equipspec=i_equipspec and equipfreq=i_equipfreq;
+             elsif isnull(i_freqseg) = false and isnull(i_equipfreq) = false then
+                update backup_equipment 
+                set companyid='020',stationid=null,status='01'
+                where (stationid is null) and companyid=i_companyid and equipspec=i_equipspec and freqseg=i_equipfreq and equipfreq=i_equipfreq;
+             else
+                open c3(i_companyid,i_equipspec);
+                fetch c3 into i_rowid;
+                update backup_equipment 
+                set companyid='020',stationid=null,status='01'
+                where rowid=i_rowid;
+                close c3;
+             end if;
+          elsif i_num=1 then
+             update backup_equipment 
+             set companyid='020',stationid=null,status='01'
+             where (stationid is null) and companyid=i_companyid and equipspec=i_equipspec;
+          else
+             insert into ess_inbill_dao(equipspec,freqseg,equipfreq,companyid,stationid)
+                    values(i_equipspec,i_freqseg,i_equipfreq,i_companyid,i_stationid);
+          end if;
+       end if;
+    end loop;
+    close c1;
+    commit;
+end;
+/    
+             
+                
+                
