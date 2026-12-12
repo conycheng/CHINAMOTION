@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="ISO8859-1" standalone="no"?> 
+<!-- CM_MLogic - China Motion middleware archive (1992-2004) -->
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!-- Archived source code. No open-source license is granted. -->
+<!-- See LICENSE and NOTICE for details. -->
+<!DOCTYPE smpxml SYSTEM "smpxml.dtd">
+
+<smpxml>
+	<description>
+		<Introduction>¶à¼¶½»»»²âÊÔ</Introduction>
+		<VSP_ID>cmims</VSP_ID>
+		<Service_Id>A00</Service_Id>
+		<Fee_User_Type>0</Fee_User_Type>
+		<Fee_Type>01</Fee_Type>
+		<Fee_Code>0</Fee_Code>
+	</description>
+	<smp name="mlevel">
+	    <var name="sessionfile" type="STRING" value="/home/smrun/smmid/extmod/session.dat"/>
+	    <var name="datafile" type="STRING" value="/home/smrun/smmid/extmod/mtree.dat"/>
+	    <var name="timeout" type="INT" value="60"/>
+	    
+	    <var name="msg" type="STRING" value=""/>
+	    <var name="msgind" type="STRING" value=""/>
+	    <var name="rtncode" type="STRING" value=""/>
+	    <var name="sp_name" type="STRING" value=""/>
+	        	                								 				
+		<dlllib label="mlib" library="/home/smrun/smmid/extmod/libmultilevel.so"/>
+		
+		<dllcall use="mlib" function="ml_init">
+			<parameter type="STRING" direct="INPUT" value="@sessionfile"/>
+			<parameter type="STRING" direct="INPUT" value="@datafile"/>
+			<parameter type="INT" direct="INPUT" value="@timeout"/>
+			<onError>
+				<log msg="onError: ml_init()"/>
+				<sleep period = "1000000"/>
+				<exit/>
+			</onError>
+		</dllcall>		
+										
+		<recvmsg separator="" command="{09580123}"/>
+		
+		<log msg="ORGIMOBILE: @ORGIMOBILE/>
+		<log msg="DESTMOBILE: @DESTMOBILE/>
+		<log msg="MSGCONTENT: @MSGCONTENT/>
+				
+		<dllcall use="mlib" function="ml_do">
+			<parameter type="STRING" direct="INPUT" value="@ORGIMOBILE"/>
+			<parameter type="STRING" direct="INPUT" value="@DESTMOBILE"/>
+			<parameter type="STRING" direct="INPUT" value="@MSGCONTENT"/>	
+			<parameter type="STRING" direct="OUTPUT" value="@msg"/>
+			<parameter type="STRING" direct="OUTPUT" value="@msgind"/>
+			<onError>
+				<log msg="onError: ml_do()"/>
+				<sleep period = "1000000"/>	
+				<exit/>
+			</onError>
+		</dllcall>
+          
+        <log msg="msg: @msg/>
+        <log msg="msgind: @msgind/>
+        
+        <if condition="@msgind=='1'">
+        	<onTrue>    	
+        		<log msg="call sp: sp_mlevel()"/>
+        						
+<!--²»µ÷ÓÃsp
+								<assign name="@sp_name" value="@msg"/>
+        		 				<procedure use="db" name="@sp_name">
+                              		   <parameter direct="INPUT" value="@ORGIMOBILE"/>
+                              		   <parameter direct="INPUT" value="@DESTMOBILE"/>
+                              		    ......
+                              		   <parameter direct="OUTPUT" value="@msg"/>
+                              		   <parameter direct="OUTPUT" value="@rtncode"/>
+                                       <onError>
+                                                <log msg="onError: sp_mlevel()"/>
+                                                <sleep period="1000000"/>
+                                                <exit/>
+                                        </onError>
+                                        <onDBError>
+                                                <log msg="onDBError: sp_mlevel()"/>
+                                                <sleep period="1000000"/>
+                                                <exit/>
+                                        </onDBError>
+                                </procedure>
+                                <log msg="msg: @msg/>
+-->
+ 
+        	</onTrue>
+        	<onFalse>
+        		<log msg=""/>
+        	</onFalse>
+        </if>
+                
+        <sendmsg sendto="@ORGIMOBILE" content="@msg" decode="FALSE"/>
+        
+	</smp>
+</smpxml>

@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="ISO8859-1" standalone="no"?>
+<!DOCTYPE smpxml SYSTEM "smpxml.dtd">
+
+<smpxml>
+	<description>
+		<Introduction>´ÓÊý¾Ý¿âÖÐÑ¡È¡¼ÇÂ¼·¢ËÍ£¬Ç°ÖÃ»úÏÂÐÐ</Introduction>
+		<VSP_ID>cmims</VSP_ID>
+		<Service_Id>3</Service_Id>
+		<Fee_User_Type>0</Fee_User_Type>
+		<Fee_Type>05</Fee_Type>
+		<Fee_Code>8</Fee_Code>
+	</description>
+	<smp name="DB2MT">
+		<var name="sid" 	type="INT" value=""/>
+		<var name="sourceno"    type="STRING" value=""/>
+		<var name="targetno" 	type="STRING" value=""/>
+		<var name="feeno"       type="STRING" value=""/>
+		<var name="sendcontent" type="STRING" value=""/>
+		<var name="extcontent"	type="STRING" value=""/>
+		<var name="servicetype" type="STRING" value=""/>
+		<var name="feetype" 	type="STRING" value=""/>
+		<var name="feevalue" 	type="STRING" value=""/>
+		<var name="empty" 	type="STRING" value=""/>
+		<var name="null"	type="STRING" value="NULL"/>
+		<var name="v_respcode" 	type="STRING"  value=""/>
+		<var name="v_feetype" 	type="STRING"  value=""/>
+		<var name="v_feecode"  	type="STRING"   value=""/>
+		<var name="v_feemobile" type="STRING"   value=""/>
+
+		<var name="moflag" 	type="INT" value=""/>
+		<var name="feeusertype" type="INT" value=""/>
+		<var name="encodetype" 	type="INT" value=""/>
+		<var name="v_usertype" 	type="INT"  value=""/>
+		<var name="v_moflag"   	type="INT"  value=""/>
+		<var name="ifencode"   	type="STRING"  value=""/>
+		<var name="busy_prompt" type="STRING" value="ÏµÍ³Ã¦£¬ÇëÉÔºóÔÙÊÔ"/>
+
+		<ds label="db" dbname="dbcmis" usr="editor" passwd="<REDACTED:DB_PASSWORD>">
+			<onError>
+				<log msg="error occured when connect to database"/>
+				<sleep period="1000000"/>
+				<exit/>
+			</onError>
+			<onDBError>
+				<log msg="Can't connect to database dbcmis"/>
+				<sleep period="1000000"/>
+				<exit/>
+			</onDBError>
+		</ds>
+
+		<sql label="selSendOne" use="db" execsql="SELECT to_number(SID) @sid,SOURCENO @sourceno,TARGETNO @targetno,FEENO @feeno,SENDCONTENT @sendcontent,SERVICETYPE @servicetype,ENCODETYPE @encodetype,FEETYPE @feetype,FEEVALUE @feevalue,MOFLAG @moflag,FEE_USER_TYPE @feeusertype,delivery @REGISTERED_DELIVERY,ifencode @ifencode,data_type @DATA_TYPE,mobile_vendor @MOBILE_VENDOR FROM P_SMSSWITCH WHERE SENDFLAG='N' and sourceno not like '095808%' ">
+			<onError>
+				<log msg="onError: Ñ¡È¡·¢ËÍÊý¾ÝÊ§°Ü£¬ÍË³ö"/>
+				<sleep period="1000000"/>
+				<exit/>
+			</onError>
+			<onDBError>
+				<log msg="onDBError: Ñ¡È¡·¢ËÍÊý¾ÝÊ§°Ü£¬ÍË³ö"/>
+				<sleep period="1000000"/>
+				<exit/>
+			</onDBError>
+			<onNOData>
+				<sql use="db" execsql="UPDATE P_SMSSWITCH_WEBL02 SET SENDFLAG='Y' WHERE SID IN (SELECT SID FROM P_SMS_SEND_L02_LOG)">
+									   UPDATE P_smsSWITCH        SET SENDFLAG='Y' WHERE SID IN (SELECT SID FROM P_SMSSWITCH_SEND_LOG)">
+					<onError>
+						<log msg="onError: UPDATE±êÖ¾Î»Îª'Y'´íÎó£¬ÖÂÃü´íÎó"/>
+						<sleep period="1000000"/>
+						<exit/>
+					</onError>
+					<onDBError>
+						<log msg="onDBError: UPDATE±êÖ¾Î»Îª'Y'´íÎó£¬ÖÂÃü´íÎó"/>
+						<sleep period="1000000"/>
+						<exit/>
+					</onDBError>
+				</sql>
+				<log msg="update over"/>
+				<procedure label="sp2" use="db" name="trunc_table">
+					<parameter direct="INPUT" value="@log_table_name"/>
+					<onError>
+						<log msg="ÏµÍ³onError: PROC trunc_table ´íÎó,ÍË³ö"/>
+						<sleep period="1000000"/>
+						<exit/>
+					</onError>
+					<onDBError>
+						<log msg="Êý¾Ý¿âÏµÍ³onDBError: PROC trunc_table ´íÎó,ÍË³ö"/>
+						<sleep period="1000000"/>
+						<exit/>
+					</onDBError>
+				</procedure>
+				<sleep period="1000000"/>
+				<goto label="selSendOne"/>
+			</onNOData>
+
+		</sql>
+		
+		<sql>
+		</sql>
+
+		<if condition="@sourceno==@empty">
+			<onTrue>
+				<assign name="@SERVICE_NUM" value="09580"/>
+			</onTrue>
+			<onFalse>
+				<if condition="@sourceno==@null">
+					<onTrue>
+						<assign name="@SERVICE_NUM" value="09580"/>
+					</onTrue>
+					<onFalse>
+						<assign name="@SERVICE_NUM" value="@sourceno"/>
+					</onFalse>
+				</if>
+			</onFalse>
+		</if>
+
+		<log msg="sourceNO : @SERVICE_NUM"/>
+
+		<assign name="@DATA_ENCODE" value="@encodetype"/>
+		<assign name="@SERVICE_ID" 	value="@servicetype"/>
+		<assign name="@FEE_TYPE" 	value="@feetype"/>
+		<assign name="@FEE_CODE" 	value="@feevalue"/>
+		<assign name="@MOT_FLAG"	value="@moflag"/>
+		<assign name="@FEE_USER_TYPE" value="@feeusertype"/>
+		<assign name="@FEE_MOBILE" value="@feeno"/>
+
+		<log msg="ifencode is  @ifencode "/>
+
+		<if condition="@REGISTERED_DELIVERY==2">
+			<onTrue>
+       		<assign name="@MSGSEQ" value="@sid"/>
+	          <log msg="msgseq is : @MSGSEQ"/>
+			</onTrue>
+			<onFalse>
+        	  <log msg="delivery is : @REGISTERED_DELIVERY "/>
+			</onFalse>
+		</if>
+
+		<if condition="@ifencode=='0'">
+			<onTrue>
+		        <sendmsg sendto="@targetno" content="@sendcontent" decode="FALSE">
+		        	<onError>
+		        		<log msg="sendto : @targetno: @sendcontent : Error"/>
+		        		<sleep period="1000000"/>
+		        		<exit/>
+		        	</onError>
+		        </sendmsg>
+			</onTrue>
+			<onFalse>
+			      <log msg="mobile_vendor is @MOBILE_VENDOR"/>
+			      <log msg="data_encode is @DATA_ENCODE"/>
+		        <sendmsg sendto="@targetno" content="@sendcontent" decode="TRUE">
+		        	<onError>
+		        		<log msg="sendto : @targetno: @sendcontent : Error"/>
+		        		<sleep period="1000000"/>
+		        		<exit/>
+		        	</onError>
+		        </sendmsg>
+			</onFalse>
+		</if>
+
+		<log msg="sendto : @targetno with : @sendcontent ... OK"/>
+		<goto label="selSendOne"/>
+	</smp>
+</smpxml>

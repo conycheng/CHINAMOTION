@@ -1,0 +1,28 @@
+CREATE OR REPLACE PROCEDURE sp_csc 
+ IS
+  ls_date varchar2(100);
+  ld_Date date;
+  ls_user varchar2(80);
+  CURSOR c_c IS
+    SELECT login_name,modifydate FROM members_personal;
+
+BEGIN
+
+  OPEN c_c;
+   LOOP
+	
+	FETCH c_c into ls_user,ls_date;
+	EXIT WHEN c_c%NOTFOUND;
+         begin
+           ld_date := to_date(substr(ls_date,1,19),'yyyy-mm-dd hh24:mi:ss');
+           EXCEPTION
+             WHEN OTHERS THEN
+               insert into temp3 
+               values(ls_user,substr(ls_date,19));           
+         end;
+	END LOOP;
+	CLOSE c_c;
+  commit;
+END;
+/
+show errors;

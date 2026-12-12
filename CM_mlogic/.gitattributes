@@ -1,0 +1,2 @@
+# Preserve historical archive bytes exactly; disable all line-ending conversion.
+* -text

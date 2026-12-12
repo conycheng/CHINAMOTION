@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="ISO8859-1" standalone="no"?> 
+<!-- CM_MLogic - China Motion middleware archive (1992-2004) -->
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!-- Archived source code. No open-source license is granted. -->
+<!-- See LICENSE and NOTICE for details. -->
+<!DOCTYPE smpxml SYSTEM "smpxml.dtd">
+
+<smpxml>
+	<description>
+		<Introduction>ÒÆ¶¯ÃÎÍøÍ³Ò»È¡Ïû·þÎñ</Introduction>
+		<VSP_ID>cmims</VSP_ID>
+		<Service_Id>mmsq</Service_Id>
+		<Fee_User_Type>0</Fee_User_Type>
+		<Fee_Type>01</Fee_Type>
+		<Fee_Code>0</Fee_Code>
+	</description>
+	<smp name="service_cancel0">
+	   <var name="seqid" type="STRING" value=""/>
+	
+	   <recvmsg>
+	       <command name="0000" separator=""/>
+	       <onError>
+	          <log msg="receive user input error"/>
+	          <sleep period="1000000"/>
+	          <exit/>
+	       </onError>
+	   </recvmsg>
+	   <assign name="@SERVICE_ID" value="mmsq"/>          
+	   <assign name="@DATA_TYPE" 	value="0"/>
+	   <assign name="@DATA_ENCODE" value="2"/>
+	   
+	   <ds label="cmis" dbname="dbcmis" usr="editor" passwd="<REDACTED:DB_PASSWORD>">
+	       <onDBError>
+	          <log msg="Can't connect to database dbcmis"/>
+	          <sleep period="1000000"/>
+	          <exit/>
+	       </onDBError>
+	       <onError>
+	          <log msg="error occured when connect to database"/>
+       	          <sleep period="1000000"/>
+	          <exit/>
+               </onError>
+	   </ds>
+	   <sql label="sql1" use="cmis" execsql="select seq_infoid.nextval @seqid from dual">
+		<onDBError>
+	         	<log msg="onDBError: select data error"/>
+	                <sleep period="1000000"/>
+	                <exit/>
+		</onDBError>
+		<onError>
+			<log msg="onError: select data error"/>
+                        <sleep period="1000000"/>
+	                <exit/>
+		</onError>
+	   
+	   </sql>
+	   <sql label="sql2" use="cmis" execsql="insert into m_moinfo values(@seqid,@CMD,@MSGCONTENT,@ORGIMOBILE,@ORGIMOBILE,'N',SYSDATE,'mo') ">
+		<onDBError>
+	         	<log msg="onDBError: insert data error"/>
+	                <sleep period="1000000"/>
+	                <exit/>
+		</onDBError>
+		<onError>
+			<log msg="onError: insert data error"/>
+                        <sleep period="1000000"/>
+	                <exit/>
+		</onError>
+	   
+	   </sql>
+
+	</smp>
+
+</smpxml>	

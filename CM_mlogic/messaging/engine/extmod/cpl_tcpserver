@@ -1,0 +1,2 @@
+gcc -Wall -fPIC -o tcpserver.o -c tcpserver.c
+gcc -shared -o libtcpserver.so tcpserver.o -lpthread

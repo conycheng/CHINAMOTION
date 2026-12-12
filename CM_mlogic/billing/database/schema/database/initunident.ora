@@ -1,0 +1,150 @@
+#
+# Copyright (c) 1991, 1998 by Oracle Corporation
+#
+##############################################################################
+# Example INIT.ORA file
+#
+# This file is provided by Oracle Corporation to help you customize
+# your RDBMS installation for your site.  Important system parameters
+# are discussed, and example settings given.
+#
+# Some parameter settings are generic to any size installation.
+# For parameters that require different values in different size
+# installations, three scenarios have been provided: SMALL, MEDIUM
+# and LARGE.  Any parameter that needs to be tuned according to
+# installation size will have three settings, each one commented
+# according to installation size.
+#
+# Use the following table to approximate the SGA size needed for the
+# three scenarious provided in this file:
+#
+#                     -------Installation/Database Size------
+#                      SMALL           MEDIUM           LARGE
+#  Block         2K    4500K            6800K           17000K
+#  Size          4K    5500K            8800K           21000K
+#
+# To set up a database that multiple instances will be using, place
+# all instance-specific parameters in one file, and then have all
+# of these files point to a master file using the IFILE command.
+# This way, when you change a public
+# parameter, it will automatically change on all instances.  This is
+# necessary, since all instances must run with the same value for many
+# parameters. For example, if you choose to use private rollback segments,
+# these must be specified in different files, but since all gc_*
+# parameters must be the same on all instances, they should be in one file.
+#
+# INSTRUCTIONS: Edit this file and the other INIT files it calls for
+# your site, either by using the values provided here or by providing
+# your own.  Then place an IFILE= line into each instance-specific
+# INIT file that points at this file.
+#
+# NOTE: Parameter values suggested in this file are based on conservative
+# estimates for computer memory availability. You should adjust values upward
+# for modern machines.
+#
+###############################################################################
+
+db_name = uas
+instance_name = uas
+
+service_names = uas
+
+ db_files = 100                                                       # SMALL
+# db_files = 400                                                      # MEDIUM
+# db_files = 1500                                                     # LARGE
+
+control_files = ("/usr/users/oracle/oradata/uas/cfile/control01.ctl", 
+                 "/usr/users/oracle/oradata/uas/cfile/control02.ctl",
+                 "/usr/users/oracle/oradata/uas/cfile/control03.ctl")
+
+# db_file_multiblock_read_count = 8                                   # SMALL
+# db_file_multiblock_read_count = 16                                  # MEDIUM
+# db_file_multiblock_read_count = 32                                  # LARGE
+
+db_block_buffers = 8192  # INITIAL
+# db_block_buffers = 100                                              # SMALL
+# db_block_buffers = 550                                              # MEDIUM
+# db_block_buffers = 3200                                             # LARGE
+
+shared_pool_size = 25728640  # INITIAL
+# shared_pool_size = 3500000                                          # SMALL
+# shared_pool_size = 5000000                                          # MEDIUM
+# shared_pool_size = 9000000                                          # LARGE
+
+java_pool_size = 20971520
+
+log_checkpoint_interval = 10000
+log_checkpoint_timeout = 1800
+
+processes = 200  # INITIAL
+# processes = 50                                                      # SMALL
+# processes = 100                                                     # MEDIUM
+# processes = 200                                                     # LARGE
+
+log_buffer = 163840  # INITIAL
+# log_buffer = 32768                                                  # SMALL
+# log_buffer = 32768                                                  # MEDIUM
+# log_buffer = 163840                                                 # LARGE
+
+# audit_trail = false  # if you want auditing
+# timed_statistics = false  # if you want timed statistics
+# max_dump_file_size = 10000  # limit trace file size to 5M each
+
+# Uncommenting the line below will cause automatic archiving if archiving has
+# been enabled using ALTER DATABASE ARCHIVELOG.
+#log_archive_start = true
+#log_archive_dest = "location=/export/home1/oradata/afile"
+#log_archive_format = %t_%s.dbf
+# If using private rollback segments, place lines of the following
+# form in each of your instance-specific init.ora files:
+rollback_segments = (r01, r02, r03)
+
+# If using public rollback segments, define how many
+# rollback segments each instance will pick up, using the formula
+#   # of rollback segments = transactions / transactions_per_rollback_segment
+# In this example each instance will grab 40/10 = 4:
+# transactions = 40
+# transactions_per_rollback_segment = 10
+
+# Global Naming -- enforce that a dblink has same name as the db it connects to
+# global_names = false
+
+# Edit and uncomment the following line to provide the suffix that will be
+# appended to the db_name parameter (separated with a dot) and stored as the
+# global database name when a database is created.  If your site uses
+# Internet Domain names for e-mail, then the part of your e-mail address after
+# the '@' is a good candidate for this parameter value.
+# db_domain = us.acme.com   # global database name is db_name.db_domain
+
+# Uncomment the following line if you wish to enable the Oracle Trace product
+# to trace server activity.  This enables scheduling of server collections
+# from the Oracle Enterprise Manager Console.
+# Also, if the oracle_trace_collection_name parameter is non-null,
+# every session will write to the named collection, as well as enabling you
+# to schedule future collections from the console.
+# oracle_trace_enable = true
+
+# define directories to store trace and alert files
+background_dump_dest = /usr/users/oracle/admin/uas/bdump
+core_dump_dest = /usr/users/oracle/admin/uas/cdump
+user_dump_dest = /usr/users/oracle/admin/uas/udump
+
+db_block_size = 8192
+
+remote_login_passwordfile = none
+
+os_authent_prefix = ""
+
+# The following parameters are needed for the Advanced Replication Option
+job_queue_processes = 1
+job_queue_interval = 10
+distributed_transactions = 10
+open_links = 100
+
+#mts_dispatchers = "(PROTOCOL=TCP)(PRE=oracle.aurora.server.SGiopServer)"
+# Uncomment the following line when your listener is configured for SSL
+# (listener.ora and sqlnet.ora)
+# mts_dispatchers = "(PROTOCOL=TCPS)(PRE=oracle.aurora.server.SGiopServer)"
+
+#mts_servers = 1
+compatible = "8.1.0"

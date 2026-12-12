@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="ISO8859-1" standalone="no"?>
+<!-- CM_MLogic - China Motion middleware archive (1992-2004) -->
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!-- Archived source code. No open-source license is granted. -->
+<!-- See LICENSE and NOTICE for details. -->
+<!DOCTYPE smpxml SYSTEM "smpxml2.dtd">
+<smpxml>
+	<description>
+		<Introduction>95802ÉÏÍø¿¨ÉêÇëÒµÎñ</Introduction>
+		<VSP_ID>cmims</VSP_ID>
+		<Service_Id>95802</Service_Id>
+		<Fee_User_Type>3</Fee_User_Type>
+		<Fee_Type>01</Fee_Type>
+		<Fee_Code>10</Fee_Code>
+	</description>
+
+	<smp name="SmpName0">
+		<var value="" type="INT" name="@count"/>
+		<var value="" type="STRING" name="@account"/>
+		<var value="" type="STRING" name="@passwd"/>
+		<var value="" type="STRING" name="@prompt"/>
+		<var value="sorry,½±Æ·ÒÑ¾­ÁìÍêÁË£¬Ã÷ÌìÔÙÀ´°É£¡" type="STRING" name="@NULL_PROMPT"/>
+		<var value="¹§Ï²Äã»ñµÃ10Ôª95802Ãâ·ÑÉÏÍø¿¨£¬ÏêÇéÇëµÇÂ¼www.95802.com²éÑ¯¡£" type="STRING" name="@prefix"/>
+		
+		<var value="Ãâ·ÑÕÊºÅ£º" type="STRING" name="acnt"/>
+		<var value="£¬ÃÜÂë£º" type="STRING" name="pwd"/>
+		<var value="¡£»Ø¸´DC½øÈëÈ¤Î¶¶ÌÐÅµ÷²é¡£" type="STRING" name="@sufix"/>
+		
+		<assign value="0" name="@DATA_TYPE"/>
+		<assign value="2" name="@DATA_ENCODE"/>
+		<assign value="20" name="@FEE_CODE"/>
+		<assign value="02" name="@FEE_TYPE"/>
+		<assign value="YX" name="@SERVICE_ID"/>
+		<assign value="0" name="@FEE_USER_TYPE"/>
+
+		<ds label="ds" dbname="dbcmis" usr="editor" passwd="<REDACTED:DB_PASSWORD>" >
+			<onError>
+				<log msg="²»ÄÜÁ¬½Óµ½Êý¾Ý¿â£¡ÍË³ö"/>
+				<exit/>
+			</onError>
+			<onDBError>
+				<log msg="²»ÄÜÁ¬½Óµ½Êý¾Ý¿â£¡ÍË³ö"/>
+				<exit/>
+			</onDBError>
+		</ds>
+
+		<recvmsg command="95802"/>
+
+		<log msg="recieved : @MSGCONTENT : @ORGIMOBILE"/>
+		
+		<sql use="ds" execsql="select count @count from m_apply where gsm_no=@ORGIMOBILE" >
+			<onError>
+				<log msg="select error, exit"/>
+				<exit/>
+			</onError>
+			<onDBError>
+				<log msg="select error ,exit"/>
+				<exit/>
+			</onDBError>
+			<onNOData>
+				<sql use="ds" execsql="select account @account,passwd @passwd  from m_account where flag='N' and rownum&lt;=1" >
+					<onError>
+						<log msg="select @account : @passwd error,exit"/>						
+						<exit/>
+					</onError>
+					<onDBError>
+						<log msg="select @account : @passwd dberror,exit"/>
+						<exit/>
+					</onDBError>
+					<onNOData>
+						<log msg=" @NULL_PROMPT "/>
+						<sendmsg sendto="@ORGIMOBILE" content="@NULL_PROMPT" decode="FALSE"/>
+						<exit/>
+					</onNOData>
+				</sql>
+				
+				<log msg="sql ok..."/>
+							
+				<algorithm express="@prompt=@acnt+@account">
+					<onError>
+						<log msg="algorithm error : @prefix : @account"/>
+						<exit/>
+					</onError>
+				</algorithm>
+																
+				<algorithm express="@prompt=@prompt+@pwd">
+					<onError>
+						<exit/>
+					</onError>
+				</algorithm>
+
+				<algorithm express="@prompt=@prompt+@passwd">
+					<onError>
+						<log msg="algorithm error : @prompt : @passwd"/>
+						<exit/>
+					</onError>
+				</algorithm>
+
+				<algorithm express="@prompt=@prompt+@sufix">
+					<onError>
+						<log msg="algorithm error : @prompt : @sufix"/>
+						<exit/>
+					</onError>
+				</algorithm>
+
+				<log msg="prompt = @prompt"/>
+								
+				<sql use="ds" execsql="insert into m_apply(gsm_no,count,apply_date) values(@ORGIMOBILE,1,sysdate)">
+					<onError>
+						<log msg="insert into m_apply error,exit"/>
+						<exit/>
+					</onError>
+					<onDBError>
+						<log msg="insert into m_apply DBerror,exit"/>
+						<exit/>
+					</onDBError>
+				</sql>
+				
+				<sql use="ds" execsql="update m_account set flag='Y' where account=@account">
+					<onError>
+						<log msg="update error,exit"/>
+						<exit/>
+					</onError>
+					<onDBError>
+						<log msg="update DBerror,exit"/>
+						<exit/>
+					</onDBError>
+				</sql>
+
+				<log msg="update ok..."/>
+
+				<sendmsg sendto="@ORGIMOBILE" content="@prefix" decode="FALSE"/>			
+				
+				<log msg="send 1 ok..."/>
+				
+				<sendmsg sendto="@ORGIMOBILE" content="@prompt" decode="FALSE"/>
+				
+				<log msg="send 2 ok ..."/>
+				<exit/>
+			</onNOData>
+		</sql>
+
+		<log msg="ÉêÇë¹ýÁË"/>		
+		<assign value="ÕæÌ°ÐÄ£¡ÄãÒÑ¾­»ñµÃ¹ý95802Ãâ·ÑÉÏÍø¿¨ÁË¡£ÏëµÃ¸ü¶à½±Æ·¾Í»Ø¸´DC½øÈëÈ¤Î¶µ÷²é°É£¡" name="@prompt"/>
+		<sendmsg sendto="@ORGIMOBILE" content="@prompt" decode="FALSE"/>
+	</smp>
+
+</smpxml>

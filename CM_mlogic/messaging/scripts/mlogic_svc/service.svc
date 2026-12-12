@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="ISO8859-1" standalone="no"?> 
+<!-- CM_MLogic - China Motion middleware archive (1992-2004) -->
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!-- Archived source code. No open-source license is granted. -->
+<!-- See LICENSE and NOTICE for details. -->
+<!DOCTYPE smpxml SYSTEM "smpxml.dtd">
+
+<smpxml>
+	<description>
+		<Introduction>ÒÆ¶¯ÃÎÍøÍ³Ò»°ïÖú·þÎñ</Introduction>
+		<VSP_ID>cmims</VSP_ID>
+		<Service_Id>mmsq</Service_Id>
+		<Fee_User_Type>0</Fee_User_Type>
+		<Fee_Type>01</Fee_Type>
+		<Fee_Code>0</Fee_Code>
+	</description>
+	<smp name="JJ">
+	   <recvmsg>
+	       <command name="JJ" separator=""/>
+	       <onError>
+	          <log msg="receive user input error"/>
+	          <sleep period="1000000"/>
+	          <exit/>
+	       </onError>
+	   </recvmsg>
+	   <assign name="@SERVICE_ID" value="mmsq"/>          
+	   <assign name="@DATA_TYPE" 	value="0"/>
+	   <assign name="@DATA_ENCODE" value="2"/>
+	   <sendmsg sendto="@ORGIMOBILE" content="¿ªÊ¼" decode="FALSE">
+	       <onError>
+	          <log msg="send msg:@ORGIMOBILE error"/>
+	          <sleep period="1000000"/>
+	          <exit/>
+	       </onError>
+	   </sendmsg>
+	</smp>
+	<smp name="A">
+	   <recvmsg>
+	     <command name="A" separator=""/>
+	   </recvmsg>
+	   <assign name="@DATA_TYPE" 	value="0"/>
+	   <assign name="@DATA_ENCODE" value="2"/>	   
+	   <sendmsg sendto="@ORGIMOBILE" content="¿ªÊ¼1" decode="FALSE">
+	   </sendmsg>
+	</smp>
+	<smp name="B">
+	   <recvmsg>
+	     <command name="B" separator=""/>
+	   </recvmsg>
+	   <assign name="@DATA_TYPE" 	value="0"/>
+	   <assign name="@DATA_ENCODE" value="2"/>
+	   <sendmsg sendto="@ORGIMOBILE" content="¿ªÊ¼2" decode="FALSE">
+	   </sendmsg>
+	</smp>
+	<smp name="E">
+	   <recvmsg>
+	     <command name="E" separator=""/>
+	   </recvmsg>
+	   <assign name="@DATA_TYPE" 	value="0"/>
+	   <assign name="@DATA_ENCODE" value="2"/>
+	   <sendmsg sendto="@ORGIMOBILE" content="ÍË³ö" decode="FALSE">
+
+	   </sendmsg>
+	</smp>
+        <smprelation>
+          <psmp name="JJ" flag="START">
+            <follow name="JJ" receivemsg="JJ"/>
+            <follow name="A" receivemsg="A"/>
+            <follow name="B" receivemsg="B"/>
+            <follow name="E" receivemsg="E"/>
+          </psmp>
+          <psmp name="A">
+            <follow name="JJ" receivemsg="JJ"/>
+            <follow name="A" receivemsg="A"/>
+            <follow name="B" receivemsg="B"/>
+            <follow name="E" receivemsg="E"/>
+          </psmp>
+          <psmp name="B">
+            <follow name="JJ" receivemsg="JJ"/>
+            <follow name="A" receivemsg="A"/>
+            <follow name="B" receivemsg="B"/>
+            <follow name="E" receivemsg="E"/>
+          </psmp>
+          <psmp name="E" flag="END"/>
+
+       </smprelation>
+</smpxml>	

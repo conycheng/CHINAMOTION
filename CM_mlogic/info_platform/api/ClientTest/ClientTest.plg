@@ -1,0 +1,46 @@
+<html>
+<body>
+<pre>
+<h1>Build Log</h1>
+<h3>
+--------------------Configuration: ClientTest - Win32 Debug--------------------
+</h3>
+<h3>Command Lines</h3>
+Creating temporary file "C:\DOCUME~1\ADMINI~1\LOCALS~1\Temp\RSP5B7.tmp" with contents
+[
+/nologo /MDd /W3 /Gm /GX /ZI /Od /D "WIN32" /D "_DEBUG" /D "_WINDOWS" /D "_AFXDLL" /D "_MBCS" /Fp"Debug/ClientTest.pch" /Yu"stdafx.h" /Fo"Debug/" /Fd"Debug/" /FD /GZ   /c 
+"D:\苏蒙平的开发项目\CMsmAPI\ClientTest\ClientTest.cpp"
+"D:\苏蒙平的开发项目\CMsmAPI\ClientTest\ClientTestDlg.cpp"
+]
+Creating command line "cl.exe @C:\DOCUME~1\ADMINI~1\LOCALS~1\Temp\RSP5B7.tmp" 
+Creating temporary file "C:\DOCUME~1\ADMINI~1\LOCALS~1\Temp\RSP5B8.tmp" with contents
+[
+/nologo /MDd /W3 /Gm /GX /ZI /Od /D "WIN32" /D "_DEBUG" /D "_WINDOWS" /D "_AFXDLL" /D "_MBCS" /Fp"Debug/ClientTest.pch" /Yc"stdafx.h" /Fo"Debug/" /Fd"Debug/" /FD /GZ   /c 
+"D:\苏蒙平的开发项目\CMsmAPI\ClientTest\StdAfx.cpp"
+]
+Creating command line "cl.exe @C:\DOCUME~1\ADMINI~1\LOCALS~1\Temp\RSP5B8.tmp" 
+Creating temporary file "C:\DOCUME~1\ADMINI~1\LOCALS~1\Temp\RSP5B9.tmp" with contents
+[
+CMsmAPI.lib /nologo /subsystem:windows /incremental:yes /pdb:"Debug/ClientTest.pdb" /debug /machine:I386 /out:"Debug/ClientTest.exe" /pdbtype:sept 
+".\Debug\ClientTest.obj"
+".\Debug\ClientTestDlg.obj"
+".\Debug\StdAfx.obj"
+".\Debug\ClientTest.res"
+]
+Creating command line "link.exe @C:\DOCUME~1\ADMINI~1\LOCALS~1\Temp\RSP5B9.tmp"
+<h3>Output Window</h3>
+Compiling...
+StdAfx.cpp
+Compiling...
+ClientTest.cpp
+ClientTestDlg.cpp
+Generating Code...
+Linking...
+
+
+
+<h3>Results</h3>
+ClientTest.exe - 0 error(s), 0 warning(s)
+</pre>
+</body>
+</html>

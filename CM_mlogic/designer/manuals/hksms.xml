@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!-- CM_MLogic - China Motion middleware archive (1992-2004) -->
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!-- Archived source code. No open-source license is granted. -->
+<!-- See LICENSE and NOTICE for details. -->
+<!-- 
+    Setting for VSP-GW Monitor
+-->
+<Monitor>
+	<Update>2002-10-22 11:10:00</Update>
+	<VSP_ID>hksms</VSP_ID>
+	<ServiceNo>09999</ServiceNo>
+	<MessageSource>
+		<Type>Socket</Type>
+		<DownLink>hksms_downlink.xml</DownLink>
+		<UpLink>hksms_uplink.xml</UpLink>
+	</MessageSource>
+	<Filter>Yes</Filter>
+	<Flow>300</Flow>
+	<RouteSet>
+		<Source>routesets.xml</Source>
+		<Id>cmims</Id>
+	</RouteSet>
+</Monitor>

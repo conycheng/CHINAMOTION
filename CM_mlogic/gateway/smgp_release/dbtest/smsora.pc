@@ -1,0 +1,496 @@
+/* 
+	Jeb.Wu	2002.06
+*/
+
+#include <stdio.h>
+#include <term.h>
+#include <time.h>
+#include <termios.h>
+#include <fcntl.h>
+#include <string.h>
+#include <curses.h>
+#include <signal.h>
+#include <pthread.h>
+#include <sqlca.h>
+
+#include "sms_api.h"
+
+static char db_name[32];
+extern char LogPath[128];
+extern char errlog[128];
+
+pthread_mutex_t mutex_db=PTHREAD_MUTEX_INITIALIZER;
+
+void write_ora(char *strname, char *str)
+{
+ 	char    temp[50];
+    char    filen[128], ftime[30];
+	int     Log_Fd;
+
+	time_t clock;
+	struct tm *tptr;
+	time(&clock);
+	tptr = localtime(&clock);
+	sprintf(temp,"%s%04d%02d%02d", strname, tptr->tm_year+1900, tptr->tm_mon+1, tptr->tm_mday);
+    sprintf(ftime,"-->%02d:%02d:%02d ", tptr->tm_hour, tptr->tm_min, tptr->tm_sec);
+
+/*
+	getcwd(filen, 128);
+    strcat(filen, "/log/");
+*/
+
+	strcpy(filen, LogPath);
+    strcat(filen, temp);
+
+    if(( Log_Fd = open(filen, O_RDWR | O_CREAT, 0666)) < 0)
+    	printf(" Open Log File Error\n");
+
+ 	lseek(Log_Fd, 0L, SEEK_END);
+ 	write(Log_Fd, str, strlen(str));
+    write(Log_Fd, ftime, strlen(ftime));
+	write(Log_Fd, "\n", 1);
+	close(Log_Fd);
+}
+
+
+
+void sql_error(char *msg) 
+{   
+	char err_msg[256];
+  	char ora_msg[256];
+
+    EXEC SQL WHENEVER SQLERROR CONTINUE;
+		sprintf(ora_msg,"%s", sqlca.sqlerrm.sqlerrmc);
+		sprintf(err_msg,"%s %s", msg, ora_msg);
+		cutsp(err_msg);
+		write_ora(errlog, err_msg);
+  	EXEC SQL ROLLBACK WORK;
+
+	pthread_mutex_destroy(&mutex_db);
+
+	EXEC SQL AT :db_name  ROLLBACK WORK RELEASE;
+
+	exit(1);
+
+}
+
+int db_connect(char *user, char *passwd, char *dbsid)
+{
+	char	username[32], password[32], db_string[32];
+
+
+    if (pthread_mutex_init(&mutex_db,NULL))
+    {
+    	printf(" initialize mutex error\n");
+		exit(1);
+	}	  
+
+	strcpy(username, user);
+	strcpy(password, passwd);
+	strcpy(db_name, dbsid);
+	strcpy(db_string, dbsid);
+
+  	EXEC SQL WHENEVER SQLERROR DO sql_error("ORACLE DB_CONTENT : ");
+	EXEC SQL CONNECT :username IDENTIFIED BY :password
+	AT :db_name USING :db_string;
+	
+	return 0;
+
+}
+
+void db_disconnect()
+{
+
+	EXEC SQL AT :db_name  ROLLBACK WORK RELEASE;
+}
+
+
+ 	/* 取MT内容*/
+
+int sms_scan_send_queue(
+	int smc_id, 
+	char *sta_list, 
+	int try_time, 
+	int *seq_no, 
+	int *block_total,	
+	int *block_no, 
+	char *src, 
+	char *dest, 
+	char *service_id,
+	int *delivery, 
+	int *msglen, 
+	char *msg, 
+	int *ifencode, 
+	char *feetype,
+	char *r_code)
+{
+	short len;
+	int	r_tn;
+	int	i_smc_id=0;
+	char i_sta_list[20];
+	int	i_try_time;
+	int o_seq_no;
+	int o_block_total;
+	int o_block_no;
+	char o_src[15];
+	char o_dest[15];
+	char o_service_id[15];
+	int o_delivery;
+	int o_msglen; 
+	char o_msg[4000];
+	int o_ifencode=0; 
+	char o_feetype[20];
+	char o_r_code[128];
+
+	i_smc_id = smc_id;
+	strcpy(i_sta_list, sta_list);
+	i_try_time = try_time;
+	
+	r_tn = 9;
+	o_seq_no = 0;
+	o_block_total = 1;
+	o_block_no = 0;
+	o_delivery = 0;
+	o_ifencode = 0;
+	o_msglen = 0;
+	strcpy(o_src, "0");
+	strcpy(o_dest, "0");
+	strcpy(o_service_id, "9999");
+	strcpy(o_msg, "0");
+	strcpy(o_feetype, "02");
+	strcpy(o_r_code, "9");
+
+
+	EXEC SQL WHENEVER SQLERROR DO sql_error("ORA SCAN_SEND_QUEUE : ");
+
+
+    pthread_mutex_lock(&mutex_db);
+
+  	EXEC SQL AT: db_name EXECUTE
+       	BEGIN  
+		scan_send_queue(:i_smc_id,
+						:i_sta_list,
+						:i_try_time,
+						:o_seq_no:len,
+						:o_block_total:len,
+						:o_block_no:len,
+						:o_src:len,
+						:o_dest:len,
+						:o_service_id:len,
+						:o_delivery:len,
+						:o_msglen:len,
+						:o_msg:len,
+						:o_ifencode:len,
+						:o_feetype:len,
+						:o_r_code:len);
+       	END;
+  	END-EXEC;   
+
+
+    pthread_mutex_unlock(&mutex_db);
+
+	*seq_no = o_seq_no;
+	*block_total = o_block_total;
+	*block_no = o_block_no;
+	*delivery = o_delivery;
+	*msglen = o_msglen;
+	*ifencode = o_ifencode;
+		
+	cutsp(o_src);
+	cutsp(o_dest);
+	cutsp(o_service_id);
+	cutsp(o_msg);
+	cutsp(o_r_code);
+	cutsp(o_feetype);
+
+	strcpy(src, o_src);
+	strcpy(dest, o_dest);
+	strcpy(service_id, o_service_id);
+	strcpy(msg, o_msg);
+	strcpy(r_code, o_r_code);
+
+	memcpy(feetype, o_feetype, 2);
+	feetype[2] = 0;
+
+	r_tn = (unsigned char)r_code[0]-48;
+
+	return r_tn;
+}
+
+	/* MT返回MscMsgId号记录*/
+
+
+int sms_update_send_queue_state(
+	int smc_id,
+	int seq_no,
+	int block_no,
+	char *smcmsg_id,
+	int	status,
+	int return_code,
+	char *r_code)
+{
+	short	len;
+	int		r_tn;
+	int		i_smc_id;
+	int		i_seq_no;
+	int		i_block_no;
+	char	i_smcmsg_id[21];
+	int		i_status;
+	int		i_return_code;
+	char	o_r_code[10];
+
+	r_tn = 9;
+	i_smc_id = smc_id;
+	i_seq_no = seq_no;
+	i_block_no = block_no;
+	strcpy(i_smcmsg_id, smcmsg_id);
+	i_status = status;
+	i_return_code = return_code;
+	
+	strcpy(o_r_code, "9");
+
+	EXEC SQL WHENEVER SQLERROR DO sql_error("ORA UPDATE_SEND_QUEUE_STATE : ");
+
+    pthread_mutex_lock(&mutex_db);
+	
+  	EXEC SQL AT: db_name EXECUTE
+       	BEGIN  
+			update_send_queue_state(:i_smc_id,
+   									:i_seq_no,
+									:i_block_no,
+									:i_smcmsg_id,
+									:i_status,
+									:i_return_code,
+									:o_r_code:len);
+       	END;
+  	END-EXEC;   
+	
+    pthread_mutex_unlock(&mutex_db);
+
+	cutsp(o_r_code);
+
+	strcpy(r_code, o_r_code);
+	
+	r_tn = (unsigned char)r_code[0]-48;
+
+	return r_tn;
+}
+	/* MO原始记录*/
+
+int sms_save_smc_original_msg(
+	int smc_id,
+	int msg_type,
+	char *src,
+	char *dest,
+	int delivery,
+	int msglen,
+	char *msg,
+	char *content,
+	char *seq_no,
+	char *r_code)
+{
+	short	len;
+	int		r_tn;
+	int		i_smc_id;
+	int		i_msg_type;
+	char	i_src[15];
+	char	i_dest[15];
+	int		i_delivery;
+	int		i_msglen;
+	char	i_msg[512];
+	char 	i_content[512];
+	char	o_seq_no[21];
+	char	o_r_code[10];
+	
+	r_tn = 9;
+	i_smc_id = smc_id;
+	i_msg_type = msg_type;
+	strcpy(i_src, src);
+	strcpy(i_dest, dest);
+	i_delivery = delivery;
+	i_msglen = msglen;
+	strcpy(i_msg, msg);
+	strcpy(i_content, content);
+	strcpy(o_seq_no, "0");
+	strcpy(o_r_code, "9");
+	
+	EXEC SQL WHENEVER SQLERROR DO sql_error("ORA SAVE_SMC_ORIGINAL_MSG:");
+
+    pthread_mutex_lock(&mutex_db);
+
+  	EXEC SQL AT: db_name EXECUTE
+       	BEGIN  
+			save_smc_original_msg(:i_smc_id,
+								  :i_msg_type,
+								  :i_src,
+								  :i_dest,
+								  :i_delivery,
+								  :i_msglen,
+								  :i_msg,
+								  :i_content,
+								  :o_seq_no:len,
+				  				  :o_r_code:len);	
+       	END;
+  	END-EXEC;   
+	
+    pthread_mutex_unlock(&mutex_db);
+
+	cutsp(o_seq_no);
+	cutsp(o_r_code);
+	strcpy(seq_no, o_seq_no);
+	strcpy(r_code, o_r_code);
+	
+	r_tn = (unsigned char)r_code[0]-48;
+
+	return r_tn;
+}
+
+
+	/*状态报告*/
+
+int sms_save_deliver_msg(
+	char *seq_no,
+	int smc_id,
+	int msg_type,
+	char *smcmsg_id,
+	char *src,
+	char *dest,
+	int delivery,
+	int msglen,
+	char *msg,
+	int	ifencode,
+	char *msg_state,
+	char *r_code)
+{
+	short	len;
+	int		r_tn;
+	char	i_seq_no[21];
+	int		i_smc_id;
+	int		i_msg_type;
+	char	i_smcmsg_id[21];
+	char	i_src[15];
+	char	i_dest[15];
+	int		i_delivery;
+	int		i_msglen;
+	char	i_msg[512];
+	int		i_ifencode;
+	char	i_msg_state[20];
+	char	o_r_code[10];
+	
+	r_tn = 9;
+	strcpy(i_seq_no, seq_no);
+	i_smc_id = smc_id;
+	i_msg_type = msg_type;
+	strcpy(i_smcmsg_id, smcmsg_id);
+	strcpy(i_src, src);
+	strcpy(i_dest, dest);
+	i_delivery = delivery;
+	i_msglen = msglen;
+	strcpy(i_msg, msg);
+	i_ifencode = ifencode;
+	strcpy(i_msg_state, msg_state);
+	strcpy(o_r_code, "9");
+	
+	EXEC SQL WHENEVER SQLERROR DO sql_error("ORA SAVE_DELIVER_MSG : ");
+
+    pthread_mutex_lock(&mutex_db);
+
+  	EXEC SQL AT: db_name EXECUTE
+       	BEGIN  
+			save_deliver_msg(:i_seq_no,
+							 :i_smc_id,
+							 :i_msg_type,
+							 :i_smcmsg_id,
+							 :i_src,
+							 :i_dest,
+							 :i_delivery,
+							 :i_msglen,
+							 :i_msg,
+							 :i_ifencode,
+							 :i_msg_state,
+							 :o_r_code:len);
+       	END;
+  	END-EXEC;   
+
+    pthread_mutex_unlock(&mutex_db);
+
+	cutsp(o_r_code);
+	strcpy(r_code, o_r_code);
+
+	r_tn = (unsigned char)r_code[0]-48;
+
+	return r_tn;
+
+}
+
+	/* MO非状态报告*/
+
+int sms_save_mo_msg(
+	char *seq_no,
+	int	smc_id,
+	int msg_type,
+	char *src,
+	char *dest,
+	int delivery,
+	int msglen,
+	char *msg,
+	int	ifencode,
+	char *r_code)
+{
+	short	len;
+	int		r_tn;
+	char	i_seq_no[21];
+	int		i_smc_id;
+	int		i_msg_type;
+	char	i_src[15];
+	char	i_dest[15];
+	int		i_delivery;
+	int		i_msglen;
+	char	i_msg[512];
+	int		i_ifencode;
+	char	o_r_code[10];
+
+	r_tn = 9;
+	strcpy(i_seq_no, seq_no);
+	i_smc_id = smc_id;
+	i_msg_type = msg_type;
+	strcpy(i_src, src);
+	strcpy(i_dest, dest);
+	i_delivery = delivery;
+	i_msglen = msglen;
+	strcpy(i_msg, msg);
+	i_ifencode = ifencode;
+
+	strcpy(o_r_code, "9");
+	
+	EXEC SQL WHENEVER SQLERROR DO sql_error("ORA SAVE_MO_MSG : ");
+
+    pthread_mutex_lock(&mutex_db);
+
+  	EXEC SQL AT: db_name EXECUTE
+       	BEGIN  
+			save_mo_msg(:i_seq_no,
+						:i_smc_id,
+						:i_msg_type,
+						:i_src,
+						:i_dest,
+						:i_delivery,
+						:i_msglen,
+						:i_msg,
+						:i_ifencode,
+						:o_r_code:len);
+       	END;
+  	END-EXEC;   
+
+    pthread_mutex_unlock(&mutex_db);
+
+	cutsp(o_r_code);
+ 	strcpy(r_code, o_r_code);
+
+	r_tn = (unsigned char)r_code[0]-48;
+
+	return r_tn;
+}
+
+/* End */
+

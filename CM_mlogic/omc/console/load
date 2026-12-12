@@ -1,0 +1,4 @@
+#!/bin/sh
+/home/devp/smmid/console/tui -n<<!
+load $1 
+exit

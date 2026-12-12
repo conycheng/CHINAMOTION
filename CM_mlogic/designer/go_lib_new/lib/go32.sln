@@ -1,0 +1,39 @@
+Microsoft Visual Studio Solution File, Format Version 7.00
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Go32", "Go32.vcproj", "{EB0C8EBC-FB08-442B-94E2-844339448DBA}"
+EndProject
+Global
+	GlobalSection(SolutionConfiguration) = preSolution
+		ConfigName.0 = Debug MFC DLL
+		ConfigName.1 = Debug MFC DLL Unicode
+		ConfigName.2 = Debug static MFC
+		ConfigName.3 = Debug static MFC Unicode
+		ConfigName.4 = Release MFC DLL
+		ConfigName.5 = Release MFC DLL Unicode
+		ConfigName.6 = Release static MFC
+		ConfigName.7 = Release static MFC Unicode
+	EndGlobalSection
+	GlobalSection(ProjectDependencies) = postSolution
+	EndGlobalSection
+	GlobalSection(ProjectConfiguration) = postSolution
+		{EB0C8EBC-FB08-442B-94E2-844339448DBA}.Debug MFC DLL.ActiveCfg = Debug MFC DLL|Win32
+		{EB0C8EBC-FB08-442B-94E2-844339448DBA}.Debug MFC DLL.Build.0 = Debug MFC DLL|Win32
+		{EB0C8EBC-FB08-442B-94E2-844339448DBA}.Debug MFC DLL Unicode.ActiveCfg = Debug MFC DLL Unicode|Win32
+		{EB0C8EBC-FB08-442B-94E2-844339448DBA}.Debug MFC DLL Unicode.Build.0 = Debug MFC DLL Unicode|Win32
+		{EB0C8EBC-FB08-442B-94E2-844339448DBA}.Debug static MFC.ActiveCfg = Debug static MFC|Win32
+		{EB0C8EBC-FB08-442B-94E2-844339448DBA}.Debug static MFC.Build.0 = Debug static MFC|Win32
+		{EB0C8EBC-FB08-442B-94E2-844339448DBA}.Debug static MFC Unicode.ActiveCfg = Debug static MFC Unicode|Win32
+		{EB0C8EBC-FB08-442B-94E2-844339448DBA}.Debug static MFC Unicode.Build.0 = Debug static MFC Unicode|Win32
+		{EB0C8EBC-FB08-442B-94E2-844339448DBA}.Release MFC DLL.ActiveCfg = Release MFC DLL|Win32
+		{EB0C8EBC-FB08-442B-94E2-844339448DBA}.Release MFC DLL.Build.0 = Release MFC DLL|Win32
+		{EB0C8EBC-FB08-442B-94E2-844339448DBA}.Release MFC DLL Unicode.ActiveCfg = Release MFC DLL Unicode|Win32
+		{EB0C8EBC-FB08-442B-94E2-844339448DBA}.Release MFC DLL Unicode.Build.0 = Release MFC DLL Unicode|Win32
+		{EB0C8EBC-FB08-442B-94E2-844339448DBA}.Release static MFC.ActiveCfg = Release static MFC|Win32
+		{EB0C8EBC-FB08-442B-94E2-844339448DBA}.Release static MFC.Build.0 = Release static MFC|Win32
+		{EB0C8EBC-FB08-442B-94E2-844339448DBA}.Release static MFC Unicode.ActiveCfg = Release static MFC Unicode|Win32
+		{EB0C8EBC-FB08-442B-94E2-844339448DBA}.Release static MFC Unicode.Build.0 = Release static MFC Unicode|Win32
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+	EndGlobalSection
+	GlobalSection(ExtensibilityAddIns) = postSolution
+	EndGlobalSection
+EndGlobal

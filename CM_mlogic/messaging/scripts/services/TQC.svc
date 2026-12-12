@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="ISO8859-1" standalone="no"?> 
+<!-- CM_MLogic - China Motion middleware archive (1992-2004) -->
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!-- Archived source code. No open-source license is granted. -->
+<!-- See LICENSE and NOTICE for details. -->
+<!DOCTYPE smpxml SYSTEM "smpxml2.dtd">
+
+<smpxml>
+	<description>
+		<Introduction>TQC</Introduction>
+		<VSP_ID>cmims</VSP_ID>
+		<Service_Id>3</Service_Id>
+		<Fee_User_Type>0</Fee_User_Type>
+		<Fee_Type>05</Fee_Type>
+		<Fee_Code>8</Fee_Code>
+	</description>
+	
+	<smp name="TQC">	
+		<var name="ID" 	 type="STRING" value=""/>
+		<var name="content_ER" type="STRING" value="ÏµÍ³Ã¦£¬ÇëÉÔºóÔÙÊÔ£¡"/>
+		<recvmsg command="TQC" separator=" ">
+			<field name="cityCode" type="STRING"/>
+			<onError>
+				<log msg="½ÓÊÕ´íÎó£¬ÍË³ö"/>
+				<exit/>
+			</onError>			
+		</recvmsg>
+		<log msg="ÊÕµ½¶ÌÐÅ: @MSGCONTENT"/>
+		
+		<ds label="db" dbname="dbcmis" usr="editor" passwd="<REDACTED:DB_PASSWORD>">
+			<onError>
+				<log msg="²»ÄÜÁ¬½Óµ½Êý¾Ý¿âdbcmis"/>
+				<exit/>
+			</onError>
+			<onDBError>
+				<log msg="²»ÄÜÁ¬½Óµ½Êý¾Ý¿âdbcmis"/>
+				<exit/>
+			</onDBError>
+		</ds>			
+		
+		<log msg="Á¬½ÓÊý¾Ý¿âOK"/>
+		
+	    <sql use="db" execsql="SELECT seq_infoid.nextval @ID FROM DUAL">
+			<onError>
+				<log msg="getMaxID Error,ÏµÍ³´íÎó"/>
+				<exit/>
+			</onError>
+			<onDBError>
+				<log msg="getMaxID DBError,Êý¾Ý¿â´íÎó"/>
+				<exit/>
+			</onDBError>
+		</sql>
+		
+		<log msg="ID 	: @ID"/>
+		
+		<sql use="db" execsql="INSERT INTO M_MOINFO (INFO_ID,SERVICE_TYPE,CONTENT,SOURCE_NO,DEST_NO,DUE_FLAG,OPR_DATE) VALUES (@ID,@CMD,@MSGCONTENT,@ORGIMOBILE,@ORGIMOBILE,'N',SYSDATE)">
+			<onError>
+				<log msg="INSERTÊý¾ÝÊ§°Ü,ÏµÍ³´íÎó"/>
+				<exit/>
+			</onError>
+			<onDBError>
+				<log msg="INSERTÊý¾ÝÊ§°Ü,Êý¾Ý¿â´íÎó"/>
+				<exit/>
+			</onDBError>
+		</sql>		
+		
+		<log msg="²åÈë¼ÇÂ¼³É¹¦,byebye!"/>						
+	</smp>
+</smpxml>

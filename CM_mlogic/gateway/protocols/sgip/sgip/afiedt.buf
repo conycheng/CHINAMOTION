@@ -1,0 +1,2 @@
+select cdrtype,vfreport,result from muse_smgbillcdr order by createtime
+/

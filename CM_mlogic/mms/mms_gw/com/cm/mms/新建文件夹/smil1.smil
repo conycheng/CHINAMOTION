@@ -1,0 +1,14 @@
+<smil xmlns="http://www.w3.org/2000/SMIL20/CR/Language">
+ <head>
+  <layout>
+   <root-layout height="208" width="176" />
+   <region id="Image" top="0" left="0" height="50" width="100" fit="hidden"/>
+   <region id="Text" top="50" left="0" height="50" width="100" fit="hidden"/>
+  </layout>
+ </head>
+ <body>
+ <par dur="5s">
+<img src="fttfani.gif" region="Image" />
+</par>
+</body>
+</smil>

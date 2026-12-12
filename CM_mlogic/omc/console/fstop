@@ -1,0 +1,4 @@
+#!/bin/sh
+tui -n<<!
+edel $1 
+exit

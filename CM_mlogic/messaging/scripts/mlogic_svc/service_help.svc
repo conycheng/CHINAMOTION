@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="ISO8859-1" standalone="no"?> 
+<!-- CM_MLogic - China Motion middleware archive (1992-2004) -->
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!-- Archived source code. No open-source license is granted. -->
+<!-- See LICENSE and NOTICE for details. -->
+<!DOCTYPE smpxml SYSTEM "smpxml.dtd">
+
+<smpxml>
+	<description>
+		<Introduction>ÒÆ¶¯ÃÎÍøÍ³Ò»°ïÖú·þÎñ</Introduction>
+		<VSP_ID>cmims</VSP_ID>
+		<Service_Id>mmsq</Service_Id>
+		<Fee_User_Type>0</Fee_User_Type>
+		<Fee_Type>01</Fee_Type>
+		<Fee_Code>0</Fee_Code>
+	</description>
+	<smp name="service_help">
+	   <var name="content" type="STRING" value="ÈóÑ¸¹«Ë¾Ìá¹©µÄ·þÎñÖ÷ÒªÓÐ£ºÈóÑ¸²¨²¨Q£¬ÏêÇéÇëÖÂµç¿Í·þÈÈÏß95803322×ÉÑ¯¡£"/>
+	   <recvmsg>
+	       <command name="9999" separator=""/>
+	       <onError>
+	          <log msg="receive user input error"/>
+	          <sleep period="1000000"/>
+	          <exit/>
+	       </onError>
+	   </recvmsg>
+	   <assign name="@SERVICE_ID" value="mmsq"/>          
+	   <assign name="@DATA_TYPE" 	value="0"/>
+	   <assign name="@DATA_ENCODE" value="2"/>
+	   <assign name="@SERVICE_NUM" value="09580123"/>
+	   
+	   <sendmsg sendto="@ORGIMOBILE" content="@content" decode="FALSE">
+	       <onError>
+	          <log msg="send msg:@ORGIMOBILE error"/>
+	          <sleep period="1000000"/>
+	          <exit/>
+	       </onError>
+	   </sendmsg>
+	</smp>
+
+</smpxml>	

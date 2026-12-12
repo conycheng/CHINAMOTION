@@ -1,0 +1,2 @@
+gcc -Wall -fPIC -o smsqq.o -c smsqq.c
+gcc -shared -o libsmsqq.so smsqq.o

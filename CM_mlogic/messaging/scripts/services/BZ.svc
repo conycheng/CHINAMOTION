@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="ISO8859-1" standalone="no"?>
+<!-- CM_MLogic - China Motion middleware archive (1992-2004) -->
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!-- Archived source code. No open-source license is granted. -->
+<!-- See LICENSE and NOTICE for details. -->
+<!DOCTYPE smpxml SYSTEM "smpxml.dtd">
+<smpxml>
+	<description>
+		<Introduction>ÁªÍ¨°ïÖú·þÎñ</Introduction>
+		<VSP_ID>cmims</VSP_ID>
+		<Service_Id>95802</Service_Id>
+		<Fee_User_Type>3</Fee_User_Type>
+		<Fee_Type>01</Fee_Type>
+		<Fee_Code>10</Fee_Code>
+	</description>
+
+	<smp name="SmpName0">
+		<var value="" type="STRING" name="@respcode"/>
+		<var value="" type="STRING" name="@menu1"/>
+		<var value="" type="STRING" name="@menu2"/>
+
+		<assign value="0" name="@DATA_TYPE"/>
+		<assign value="2" name="@DATA_ENCODE"/>
+		<assign value="0" name="@FEE_CODE"/>
+		<assign value="02" name="@FEE_TYPE"/>
+		<assign value="YX" name="@SERVICE_ID"/>
+		<assign value="0" name="@FEE_USER_TYPE"/>
+		<assign value="0" name="@MOT_FLAG"  />
+
+		<recvmsg command="BZ"/>
+
+	   <ds label="cmis" dbname="dbcmis" usr="editor" passwd="<REDACTED:DB_PASSWORD>">
+	       <onError>
+	          <log msg="error occured when connect to database"/>
+       	          <sleep period="1000000"/>
+	          <exit/>
+               </onError>
+	       <onDBError>
+	          <log msg="Can't connect to database dbcmis"/>
+	          <sleep period="1000000"/>
+	          <exit/>
+	       </onDBError>
+	   </ds>
+
+	   <procedure label="sp1" use="cmis" name="sp_get_help_info">
+	      <parameter direct="INPUT" value="@CMD"/>
+	      <parameter direct="INPUT" value="@SERVICE_NUM"/>
+
+	      <parameter direct="OUTPUT" value="@menu1"/>
+	      <parameter direct="OUTPUT" value="@menu2"/>
+	      <parameter direct="OUTPUT" value="@SERVICE_ID"/>
+	      <parameter direct="OUTPUT" value="@FEE_TYPE"/>
+	      <parameter direct="OUTPUT" value="@FEE_CODE"/>
+	      <parameter direct="OUTPUT" value="@MOT_FLAG"/>
+	      <parameter direct="OUTPUT" value="@FEE_USER_TYPE"/>
+	      <parameter direct="OUTPUT" value="@REGISTERED_DELIVERY"/>
+	      <parameter direct="OUTPUT" value="@respcode"/>
+
+              <onError>
+		              <log msg="onError: PROC´íÎó,ÍË³ö"/>
+                  <sleep period="1000000"/>
+	                <exit/>
+              </onError>
+              <onDBError>
+		             <log msg="onDBError: PROC´íÎó,ÍË³ö"/>
+		             <log msg="out menu is: @menu "/>
+		             <log msg="out code is: @respcode "/>
+
+                  <sleep period="1000000"/>
+	          <exit/>
+              </onDBError>
+     </procedure>
+     <log msg="out menu: @menu1"/>
+     <log msg="out respcode: @respcode"/>
+     <log msg="mot_flag: @MOT_FLAG"/>
+     <log msg="service_type: @SERVICE_ID"/>
+     <log msg="fee_type: @FEE_TYPE"/>
+     <log msg="fee_code: @FEE_CODE"/>
+
+     <if condition="@respcode!='0'">
+           <onTrue>
+               <log  msg="Excute sp return Error"/>
+               <sleep period="1000000"/>
+	             <exit/>
+           </onTrue>
+           <onFalse>
+               <if condition="@menu1=='*'">
+                   <onTrue>
+                      <log msg="menu1 is null"/>
+                   </onTrue>
+                   <onFalse>
+                       <log msg="menu1 is not null"/>
+ 	                     <sendmsg sendto="@ORGIMOBILE" content="@menu1" decode="FALSE">
+	                          <onError>
+	                                 <log msg="send msg:@ORGIMOBILE error"/>
+	                                 <sleep period="1000000"/>
+	                                 <exit/>
+	                          </onError>
+	                     </sendmsg>
+                   </onFalse>
+               </if>
+               <if condition="@menu2=='*'">
+                   <onTrue>
+                      <log msg="menu2 is null"/>
+                   </onTrue>
+                   <onFalse>
+                      <log msg="menu2 is not null"/>
+ 	                    <sendmsg sendto="@ORGIMOBILE" content="@menu2" decode="FALSE">
+	                         <onError>
+	                           <log msg="send msg:@ORGIMOBILE error"/>
+	                           <sleep period="1000000"/>
+	                           <exit/>
+	                         </onError>
+	                    </sendmsg>
+                   </onFalse>
+               </if>
+          </onFalse>
+     </if>
+	</smp>
+
+</smpxml>

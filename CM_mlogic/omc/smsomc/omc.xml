@@ -1,0 +1,40 @@
+<!-- CM_MLogic - China Motion middleware archive (1992-2004) -->
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!-- Archived source code. No open-source license is granted. -->
+<!-- See LICENSE and NOTICE for details. -->
+<omc>	
+	<oServer Host = 192.168.111.50 Port = 6606 />
+	<aServer Host = 127.0.0.1 Port = 6607 />
+
+	<coAuth value = "password" />
+	<!-- 
+		const char omcid_sz = 0;//表示深圳OMC，
+		const char omcid_sh = 1;//表示上海OMC，
+		const char omcid_bj = 2;//表示北京OMC，
+		const char omcid_gz = 3;//表示广州OMC。
+	-->
+	<Site value = "0" />
+	<SysCode value = 50001 />
+	<EventCode value = 2 />
+	<!-- 事件代码字典表 -->
+	<evt name="smmid" value = "1" />
+	<evt name="smlink" value = "2" />
+	<evt name="proxy" value = "1" />
+	<evt name="gw" value = "2" />
+
+	<Comm TryTimes = 3 MaxLive = 30 />
+	
+	
+	<HeartBeat Interval = 30 Need = "NY" />
+
+	<!-- OMC Log Path -->
+	<omclog path = "/home/devp/omclog" begin=0 end = 100/>
+	
+	<log back = "back" handled = "handled" error="error" />
+	<!--	mode = 0 : screen
+		mode = 1 : file
+		mode = 2 : both
+		mode = 999:不写日志 
+		-->
+	<logmode value = 2 />
+</omc>

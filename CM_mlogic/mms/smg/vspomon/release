@@ -1,0 +1,14 @@
+test.cpp:	rt = dao->saveMessage(sequence,
+test.cpp:	rt = dao->addMessageSubmit(sequence,
+test.cpp:	rt = dao->fetchMessageSubmit(timeoutStatus,
+test.cpp:        rt = dao->fetchMessageDeliver(timeoutStatus,
+test.cpp:        rt = dao->fetchMessageSession(timeoutStatus,
+test.cpp:        rt = dao->updateMessageSubmit(sequence,
+test.cpp:        rt = dao->cleanQueueSubmit(Statuses, RecordCount);
+test2.cpp:	rt = dao->saveMessage(sequence,
+test2.cpp:	rt = dao->addMessageSubmit(sequence,
+test2.cpp:	rt = dao->fetchMessageSubmit(timeoutStatus,
+test2.cpp:        rt = dao->fetchMessageDeliver(timeoutStatus,
+test2.cpp:        rt = dao->fetchMessageSession(timeoutStatus,
+test2.cpp:        rt = dao->updateMessageSubmit(sequence,
+test2.cpp:        rt = dao->cleanQueueSubmit(Statuses, RecordCount);

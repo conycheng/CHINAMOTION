@@ -1,0 +1,12 @@
+#
+# Last updated: 2002/6/18
+#
+#  Directory for database access code.
+#
+#  Now for Oracle Pro*C
+#
+
+Modification History:
+
+1. 2003/05/22
+   在应答、收条消息中增加返回VSP序列号属性

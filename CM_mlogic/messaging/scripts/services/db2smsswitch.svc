@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="ISO8859-1" standalone="no"?> 
+<!-- CM_MLogic - China Motion middleware archive (1992-2004) -->
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!-- Archived source code. No open-source license is granted. -->
+<!-- See LICENSE and NOTICE for details. -->
+<!DOCTYPE smpxml SYSTEM "smpxml.dtd">
+
+<smpxml>
+	<description>
+		<Introduction>´ÓÊý¾Ý¿âÖÐÑ¡È¡¼ÇÂ¼·¢ËÍ£¬¸£½¨ÖÐ¼ä¼þÏÂÐÐ</Introduction>
+		<VSP_ID>cmims</VSP_ID>
+		<Service_Id>3</Service_Id>
+		<Fee_User_Type>0</Fee_User_Type>
+		<Fee_Type>05</Fee_Type>
+		<Fee_Code>8</Fee_Code>
+	</description>
+	<smp name="DB2MT">
+		<var name="sid" 		type="STRING" value=""/>
+		<var name="sourceno"    type="STRING" value=""/>		
+		<var name="targetno" 	type="STRING" value=""/>
+		<var name="feeno"       type="STRING" value=""/>
+		<var name="sendcontent" type="STRING" value=""/>
+		<var name="servicetype" type="STRING" value=""/>
+		<var name="feetype" 	type="STRING" value=""/>
+		<var name="feevalue" 	type="STRING" value=""/>
+		<var name="empty" 		type="STRING" value=""/>
+		<var name="null"		type="STRING" value="NULL"/>
+		<var name="v_respcode" 	type="STRING"  value=""/>		
+		<var name="v_feetype" 	type="STRING"  value=""/>
+		<var name="v_feecode"  	type="STRING"   value=""/>
+		<var name="v_feemobile" type="STRING"   value=""/>
+
+		<var name="moflag" 		type="INT" value=""/>
+		<var name="feeusertype" type="INT" value=""/>
+		<var name="encodetype" 	type="INT" value=""/>		
+		<var name="v_usertype" 	type="INT"  value=""/>
+		<var name="v_moflag"   	type="INT"  value=""/>
+		
+		<var name="busy_prompt" type="STRING" value="ÏµÍ³Ã¦£¬ÇëÉÔºóÔÙÊÔ"/>
+		
+		<ds label="db" dbname="dbcmis" usr="editor" passwd="<REDACTED:DB_PASSWORD>">
+			<onDBError>
+				<log msg="DBError : ²»ÄÜÁ¬½Óµ½Êý¾Ý¿âdbcmis"/>
+				<exit/>
+			</onDBError>
+			<onError>
+				<log msg="Error : ²»ÄÜÁ¬½Óµ½Êý¾Ý¿âdbcmis"/>
+				<exit/>
+			</onError>
+		</ds>		                
+		
+		<sql label="selSendOne" use="db" execsql="SELECT SID @sid,SOURCENO @sourceno,TARGETNO @targetno,FEENO @feeno,SENDCONTENT @sendcontent,SERVICETYPE @servicetype,ENCODETYPE @encodetype,FEETYPE @feetype,FEEVALUE @feevalue,MOFLAG @moflag,FEE_USER_TYPE @feeusertype FROM P_SMSSWITCH WHERE SENDFLAG='0'">
+			<onDBError>
+				<log msg="onDBError: Ñ¡È¡·¢ËÍÊý¾ÝÊ§°Ü£¬ÍË³ö"/>
+				<sleep period="1000000"/>
+				<exit/>
+			</onDBError>
+			<onError>
+				<log msg="onError: Ñ¡È¡·¢ËÍÊý¾ÝÊ§°Ü£¬ÍË³ö"/>
+				<sleep period="1000000"/>
+				<exit/>
+			</onError>
+			<onNOData>
+				<sleep period="1000000"/>
+				<goto label="selSendOne"/>
+			</onNOData>
+		</sql>
+		
+		<if condition="@sourceno==@empty">
+			<onTrue>
+				<assign name="@SERVICE_NUM" value="09580"/>
+			</onTrue>
+			<onFalse>
+				<if condition="@sourceno==@null">
+					<onTrue>
+						<assign name="@SERVICE_NUM" value="09580"/>
+					</onTrue>
+					<onFalse>
+						<assign name="@SERVICE_NUM" value="@sourceno"/>
+					</onFalse>			
+				</if>
+			</onFalse>			
+		</if>
+		
+		<log msg="sourceNO : @SERVICE_NUM"/>
+
+		<assign name="@DATA_TYPE" 	value="0"/>
+		<assign name="@DATA_ENCODE" value="2"/>
+		<assign name="@SERVICE_ID" 	value="@servicetype"/>
+		<assign name="@FEE_TYPE" 	value="@feetype"/>
+		<assign name="@FEE_CODE" 	value="@feevalue"/>
+		<assign name="@MOT_FLAG"	value="@moflag"/>				
+		<assign name="@FEE_USER_TYPE" value="@feeusertype"/>
+		<assign name="@FEE_MOBILE" value="@feeno"/>	
+		
+		<if label="parm1" condition="@SERVICE_ID == 'TQ'">
+			<onTrue>
+				<procedure label="sp1" use="db" name="sp_ltmsg_parm">
+					<param type="INPUT" value="@targetno"/>
+					<param type="OUTPUT" value="@v_usertype"/>
+					<param type="OUTPUT" value="@v_feetype"/>
+					<param type="OUTPUT" value="@v_feecode"/>
+					<param type="OUTPUT" value="@v_feemobile"/>
+					<param type="OUTPUT" value="@v_moflag"/>
+					<param type="OUTPUT" value="@v_respcode"/>
+					
+					<onDBError>
+						<log msg="onDBError: PROC´íÎó,ÍË³ö"/>
+						<log msg="out code is: @v_respcode "/>
+						<sleep period="1000000"/>
+						<exit/>
+					</onDBError>
+					<onError>
+						<log msg="onError: PROC´íÎó,ÍË³ö"/>
+						<sleep period="1000000"/>
+						<exit/>
+					</onError>
+				</procedure> 
+				
+				<if label="respcode1" condition = "@v_respcode == '0'">
+					<onTrue>
+						<assign name="@FEE_USER_TYPE" value="@v_usertype"/>
+						<assign name="@FEE_TYPE" value="@v_feetype"/>
+						<assign name="@FEE_CODE" value="@v_feecode"/>
+						<assign name="@MOT_FLAG" value="@v_moflag"/>
+						<assign name="@FEE_MOBILE" value="@v_feemobile"/>
+						
+						<log msg="fee_user_type is @FEE_USER_TYPE"/>
+						<log msg="fee_type is @FEE_TYPE"/>
+						<log msg="fee_code is @FEE_CODE"/>
+						<log msg="mot_flag is @MOT_FLAG"/>
+						<log msg="fee_mobile is @FEE_MOBILE"/>		
+					</onTrue>
+					<onFalse>
+						<log msg=" not reassign var..."/>
+					</onFalse>
+				</if>
+			</onTrue>
+			<onFalse>
+				<log msg="not lt msg"/>
+			</onFalse>
+		</if>
+
+		<sql use="db" execsql="UPDATE P_SWITCH SET SENDFLAG='1' WHERE SID=@sid">
+			<onDBError>
+				<log msg="onDBError: UPDATE±êÖ¾Î»Îª'1'´íÎó£¬ÖÂÃü´íÎó"/>
+				<sleep period="1000000"/>
+				<exit/>
+			</onDBError>
+			<onError>
+				<log msg="onError: UPDATE±êÖ¾Î»Îª'1'´íÎó£¬ÖÂÃü´íÎó"/>
+				<sleep period="1000000"/>
+				<exit/>
+			</onError>
+		</sql>
+		
+		<sendmsg sendto="@targetno" content="@sendcontent" decode="FALSE">
+			<onError>
+				<log msg="sendto : @targetno: @sendcontent : Error"/>
+				<sleep period="1000000"/>
+				<exit/>
+			</onError>
+		</sendmsg>
+
+		<log msg="sendto : @targetno with : @sendcontent ... OK"/>
+		<goto label="selSendOne"/>		
+	</smp>
+</smpxml>
+

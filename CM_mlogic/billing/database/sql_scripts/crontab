@@ -1,0 +1,1 @@
+0,5,10,15,20,25,30,35,40,45,50,55 * * * * /usr/users/oracle/process/msgtolog.sh 1>>/usr/users/oracle/process/msgtolog.log 2>&1

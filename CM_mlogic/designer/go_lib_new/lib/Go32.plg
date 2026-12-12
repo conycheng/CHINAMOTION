@@ -1,0 +1,159 @@
+<html>
+<body>
+<pre>
+<h1>Build Log</h1>
+<h3>
+--------------------Configuration: Go32 - Win32 Debug static MFC Unicode--------------------
+</h3>
+<h3>Command Lines</h3>
+Creating temporary file "e:\Temp\RSP597.tmp" with contents
+[
+/nologo /MTd /W3 /Gm /Gi /GX /ZI /Od /I "..\include" /D "WIN32" /D "_WINDOWS" /D "_UNICODE" /D "_DEBUG" /Fp"Go32sud/Go32.pch" /Yu"GoStdafx.H" /Fo"Go32sud/" /Fd"Go32sud" /FD /c 
+"F:\Application\GoSun\SCE\GO++New\source\Console.cpp"
+"F:\Application\GoSun\SCE\GO++New\source\Go3DRect.cpp"
+"F:\Application\GoSun\SCE\GO++New\source\GoAnchor.cpp"
+"F:\Application\GoSun\SCE\GO++New\source\GoApp.cpp"
+"F:\Application\GoSun\SCE\GO++New\source\GoArea.cpp"
+"F:\Application\GoSun\SCE\GO++New\source\GoBitmap.cpp"
+"F:\Application\GoSun\SCE\GO++New\source\GoBmCach.cpp"
+"F:\Application\GoSun\SCE\GO++New\source\GoCalout.cpp"
+"F:\Application\GoSun\SCE\GO++New\source\GoCdib.cpp"
+"F:\Application\GoSun\SCE\GO++New\source\GoContrl.cpp"
+"F:\Application\GoSun\SCE\GO++New\source\GoDoc.cpp"
+"F:\Application\GoSun\SCE\GO++New\source\GoDraw.cpp"
+"F:\Application\GoSun\SCE\GO++New\source\GoEdit.cpp"
+"F:\Application\GoSun\SCE\GO++New\source\GoEllips.cpp"
+"F:\Application\GoSun\SCE\GO++New\source\GoGridvw.cpp"
+"F:\Application\GoSun\SCE\GO++New\source\GoHandle.cpp"
+"F:\Application\GoSun\SCE\GO++New\source\GoIconvw.cpp"
+"F:\Application\GoSun\SCE\GO++New\source\GoItem.cpp"
+"F:\Application\GoSun\SCE\GO++New\source\GoLayout.cpp"
+"F:\Application\GoSun\SCE\GO++New\source\GoLink.cpp"
+"F:\Application\GoSun\SCE\GO++New\source\Golinklabel.cpp"
+"F:\Application\GoSun\SCE\GO++New\source\GoList.cpp"
+"F:\Application\GoSun\SCE\GO++New\source\GoMeta.cpp"
+"F:\Application\GoSun\SCE\GO++New\source\GoMFrame.cpp"
+"F:\Application\GoSun\SCE\GO++New\source\GoObject.cpp"
+"F:\Application\GoSun\SCE\GO++New\source\GoPalett.cpp"
+"F:\Application\GoSun\SCE\GO++New\source\GoPoly.cpp"
+"F:\Application\GoSun\SCE\GO++New\source\GoPort.cpp"
+"F:\Application\GoSun\SCE\GO++New\source\Goppline.cpp"
+"F:\Application\GoSun\SCE\GO++New\source\GoRdRect.cpp"
+"F:\Application\GoSun\SCE\GO++New\source\GoRect.cpp"
+"F:\Application\GoSun\SCE\GO++New\source\Goruler.cpp"
+"F:\Application\GoSun\SCE\GO++New\source\GoSelect.cpp"
+"F:\Application\GoSun\SCE\GO++New\source\GoStroke.cpp"
+"F:\Application\GoSun\SCE\GO++New\source\GoText.cpp"
+"F:\Application\GoSun\SCE\GO++New\source\GoView.cpp"
+]
+Creating command line "cl.exe @e:\Temp\RSP597.tmp" 
+Creating temporary file "e:\Temp\RSP598.tmp" with contents
+[
+/nologo /MTd /W3 /Gm /Gi /GX /ZI /Od /I "..\include" /D "WIN32" /D "_WINDOWS" /D "_UNICODE" /D "_DEBUG" /Fp"Go32sud/Go32.pch" /Yc"GoStdafx.H" /Fo"Go32sud/" /Fd"Go32sud" /FD /c 
+"F:\Application\GoSun\SCE\GO++New\source\GoStdafx.cpp"
+]
+Creating command line "cl.exe @e:\Temp\RSP598.tmp" 
+Creating temporary file "e:\Temp\RSP599.tmp" with contents
+[
+/nologo /out:".\go32sud.lib" 
+".\Go32sud\Console.obj"
+".\Go32sud\Go3DRect.obj"
+".\Go32sud\GoAnchor.obj"
+".\Go32sud\GoApp.obj"
+".\Go32sud\GoArea.obj"
+".\Go32sud\GoBitmap.obj"
+".\Go32sud\GoBmCach.obj"
+".\Go32sud\GoCalout.obj"
+".\Go32sud\GoCdib.obj"
+".\Go32sud\GoContrl.obj"
+".\Go32sud\GoDoc.obj"
+".\Go32sud\GoDraw.obj"
+".\Go32sud\GoEdit.obj"
+".\Go32sud\GoEllips.obj"
+".\Go32sud\GoGridvw.obj"
+".\Go32sud\GoHandle.obj"
+".\Go32sud\GoIconvw.obj"
+".\Go32sud\GoItem.obj"
+".\Go32sud\GoLayout.obj"
+".\Go32sud\GoLink.obj"
+".\Go32sud\Golinklabel.obj"
+".\Go32sud\GoList.obj"
+".\Go32sud\GoMeta.obj"
+".\Go32sud\GoMFrame.obj"
+".\Go32sud\GoObject.obj"
+".\Go32sud\GoPalett.obj"
+".\Go32sud\GoPoly.obj"
+".\Go32sud\GoPort.obj"
+".\Go32sud\Goppline.obj"
+".\Go32sud\GoRdRect.obj"
+".\Go32sud\GoRect.obj"
+".\Go32sud\Goruler.obj"
+".\Go32sud\GoSelect.obj"
+".\Go32sud\GoStdafx.obj"
+".\Go32sud\GoStroke.obj"
+".\Go32sud\GoText.obj"
+".\Go32sud\GoView.obj"
+]
+Creating command line "link.exe -lib @e:\Temp\RSP599.tmp"
+<h3>Output Window</h3>
+Compiling...
+GoStdafx.cpp
+Compiling...
+Console.cpp
+F:\Application\GoSun\SCE\GO++New\source\Console.cpp(55) : error C2664: 'CreateFileW' : cannot convert parameter 1 from 'char [8]' to 'const unsigned short *'
+        Types pointed to are unrelated; conversion requires reinterpret_cast, C-style cast or function-style cast
+F:\Application\GoSun\SCE\GO++New\source\Console.cpp(68) : error C2664: 'SetConsoleTitleW' : cannot convert parameter 1 from 'const char *' to 'const unsigned short *'
+        Types pointed to are unrelated; conversion requires reinterpret_cast, C-style cast or function-style cast
+F:\Application\GoSun\SCE\GO++New\source\Console.cpp(111) : error C2664: 'SetConsoleTitleW' : cannot convert parameter 1 from 'const char *' to 'const unsigned short *'
+        Types pointed to are unrelated; conversion requires reinterpret_cast, C-style cast or function-style cast
+F:\Application\GoSun\SCE\GO++New\source\Console.cpp(118) : error C2664: 'GetConsoleTitleW' : cannot convert parameter 1 from 'char [256]' to 'unsigned short *'
+        Types pointed to are unrelated; conversion requires reinterpret_cast, C-style cast or function-style cast
+F:\Application\GoSun\SCE\GO++New\source\Console.cpp(130) : error C2664: 'FindWindowW' : cannot convert parameter 1 from 'char [19]' to 'const unsigned short *'
+        Types pointed to are unrelated; conversion requires reinterpret_cast, C-style cast or function-style cast
+Go3DRect.cpp
+GoAnchor.cpp
+GoApp.cpp
+GoArea.cpp
+GoBitmap.cpp
+GoBmCach.cpp
+GoCalout.cpp
+GoCdib.cpp
+GoContrl.cpp
+GoDoc.cpp
+GoDraw.cpp
+GoEdit.cpp
+GoEllips.cpp
+GoGridvw.cpp
+GoHandle.cpp
+GoIconvw.cpp
+GoItem.cpp
+GoLayout.cpp
+GoLink.cpp
+Generating Code...
+Compiling...
+Golinklabel.cpp
+GoList.cpp
+GoMeta.cpp
+GoMFrame.cpp
+GoObject.cpp
+GoPalett.cpp
+GoPoly.cpp
+GoPort.cpp
+Goppline.cpp
+GoRdRect.cpp
+GoRect.cpp
+Goruler.cpp
+GoSelect.cpp
+GoStroke.cpp
+GoText.cpp
+GoView.cpp
+Generating Code...
+Error executing cl.exe.
+
+
+
+<h3>Results</h3>
+go32sud.lib - 5 error(s), 0 warning(s)
+</pre>
+</body>
+</html>

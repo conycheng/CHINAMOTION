@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="ISO8859-1" standalone="no"?>
+<!-- CM_MLogic - China Motion middleware archive (1992-2004) -->
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!-- Archived source code. No open-source license is granted. -->
+<!-- See LICENSE and NOTICE for details. -->
+<!DOCTYPE smpxml SYSTEM "smpxml.dtd">
+<smpxml>
+	<description>
+		<Introduction>1</Introduction>
+		<VSP_ID>1</VSP_ID>
+		<Service_Id>football</Service_Id>
+		<Fee_User_Type>0</Fee_User_Type>
+		<Fee_Type>02</Fee_Type>
+		<Fee_Code>10</Fee_Code>
+	</description>
+
+	<smp name="SmpName1">
+            <assign label="afdf" name="@SERVICE_NUM" value="89598"/>
+            <assign name="@DATA_TYPE"       value="0"/>
+            <assign name="@DATA_ENCODE"     value="2"/>
+
+	    <sendmsg label="SendMsg5892"  sendto="13301234567" content="Test ,²âÊÔ" decode="FALSE" >
+	        <onError>
+                    <log msg="Send message fail"/>
+	    	    <sleep label="Sleep5909"  period="3000000" />
+	            <exit label="End5469" />
+	        </onError>
+	    </sendmsg>
+	    <sleep label="Sleep5909"  period="2000000" />
+	    <goto label="SendMsg5892"/>
+	</smp>
+</smpxml>

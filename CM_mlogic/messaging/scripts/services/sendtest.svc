@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="ISO8859-1" standalone="no"?>
+<!-- CM_MLogic - China Motion middleware archive (1992-2004) -->
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!-- Archived source code. No open-source license is granted. -->
+<!-- See LICENSE and NOTICE for details. -->
+<!DOCTYPE smpxml SYSTEM "smpxml.dtd">
+
+<smpxml>
+	<description>
+		<Introduction>²»¼ä¶Ï·¢ËÍ²âÊÔ</Introduction>
+		<VSP_ID>cmims</VSP_ID>
+		<Service_Id>3</Service_Id>
+		<Fee_User_Type>0</Fee_User_Type>
+		<Fee_Type>05</Fee_Type>
+		<Fee_Code>8</Fee_Code>
+	</description>
+
+	<smp name="DB2SEND">
+
+
+		<assign name="@DATA_TYPE" 	value="0"/>
+		<assign name="@SERVICE_ID" 	value="YX"/>
+		<assign name="@FEE_TYPE" 	value="02"/>
+		<assign name="@FEE_CODE" 	value="20"/>
+		<assign name="@SERVICE_NUM" value="9580"/>
+		<assign name="@REGISTERED_DELIVERY" value="1"/>
+		<assign name="@DATA_ENCODE" value="2"/>
+
+
+
+
+				<sendmsg sendto="13803541781" content="½­Î÷¶Ë¿Ú²âÊÔ" decode="FALSE">
+					<onError>
+						<log msg="onError: ·¢ËÍ¶ÌÐÅÊ§°Ü£¬´¦ÀíÏÂÒ»¸ö¼ÇÂ¼"/>
+						<sleep period="1000000"/>
+						<exit/>
+					</onError>
+				</sendmsg>
+
+				<log msg="SEND TEXT OK..."/>
+						<sleep period="10000000"/>
+						<exit/>
+
+
+	</smp>
+</smpxml>

@@ -1,0 +1,119 @@
+<!-- CM_MLogic - China Motion middleware archive (1992-2004) -->
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!-- Archived source code. No open-source license is granted. -->
+<!-- See LICENSE and NOTICE for details. -->
+<!ELEMENT smpxml (description,smp+,smprelation?)>
+<!ELEMENT description (Introduction,VSP_ID,Service_Id,Fee_User_Type,Fee_Type,Fee_Code)>	
+<!ELEMENT Introduction (#PCDATA)>
+<!ELEMENT VSP_ID (#PCDATA)>
+<!ELEMENT Service_Id (#PCDATA)>
+<!ELEMENT Fee_User_Type (#PCDATA)>
+<!ELEMENT Fee_Type (#PCDATA)>
+<!ELEMENT Fee_Code (#PCDATA)>
+
+<!ELEMENT smp (if|var|ds|sql|procedure|assign|algorithm|sendmsg|recvmsg|file|log|exit|sleep|goto|dlllib|dllcall)*>
+<!ATTLIST smp name ID #REQUIRED>
+<!ATTLIST smp loop (TRUE|FALSE) #IMPLIED>
+
+<!ELEMENT var EMPTY>
+<!ATTLIST var label NMTOKEN #IMPLIED>
+<!ATTLIST var name CDATA #REQUIRED>
+<!ATTLIST var type (DATE|BOOL|STRING|INT|FLOAT) #REQUIRED>
+<!ATTLIST var value CDATA #REQUIRED>
+			
+<!ELEMENT if (onTrue?,onFalse?,onError?)>
+<!ATTLIST if label NMTOKEN #IMPLIED>
+<!ATTLIST if condition CDATA #REQUIRED>
+
+<!ELEMENT algorithm (onError?)>
+<!ATTLIST algorithm label NMTOKEN #IMPLIED>
+<!ATTLIST algorithm express CDATA #REQUIRED>
+
+<!ELEMENT file (onError?)>
+<!ATTLIST file label NMTOKEN #IMPLIED>
+<!ATTLIST file filename CDATA #REQUIRED>
+<!ATTLIST file to CDATA #REQUIRED>
+<!ATTLIST file encode (TRUE|FALSE) #REQUIRED>
+			
+<!ELEMENT ds (onError?,onDBError?)>
+<!ATTLIST ds label NMTOKEN #IMPLIED>
+<!ATTLIST ds dbname CDATA #REQUIRED>
+<!ATTLIST ds usr CDATA #REQUIRED>
+<!ATTLIST ds passwd CDATA #REQUIRED>
+
+<!ELEMENT sql (onError?,onDBError?,onNOData?)>
+<!ATTLIST sql label NMTOKEN #IMPLIED>
+<!ATTLIST sql use NMTOKEN #REQUIRED>
+<!ATTLIST sql execsql CDATA #REQUIRED>
+
+<!ELEMENT procedure (parameter*,onError?,onDBError?)>
+<!ATTLIST procedure label NMTOKEN #IMPLIED>
+<!ATTLIST procedure use NMTOKEN #REQUIRED>
+<!ATTLIST procedure name CDATA #REQUIRED>
+
+<!ELEMENT assign (onError?)>
+<!ATTLIST assign label NMTOKEN #IMPLIED>
+<!ATTLIST assign name CDATA #REQUIRED>
+<!ATTLIST assign value CDATA #REQUIRED>
+
+<!ELEMENT recvmsg (field*,onError?)>
+<!ATTLIST recvmsg label NMTOKEN #IMPLIED>
+<!ATTLIST recvmsg command CDATA #IMPLIED>
+<!ATTLIST recvmsg separator CDATA #IMPLIED>
+<!ATTLIST recvmsg sensibility (TRUE|FALSE) #IMPLIED>
+<!ATTLIST recvmsg relayip CDATA #REQUIRED>
+<!ATTLIST recvmsg relayport CDATA #REQUIRED>
+
+<!ELEMENT field EMPTY>
+<!ATTLIST field name CDATA #REQUIRED>
+<!ATTLIST field type (DATE|BOOL|STRING|INT|FLOAT) #REQUIRED>
+
+<!ELEMENT sendmsg (onError?)>
+<!ATTLIST sendmsg label NMTOKEN #IMPLIED>
+<!ATTLIST sendmsg sendto CDATA #REQUIRED>
+<!ATTLIST sendmsg content CDATA #REQUIRED>
+<!ATTLIST sendmsg decode (TRUE|FALSE) #REQUIRED>
+
+<!ELEMENT log EMPTY>
+<!ATTLIST log label NMTOKEN #IMPLIED>
+<!ATTLIST log msg CDATA #REQUIRED>
+
+<!ELEMENT goto EMPTY>
+<!ATTLIST goto label NMTOKEN #REQUIRED>
+
+<!ELEMENT sleep EMPTY>
+<!ATTLIST sleep label NMTOKEN #IMPLIED>
+<!ATTLIST sleep period CDATA #REQUIRED>
+
+<!ELEMENT dlllib (onError?)>
+<!ATTLIST dlllib label NMTOKEN #REQUIRED>
+<!ATTLIST dlllib library CDATA #REQUIRED>
+
+<!ELEMENT dllcall (parameter*,onRetry?,onError?)>
+<!ATTLIST dllcall label NMTOKEN #IMPLIED>
+<!ATTLIST dllcall use NMTOKEN #REQUIRED>
+<!ATTLIST dllcall function CDATA #REQUIRED>
+
+<!ELEMENT parameter EMPTY>
+<!ATTLIST parameter type (DATE|BOOL|STRING|INT|FLOAT) #IMPLIED>
+<!ATTLIST parameter direct (INPUT|OUTPUT|INPUTOUTPUT) #REQUIRED>
+<!ATTLIST parameter value CDATA #REQUIRED>
+
+<!ELEMENT exit EMPTY>
+<!ATTLIST exit label NMTOKEN #IMPLIED> 
+
+<!ELEMENT onTrue 	(if|var|ds|sql|procedure|assign|algorithm|sendmsg|recvmsg|file|log|exit|sleep|goto|dlllib|dllcall)*>
+<!ELEMENT onFalse 	(if|var|ds|sql|procedure|assign|algorithm|sendmsg|recvmsg|file|log|exit|sleep|goto|dlllib|dllcall)*>
+<!ELEMENT onError 	(if|var|ds|sql|procedure|assign|algorithm|sendmsg|recvmsg|file|log|exit|sleep|goto|dlllib|dllcall)*>
+<!ELEMENT onDBError (if|var|ds|sql|procedure|assign|algorithm|sendmsg|recvmsg|file|log|exit|sleep|goto|dlllib|dllcall)*>
+<!ELEMENT onNOData 	(if|var|ds|sql|procedure|assign|algorithm|sendmsg|recvmsg|file|log|exit|sleep|goto|dlllib|dllcall)*>
+<!ELEMENT onRetry	(if|var|ds|sql|procedure|assign|algorithm|sendmsg|recvmsg|file|log|exit|sleep|goto|dlllib|dllcall)*>
+
+<!ELEMENT smprelation (psmp*)>
+<!ELEMENT psmp (follow*)>
+<!ATTLIST psmp name IDREF #REQUIRED>
+<!ATTLIST psmp flag (START|END) #IMPLIED>
+
+<!ELEMENT follow EMPTY>
+<!ATTLIST follow name IDREF #REQUIRED>
+<!ATTLIST follow receivemsg CDATA #IMPLIED>

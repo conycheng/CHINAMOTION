@@ -1,0 +1,1677 @@
+/*
+ * Short Message Gateway System
+ *
+ * Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+ *
+ * Linux Lin
+ *
+ */
+
+/*
+ * $Id: db_access.pc,v 1.1.1.1 2003/10/16 08:04:52 chwzh Exp $
+ */
+
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <stdarg.h>
+#include <time.h>
+#include <sys/types.h>
+#include <sys/stat.h>
+#include <fcntl.h>
+#include <pthread.h>
+
+#include  <sqlca.h>
+#include  <sqlcpr.h>
+#include  "db_access.h"
+
+
+EXEC ORACLE OPTION (char_map=string);
+
+EXEC SQL BEGIN DECLARE SECTION;
+
+EXEC SQL END DECLARE SECTION;
+
+static char 	db_name[32];
+static int	debug_flag = 0;
+static char	errorlog[256];
+static char*	progname;
+
+static long      SQLCODE;
+
+/*
+ * struct to containt sql_context
+ */
+typedef struct ora_context {
+    sql_context*         ctx;
+    int                 state;
+} ORA_CONTEXT;
+
+static pthread_mutex_t mutex_db = PTHREAD_MUTEX_INITIALIZER;
+/*
+#define CTXNOS          2
+*/
+#define CTXNOS         3 
+
+static ORA_CONTEXT      oractx[CTXNOS];
+static sql_context      ctxses[CTXNOS];
+
+
+/************************************************************ 
+ * Forward function prototypes 
+ ************************************************************/
+static int do_log(char* fmt, va_list ap);
+static int err_log(char* msg, ...);
+static int write_log(char* filename, char* message);
+static ORA_CONTEXT* get_context(void);
+static int 
+logon(sql_context ctx, char* user, char* passwd, char* db_string);
+static void logoff(sql_context ctx);
+
+/* Handle errors. Exit on any error. */
+static void sql_error(char *ora_error) {
+    char	msg[512];
+    int		buf_len, msg_len;
+    char	log[1024];
+
+    EXEC SQL WHENEVER SQLERROR CONTINUE;
+
+    buf_len = sizeof(msg);
+    sqlglm(msg, &buf_len, &msg_len);
+    /* err_log("%s: %.*s", ora_error, msg_len, msg); */
+
+    sprintf(log,"ORACLE error detected: %.*s", msg_len, msg);
+    write_log(errorlog, log);
+
+    EXEC SQL ROLLBACK WORK RELEASE;
+    /* exit(2); */ /* 2--- oracle error */
+}
+
+int create_context(char* user, char* passwd, char* db_string) {
+    char        username[32];
+    char        password[32];
+    int 	i;
+
+    struct sqlca sqlca;
+    int		rt = 0;
+
+    strcpy(username, user);
+    strcpy(password, passwd);
+
+    EXEC SQL ENABLE THREADS;
+
+    /* EXEC SQL WHENEVER SQLERROR DO sql_error("Oracle Error"); */
+
+    for (i = 0; i < CTXNOS; i++) {
+        EXEC SQL CONTEXT ALLOCATE :ctxses[i];
+
+	if (sqlca.sqlcode != 0) {
+            sql_error("Oracle Error:");
+        }
+
+        if (sqlca.sqlcode > 0) {
+            return ORA_ECOM;
+        } else if (sqlca.sqlcode < 0) {
+            return ORA_EFATAL;
+        }
+
+        if ((rt = logon(ctxses[i], user, passwd, db_string)) != 0) {
+	    return rt;
+	}
+
+        oractx[i].ctx = ctxses[i];
+        oractx[i].state = 0;
+    }
+
+    return 0;
+}
+
+static ORA_CONTEXT* get_context() {
+    int i;
+    pthread_mutex_lock(&mutex_db);
+    for ( ; ; ) {
+        for (i = 0; i < CTXNOS; i++) {
+            if (oractx[i].state == 0) {
+                oractx[i].state = 1;
+                pthread_mutex_unlock(&mutex_db);
+                return &oractx[i];
+            }
+        }
+    }
+
+    pthread_mutex_unlock(&mutex_db);
+    return (ORA_CONTEXT*)NULL;
+}
+
+static int 
+logon(sql_context ctx, char* user, char* passwd, char* db_string) {
+
+    char        username[32];
+    char        password[32];
+
+    struct sqlca sqlca;
+
+    strcpy(username, user);
+    strcpy(password, passwd);
+
+    /* EXEC SQL WHENEVER SQLERROR DO sql_error("Oracle Error"); */
+    EXEC SQL CONTEXT USE :ctx;
+    EXEC SQL CONNECT :username IDENTIFIED BY :password
+            USING :db_string;
+
+    if (sqlca.sqlcode != 0) {
+	sql_error("Oracle Error:");
+    }
+
+    if (sqlca.sqlcode > 0) {
+        return ORA_ECOM;
+    } else if (sqlca.sqlcode < 0) {
+	return ORA_EFATAL;
+    }
+
+    return 0;
+}
+
+void destroy_context() {
+
+    int i;
+    for (i = 0; i < CTXNOS; i++) {
+        EXEC SQL WHENEVER SQLERROR DO sql_error("Oracle Error");
+        EXEC SQL CONTEXT FREE :ctxses[i];
+    }
+}
+
+static void logoff(sql_context ctx) {
+
+    EXEC SQL WHENEVER SQLERROR DO sql_error("Oracle Error");
+    EXEC SQL CONTEXT USE :ctx;
+    EXEC SQL COMMIT WORK RELEASE;
+
+}
+
+/* Connect to Oracle db, keep connection if success*/
+int  ora_connect(char* user,char* passwd, char* db_string) {
+    char	username[32];
+    char	password[32];
+
+    strncpy(db_name,db_string,sizeof(db_name));
+    strcpy(username, user);
+    strcpy(password, passwd);
+
+    /******* Can not be precompiled when using context ********
+    EXEC SQL WHENEVER SQLERROR DO sql_error("oracle error!");
+    EXEC SQL CONNECT :username IDENTIFIED BY :password  
+  	AT :db_name USING :db_string;
+    ***********************************************************
+    */
+
+    return 0;
+}
+
+/* disconnect_ora() function*/
+void ora_disconnect()
+{
+    /******* Can not be precompiled when using context ********
+    EXEC SQL AT :db_name  ROLLBACK WORK RELEASE;
+    ***********************************************************
+    */
+
+    return;
+}
+
+SP_RESULT* save_sp_init_msg(SP_INIT_MSG* msg, UInt* seqno, UInt* gwseqno) {
+    /* result code and text struct */
+    SP_RESULT* 	sp_result;
+    
+    /* stored procedure input parameters */
+    int		msgtype;
+/*cwz
+    long	vspseqno;
+*/
+    UInt	vspseqno;
+    char*	vspid;
+    char*	srcno;
+    char*	destno;
+    char*	service_id;
+    int		fee_user_type;
+    char*	fee_type;
+    char*	fee_code;
+    char*	fee_user_id;
+    int		data_type;
+    int		data_encode;
+    int		reg_delivery;
+    char*	msg_content;
+    int		body_length;
+    char*	msg_body;
+
+ 
+    /* stored procedure ouput parameters */
+    int	        rt_code=0;
+    UInt        rt_gwseqno=0;
+    UInt	rt_seqno=0;
+    char	rt_text[128]={0};	
+
+    short	out_ind;
+
+    /* Context variable */
+    ORA_CONTEXT* octx;
+    sql_context  ctx;
+
+    struct sqlca sqlca;
+
+    sp_result = (SP_RESULT*)malloc(sizeof(SP_RESULT));
+    if(sp_result == NULL){
+	fprintf(stderr, "save_init_msg: no memory!!\n");
+	exit(1);
+    }
+
+    /* get stored procedure parameters */
+    msgtype = msg->msgtype;
+    vspseqno = msg->vspseqno;
+    vspid = msg->vspid;
+    srcno = msg->srcno;
+    destno = msg->destno;
+    service_id = msg->service_id;
+    fee_user_type = msg->fee_user_type;
+    fee_type = msg->fee_type;
+    fee_code = msg->fee_code;
+    fee_user_id = msg->fee_user_id;
+    data_type = msg->data_type;
+    data_encode = msg->data_encode;
+    reg_delivery = msg->reg_delivery;
+    msg_content = msg->msg_content;
+    body_length = msg->body_length;
+    msg_body = msg->msg_body;
+    
+    octx = get_context();
+    ctx = octx->ctx;
+
+    /* EXEC SQL WHENEVER SQLERROR DO sql_error("oracle error!"); */
+
+    EXEC SQL CONTEXT USE :ctx;
+
+    EXEC SQL EXECUTE
+	BEGIN save_vsp_original_msg(
+		:msgtype,
+		:vspseqno,
+		:vspid,
+		:srcno,
+		:destno,
+		:service_id,
+		:fee_user_type,
+		:fee_type,
+		:fee_code,
+		:fee_user_id,
+		:data_type,
+		:data_encode,
+		:reg_delivery,
+		:msg_content,
+		:body_length,
+		:msg_body,
+		:rt_seqno:out_ind,
+		:rt_gwseqno:out_ind,
+		:rt_code:out_ind,
+		:rt_text:out_ind
+	    );
+	END;
+    END-EXEC;
+
+    /* release context */
+    octx->state = 0;
+
+    if (sqlca.sqlcode != 0) {
+        sql_error("Oracle Error");
+    }
+
+    strncpy(sp_result->text, rt_text, 128);
+
+    if (sqlca.sqlcode > 0) {
+        sp_result->code = ORA_ECOM;
+        return(sp_result);
+    } else if (sqlca.sqlcode < 0) {
+        sp_result->code = ORA_EFATAL;
+        return(sp_result);
+    }
+
+    /* return two sequences to caller */
+    *seqno = rt_seqno;
+    *gwseqno = rt_gwseqno;
+
+    sp_result->code = rt_code;
+
+    return(sp_result);
+}
+
+SP_RESULT* msg_submit(SP_SUBMIT_MSG* msg) {
+    SP_RESULT* sp_result = NULL;
+
+    /* stored procedure input parameters */
+    UInt	seqno;
+/*cwz
+    int		gwseqno;
+*/
+    UInt	gwseqno;
+    int		block_total;
+    int		blockno;
+    int		queue;
+    int		routeid;
+    int		msgtype;
+/*cwz
+    int		vspseqno;
+*/
+    UInt	vspseqno;
+    char*	vspid;
+    char*	srcno;
+    char*	destno;
+    char*	service_id;
+    char*	fee_type;
+    int		reg_delivery;
+    int		content_length;
+    char*	content;
+    int		ifencoded;
+    int		status;
+
+ 
+    /* stored procedure ouput parameters */
+    int		rt_code=0;
+    char	rt_text[128]={0};
+    short	out_ind;
+
+    /* Context variable */
+    ORA_CONTEXT* octx;
+    sql_context  ctx;
+
+    struct sqlca sqlca;
+
+    sp_result = (SP_RESULT*)malloc(sizeof(SP_RESULT));
+    if(sp_result == NULL){
+	fprintf(stderr, "msg_submit: no memory!!\n");
+	exit(1);
+    }
+
+    /* get stored procedure parameters */
+    seqno = msg->seqno;
+    gwseqno = msg->gwseqno;
+    block_total = msg->block_total;
+    blockno = msg->blockno;
+    queue = msg->queue;
+    routeid = msg->routeid;
+
+    msgtype = msg->msgtype;
+    vspseqno = msg->vspseqno;
+    vspid = msg->vspid;
+    srcno = msg->srcno;
+    destno = msg->destno;
+    service_id = msg->service_id;
+    fee_type = msg->fee_type;
+    reg_delivery = msg->reg_delivery;
+    content_length = msg->content_length;
+    content = msg->content;
+    ifencoded = msg->ifencoded;
+    status = msg->status;
+
+    octx = get_context();
+    ctx = octx->ctx;
+
+    /* EXEC SQL WHENEVER SQLERROR DO sql_error("oracle error!"); */
+
+    EXEC SQL CONTEXT USE :ctx;
+
+    EXEC SQL EXECUTE
+	BEGIN write_send_sequence (
+		:seqno,
+		:gwseqno,
+		:block_total,
+		:blockno,
+		:queue,
+		:routeid,
+		:msgtype,
+		:vspseqno,
+		:vspid,
+		:srcno,
+		:destno,
+		:service_id,
+		:fee_type,
+		:reg_delivery,
+		:content_length,
+		:content,
+		:ifencoded,
+		:status,
+		:rt_code:out_ind,
+		:rt_text:out_ind
+	   );
+	END;
+    END-EXEC;
+
+    /* Release context */
+    octx->state = 0;
+
+    if (sqlca.sqlcode != 0) {
+        sql_error("Oracle Error:");
+    }
+
+    strncpy(sp_result->text, rt_text, 128);
+
+    if (sqlca.sqlcode > 0) {
+        rt_code =  ORA_ECOM;
+    } else if (sqlca.sqlcode < 0) {
+        rt_code = ORA_EFATAL;
+    }
+
+    sp_result->code = rt_code;
+
+    return(sp_result);
+}
+
+SP_RESULT* move_submit_to_session(SP_SUBMIT_TO_SESSION* cond, int* reccount) {
+    SP_RESULT* sp_result = NULL;
+
+    /* stored procedure input parameters */
+    char*	move_condition;
+
+    /* stored procedure ouput parameters */
+    int		rt_code=0, rt_reccount=0;
+    char        rt_text[128]={0};
+
+    short	out_ind;
+
+    /* Context variable */
+    ORA_CONTEXT* octx;
+    sql_context  ctx;
+
+    /* Local sqlca struct */
+    struct sqlca sqlca;
+
+    sp_result = (SP_RESULT*)malloc(sizeof(SP_RESULT));
+    if(sp_result == NULL){
+        fprintf(stderr, "move_submit_to_session: no memory!!\n");
+        exit(1);
+    }
+
+    /* get stored procedure parameters */ 
+
+    move_condition = cond->movecondition;
+
+    octx = get_context();
+    ctx = octx->ctx;
+
+    /* EXEC SQL WHENEVER SQLERROR DO sql_error("oracle error!"); */
+
+    EXEC SQL CONTEXT USE :ctx;
+
+    EXEC SQL EXECUTE
+        BEGIN move_to_vsp_session(
+                :move_condition,
+                :rt_reccount:out_ind,
+		:rt_code:out_ind,
+		:rt_text:out_ind
+          );
+        END;
+    END-EXEC;
+
+    /* Release context */
+    octx->state = 0;
+
+    if (sqlca.sqlcode != 0) {
+        sql_error("Oracle Error:");
+    }
+
+    strncpy(sp_result->text, rt_text, 128);
+
+    if (sqlca.sqlcode > 0) {
+        sp_result->code = ORA_ECOM;
+        return(sp_result);
+    } else if (sqlca.sqlcode < 0) {
+        sp_result->code = ORA_EFATAL;
+        return(sp_result);
+    }
+
+    /* return process record count to caller */
+    *reccount = rt_reccount;
+
+    sp_result->code = rt_code;
+
+    return(sp_result);
+}
+
+SP_RESULT* read_submit_msg(SP_READ_SUBMIT_MSG* cond,
+                           SP_READ_SUBMIT_OUT* outmsg) { 
+
+    SP_RESULT* sp_result = NULL;
+
+    /* stored procedure input parameters */
+    char*	in_timeout_status;
+    int		in_time_interval;
+    char*	in_retry_status;
+    int		in_retry_times;
+    char*       in_fail_status;
+
+    /* stored procedure ouput parameters */
+    long        rt_msg_o_sn=0;
+    int         rt_queue_id=0, rt_route_id=0;
+    int         rt_status=0, rt_return_code=0;
+    int         rt_retry_times=0, rt_time_interval=0, rt_rtn_type=0;
+    char        rt_vsp_id[128]={0}, rt_src_no[128]={0};
+    char        rt_dst_no[128]={0}, rt_service_id[128]={0};
+    char        rt_fee_type[128]={0};
+    int         rt_code=0;
+    char        rt_text[128]={0};
+
+    short	out_ind;
+
+    /* Context variable */
+    ORA_CONTEXT* octx;
+    sql_context  ctx;
+
+    /* Local sqlca struct */
+    struct sqlca sqlca;
+
+    sp_result = (SP_RESULT*)malloc(sizeof(SP_RESULT));
+    if(sp_result == NULL){
+        fprintf(stderr, "read_submit_msg: no memory!!\n");
+        exit(1);
+    }
+
+    /* get stored procedure parameters */
+
+    in_timeout_status = cond->timeoutstatus;
+    in_time_interval  = cond->timeinterval;
+    in_retry_status   = cond->retrystatus;
+    in_retry_times    = cond->retrytimes;
+    in_fail_status    = cond->failstatus;
+
+    octx = get_context();
+    ctx = octx->ctx;
+
+    /* EXEC SQL WHENEVER SQLERROR DO sql_error("oracle error!"); */
+
+    EXEC SQL CONTEXT USE :ctx;
+
+    EXEC SQL EXECUTE
+        BEGIN get_one_vsp_submit(
+                :in_timeout_status,
+		:in_time_interval,
+		:in_retry_status,
+		:in_retry_times,
+		:in_fail_status,
+		:rt_msg_o_sn:out_ind,
+		:rt_queue_id:out_ind,
+		:rt_route_id:out_ind,
+		:rt_vsp_id:out_ind,
+		:rt_src_no:out_ind,
+		:rt_dst_no:out_ind,
+		:rt_service_id:out_ind,
+		:rt_status:out_ind,
+		:rt_return_code:out_ind,
+		:rt_retry_times:out_ind,
+		:rt_fee_type:out_ind,
+		:rt_time_interval:out_ind,
+		:rt_rtn_type:out_ind,
+		:rt_code:out_ind,
+		:rt_text:out_ind
+          );
+        END;
+    END-EXEC;
+
+    /* Release context */
+    octx->state = 0;
+
+    if (sqlca.sqlcode != 0) {
+        sql_error("Oracle Error:");
+    }
+
+    strncpy(sp_result->text, rt_text, 128);
+
+    if (sqlca.sqlcode > 0) {
+        sp_result->code = ORA_ECOM;
+	return(sp_result);
+    } else if (sqlca.sqlcode < 0) {
+        sp_result->code = ORA_EFATAL;
+	return(sp_result);
+    }
+
+    outmsg->msg_o_sn = rt_msg_o_sn;
+    outmsg->queue_id = rt_queue_id;
+    outmsg->route_id = rt_route_id;
+    strcpy(outmsg->vsp_id, rt_vsp_id);
+    strcpy(outmsg->src_no, rt_src_no);
+    strcpy(outmsg->dst_no, rt_dst_no);
+    outmsg->status   = rt_status;
+    outmsg->return_code = rt_return_code;
+    outmsg->retry_times = rt_retry_times;
+    strcpy(outmsg->service_id, rt_service_id);
+    strcpy(outmsg->fee_type, rt_fee_type);
+    outmsg->time_interval = rt_time_interval;
+    outmsg->rtn_type = rt_rtn_type;
+
+    sp_result->code = rt_code;
+
+    return(sp_result);
+}
+
+SP_RESULT* set_submit_msg(SP_SET_SUBMIT_MSG* msg) {
+    SP_RESULT* sp_result = NULL;
+
+    /* stored procedure input parameters */
+    long	msg_o_sn;
+    int		queue_id;
+    int		route_id;
+    int         status;
+    int		return_code;
+    int 	retry_times;
+
+    /* stored procedure ouput parameters */
+    int         rt_code=0;
+    char        rt_text[128]={0};
+
+    short	out_ind;
+
+    /* Context variable */
+    ORA_CONTEXT* octx;
+    sql_context  ctx;
+
+    /* Local sqlca struct */
+    struct sqlca sqlca;
+
+    sp_result = (SP_RESULT*)malloc(sizeof(SP_RESULT));
+    if(sp_result == NULL){
+        fprintf(stderr, "set_submit_msg: no memory!!\n");
+        exit(1);
+    }
+
+    /* get stored procedure parameters */
+
+    msg_o_sn = msg->msg_o_sn;
+    queue_id = msg->queue_id;
+    route_id = msg->route_id;
+    status   = msg->status;
+    return_code = msg->return_code;
+    retry_times = msg->retry_times;
+
+    octx = get_context();
+    ctx = octx->ctx;
+
+    /* EXEC SQL WHENEVER SQLERROR DO sql_error("oracle error!"); */
+
+    EXEC SQL CONTEXT USE :ctx;
+
+    EXEC SQL EXECUTE
+        BEGIN set_msg_submit_state(
+		:msg_o_sn,
+		:queue_id,
+		:route_id,
+		:status,
+		:return_code,
+		:retry_times,
+		:rt_code:out_ind,
+		:rt_text:out_ind
+          );
+        END;
+    END-EXEC;
+
+    /* Release context */
+    octx->state = 0;
+
+    if (sqlca.sqlcode != 0) {
+        sql_error("Oracle Error");
+    }
+
+    strncpy(sp_result->text, rt_text, 128);
+
+    if (sqlca.sqlcode > 0) {
+        sp_result->code = ORA_ECOM;
+        return(sp_result);
+    } else if (sqlca.sqlcode < 0) {
+        sp_result->code = ORA_EFATAL;
+        return(sp_result);
+    }
+
+    sp_result->code = rt_code;
+
+    return(sp_result);
+}
+
+SP_RESULT* read_deliver_msg(SP_READ_DELIVER_MSG* cond,
+			    SP_READ_DELIVER_OUT* outmsg) {
+
+    SP_RESULT* sp_result = NULL;
+
+    /* stored procedure input parameters */
+    char*	timeout_status;
+    int		time_interval;
+    char*	retry_status;
+    int		retry_times;
+    char*	dst_no;
+
+    /* stored procedure ouput parameters */
+    int         rt_code=0;
+    char        rt_text[128]={0};
+
+    UInt	rt_log_i_sn=0, rt_vsp_sn=0;
+    char	rt_dst_no[VALUELEN+1]={0};
+    char	rt_src_no[VALUELEN+1]={0};
+    int		rt_regdelivery=0, rt_msglength=0;
+    UInt        rt_gw_o_sn=0;
+    char        rt_msgcontent[MAXLEN+1]={0};
+    int         rt_ifencode=0, rt_retry_times=0, rt_rtn_type=0;
+
+    short	out_ind;
+
+    /* Context variable */
+    ORA_CONTEXT* octx;
+    sql_context  ctx;
+
+    /* Local sqlca struct */
+    struct sqlca sqlca;
+
+    sp_result = (SP_RESULT*)malloc(sizeof(SP_RESULT));
+    if(sp_result == NULL){
+        fprintf(stderr, "read_deliver_msg: no memory!!\n");
+        exit(1);
+    }
+
+    /* get stored procedure parameters */
+    timeout_status = cond->timeoutstatus;
+    time_interval  = cond->timeinterval;
+    retry_status   = cond->retrystatus;
+    retry_times    = cond->retrytimes;
+    dst_no         = cond->dstno;
+
+    octx = get_context();
+    ctx = octx->ctx;
+
+     EXEC SQL WHENEVER SQLERROR DO sql_error("oracle error!"); 
+
+    EXEC SQL CONTEXT USE :ctx;
+
+    EXEC SQL EXECUTE
+        BEGIN get_one_vsp_deliver(
+		:timeout_status,
+		:retry_status,
+		:time_interval,
+		:retry_times,
+		:dst_no,
+		:rt_dst_no:out_ind,
+		:rt_log_i_sn:out_ind,
+		:rt_src_no:out_ind,
+		:rt_regdelivery:out_ind,
+		:rt_gw_o_sn:out_ind,
+		:rt_msglength:out_ind,
+		:rt_msgcontent:out_ind,
+		:rt_ifencode:out_ind,
+		:rt_retry_times:out_ind,
+		:rt_vsp_sn:out_ind,
+		:rt_rtn_type:out_ind,
+		:rt_code:out_ind,
+		:rt_text:out_ind
+          );
+        END;
+    END-EXEC;
+
+    /* Release context */
+    octx->state = 0;
+
+    strncpy(sp_result->text, rt_text, 128);
+
+    if (sqlca.sqlcode > 0) {
+        sp_result->code = ORA_ECOM;
+        return(sp_result);
+    } else if (sqlca.sqlcode < 0) {
+        sp_result->code = ORA_EFATAL;
+        return(sp_result);
+    }
+
+    strcpy(outmsg->dstno, rt_dst_no);
+    outmsg->log_i_sn = rt_log_i_sn;
+    strcpy(outmsg->src_no, rt_src_no);
+    outmsg->regdelivery = rt_regdelivery;
+    outmsg->gw_o_sn = rt_gw_o_sn;
+    outmsg->msglength = rt_msglength;
+    strcpy(outmsg->msgcontent, rt_msgcontent);
+    outmsg->ifencode = rt_ifencode;
+    outmsg->retry_times = rt_retry_times;
+    outmsg->vsp_sn = rt_vsp_sn;
+    outmsg->rtn_type = rt_rtn_type;
+ 
+    sp_result->code = rt_code;
+
+    return(sp_result);
+}
+
+SP_RESULT* set_deliver_msg(SP_SET_DELIVER_MSG* msg) {
+    SP_RESULT* sp_result = NULL;
+
+    /* stored procedure input parameters */
+    UInt	log_i_sn;
+    int         status;
+    int		return_code;
+
+    /* stored procedure ouput parameters */
+    int         rt_code=0;
+    char        rt_text[128]={0};
+
+    short	out_ind;
+
+    /* Context variable */
+    ORA_CONTEXT* octx;
+    sql_context  ctx;
+
+    /* Local sqlca struct */
+    struct sqlca sqlca;
+
+    sp_result = (SP_RESULT*)malloc(sizeof(SP_RESULT));
+    if(sp_result == NULL){
+        fprintf(stderr, "set_deliver_msg: no memory!!\n");
+        exit(1);
+    }
+
+    /* get stored procedure parameters */
+
+    log_i_sn = msg->log_i_sn;
+    status   = msg->status;
+    return_code = msg->return_code;
+
+    octx = get_context();
+
+    ctx = octx->ctx;
+
+    /* EXEC SQL WHENEVER SQLERROR DO sql_error("oracle error!"); */
+
+    EXEC SQL CONTEXT USE :ctx;
+
+    EXEC SQL EXECUTE
+        BEGIN set_msg_deliver_state(
+		:log_i_sn,
+		:status,
+		:return_code,
+		:rt_code:out_ind,
+		:rt_text:out_ind
+          );
+        END;
+    END-EXEC;
+    /* Release context */
+    octx->state = 0;
+
+    if (sqlca.sqlcode != 0) {
+        sql_error("Oracle Error");
+    }
+
+    strncpy(sp_result->text, rt_text, 128);
+
+    if (sqlca.sqlcode > 0) {
+        sp_result->code = ORA_ECOM;
+        return(sp_result);
+    } else if (sqlca.sqlcode < 0) {
+        sp_result->code = ORA_EFATAL;
+        return(sp_result);
+    }
+
+    sp_result->code = rt_code;
+
+    return(sp_result);
+}
+
+SP_RESULT*  read_vsp_session_msg(SP_READ_VSP_SESSION_MSG* cond,
+                                 SP_READ_VSP_SESSION_OUT* outmsg) {
+
+    SP_RESULT* sp_result = NULL;
+
+    /* stored procedure input parameters */
+    char*	timeout_status;
+    char*	retry_status;
+    int		time_interval;
+    int		retry_times;
+    char*	sourceNo;
+
+    /* stored procedure ouput parameters */
+    int         rt_code=0;
+    char        rt_text[128]={0};
+
+    char	rt_sourceNo[VALUELEN+1]={0};
+/*    long	rt_msg_o_sn=0, rt_vsp_sn=0;
+*/
+    UInt	rt_msg_o_sn=0, rt_vsp_sn=0;
+/*    int		rt_gw_o_sn=0, rt_status=0;
+*/
+    int		rt_status=0;
+    UInt	rt_gw_o_sn=0;
+    int         rt_return_code=0, rt_rtn_type=0;
+
+    short	out_ind;
+
+    /* Context variable */
+    ORA_CONTEXT* octx;
+    sql_context  ctx;
+
+    /* Local sqlca struct */
+    struct sqlca sqlca;
+
+    sp_result = (SP_RESULT*)malloc(sizeof(SP_RESULT));
+    if(sp_result == NULL){
+        fprintf(stderr, "read_vsp_session_msg: no memory!!\n");
+        exit(1);
+    }
+
+    /* get stored procedure parameters */
+    timeout_status = cond->timeoutstatus;
+    retry_status   = cond->retrystatus;
+    time_interval  = cond->timeinterval;
+    retry_times    = cond->retrytimes;
+    sourceNo       = cond->sourceNo;
+
+    octx = get_context();
+    ctx = octx->ctx;
+
+    /* EXEC SQL WHENEVER SQLERROR DO sql_error("oracle error!"); */
+
+    EXEC SQL CONTEXT USE :ctx;
+
+    EXEC SQL EXECUTE
+        BEGIN get_one_vsp_session(
+		:timeout_status,
+		:retry_status,
+		:time_interval,
+		:retry_times,
+		:sourceNo,
+		:rt_sourceNo:out_ind,
+		:rt_msg_o_sn:out_ind,
+		:rt_gw_o_sn:out_ind,
+		:rt_status:out_ind,
+		:rt_return_code:out_ind,
+		:rt_vsp_sn:out_ind,
+		:rt_rtn_type:out_ind,
+		:rt_code:out_ind,
+		:rt_text:out_ind
+          );
+        END;
+    END-EXEC;
+
+    /* Release context */
+    octx->state = 0;
+
+    if (sqlca.sqlcode != 0) {
+        sql_error("Oracle Error");
+    }
+    strncpy(sp_result->text, rt_text, 128);
+
+    if (sqlca.sqlcode > 0) {
+        sp_result->code = ORA_ECOM;
+        return(sp_result);
+    } else if (sqlca.sqlcode < 0) {
+        sp_result->code = ORA_EFATAL;
+        return(sp_result);
+    }
+
+    strcpy(outmsg->sourceNo, rt_sourceNo);
+    outmsg->msg_o_sn = rt_msg_o_sn;
+    outmsg->gw_o_sn = rt_gw_o_sn;
+    outmsg->status = rt_status;
+    outmsg->return_code = rt_return_code;
+    outmsg->vsp_sn = rt_vsp_sn;
+    outmsg->rtn_type = rt_rtn_type;
+ 
+    sp_result->code = rt_code;
+
+    return(sp_result);
+}
+
+SP_RESULT* set_vsp_session_msg(SP_SET_VSP_SESSION_MSG* msg) {
+    SP_RESULT* sp_result = NULL;
+
+    /* stored procedure input parameters */
+    UInt	msg_o_sn;
+    int         status;
+    int		return_code;
+
+    /* stored procedure ouput parameters */
+    int         rt_code=0;
+    char        rt_text[128]={0};
+
+    short	out_ind;
+
+    /* Context variable */
+    ORA_CONTEXT* octx;
+    sql_context  ctx;
+
+    /* Local sqlca struct */
+    struct sqlca sqlca;
+    sp_result = (SP_RESULT*)malloc(sizeof(SP_RESULT));
+    if(sp_result == NULL){
+        fprintf(stderr, "set_vsp_session_msg: no memory!!\n");
+        exit(1);
+    }
+
+    /* get stored procedure parameters */
+
+    msg_o_sn = msg->msg_o_sn;
+    status   = msg->status;
+    return_code = msg->return_code;
+
+    octx = get_context();
+    ctx = octx->ctx;
+
+    /* EXEC SQL WHENEVER SQLERROR DO sql_error("oracle error!"); */
+    EXEC SQL CONTEXT USE :ctx;
+
+    EXEC SQL EXECUTE
+        BEGIN set_vsp_msg_session_state(
+		:msg_o_sn,
+		:status,
+		:return_code,
+		:rt_code:out_ind,
+		:rt_text:out_ind
+          );
+        END;
+    END-EXEC;
+    /* Release context */
+    octx->state = 0;
+
+    if (sqlca.sqlcode != 0) {
+        sql_error("Oracle Error");
+    }
+
+    strncpy(sp_result->text, rt_text, 128);
+
+    if (sqlca.sqlcode > 0) {
+        sp_result->code = ORA_ECOM;
+        return(sp_result);
+    } else if (sqlca.sqlcode < 0) {
+        sp_result->code = ORA_EFATAL;
+        return(sp_result);
+    }
+
+    sp_result->code = rt_code;
+
+    return(sp_result);
+}
+
+SP_RESULT* move_deliver_to_session(SP_DELIVER_TO_SESSION* cond,
+                                  int* reccount) {
+    SP_RESULT* sp_result = NULL;
+
+    /* stored procedure input parameters */
+    char*	remove_list;
+    char*	timeout_list;
+    char*	retry_list;
+    int		timeout_status;
+    int		time_interval, retry_times, retry_status;
+
+    /* stored procedure ouput parameters */
+    int		rt_code=0, rt_reccount=0;
+    char        rt_text[128]={0};
+
+    short	out_ind;
+
+    /* Context variable */
+    ORA_CONTEXT* octx;
+    sql_context  ctx;
+
+    /* Local sqlca struct */
+    struct sqlca sqlca;
+
+    sp_result = (SP_RESULT*)malloc(sizeof(SP_RESULT));
+    if(sp_result == NULL){
+        fprintf(stderr, "move_deliver_to_session: no memory!!\n");
+        exit(1);
+    }
+
+    /* get stored procedure parameters */ 
+
+    remove_list = cond->remove_list;
+    timeout_list = cond->timeout_list;
+    time_interval = cond->time_interval;
+    retry_list = cond->retry_list;
+    retry_times = cond->retry_times;
+    timeout_status = cond->timeout_status;
+    retry_status = cond->retry_status;
+
+    octx = get_context();
+    ctx = octx->ctx;
+
+    /* EXEC SQL WHENEVER SQLERROR DO sql_error("oracle error!"); */
+
+    EXEC SQL CONTEXT USE :ctx;
+
+    EXEC SQL EXECUTE
+        BEGIN move_deliver_to_smc_session(
+                :remove_list,
+                :timeout_list,
+                :time_interval,
+                :retry_list,
+                :retry_times,
+                :timeout_status,
+                :retry_status,
+                :rt_reccount:out_ind,
+		:rt_code:out_ind,
+		:rt_text:out_ind
+          );
+        END;
+    END-EXEC;
+
+    /* Release context */
+    octx->state = 0;
+
+    if (sqlca.sqlcode != 0) {
+        sql_error("Oracle Error");
+    }
+
+    strncpy(sp_result->text, rt_text, 128);
+
+    if (sqlca.sqlcode > 0) {
+        sp_result->code = ORA_ECOM;
+        return(sp_result);
+    } else if (sqlca.sqlcode < 0) {
+        sp_result->code = ORA_EFATAL;
+        return(sp_result);
+    }
+
+    /* return process record count to caller */
+    *reccount = rt_reccount;
+
+    sp_result->code = rt_code;
+
+    return(sp_result);
+}
+
+SP_RESULT* move_vsp_session_to_bak(SP_VSP_SESSION_BAK* cond,
+                                   int* reccount) {
+    SP_RESULT* sp_result = NULL;
+
+    /* stored procedure input parameters */
+    char*	uncond_list;
+    char*	deliver_list;
+    char*	if_deliver;
+    char*	timeout_list;
+    int		time_interval;
+    int		timeout_status;
+
+    /* stored procedure ouput parameters */
+    int		rt_code=0, rt_reccount=0;
+    char        rt_text[128]={0};
+
+    short	out_ind;
+
+    /* Context variable */
+    ORA_CONTEXT* octx;
+    sql_context  ctx;
+
+    /* Local sqlca struct */
+    struct sqlca sqlca;
+
+    sp_result = (SP_RESULT*)malloc(sizeof(SP_RESULT));
+    if(sp_result == NULL){
+        fprintf(stderr, "move_vsp_session_to_bak: no memory!!\n");
+        exit(1);
+    }
+
+    /* get stored procedure parameters */ 
+
+    uncond_list   = cond->uncond_list;
+    deliver_list   = cond->deliver_list;
+    if_deliver     = cond->if_deliver;
+    timeout_list   = cond->timeout_list;
+    time_interval  = cond->time_interval;
+    timeout_status = cond->timeout_status;
+
+    octx = get_context();
+    ctx = octx->ctx;
+
+    /* EXEC SQL WHENEVER SQLERROR DO sql_error("oracle error!"); */
+
+    EXEC SQL CONTEXT USE :ctx;
+
+    EXEC SQL EXECUTE
+        BEGIN move_vsp_session_to_bak(
+                :uncond_list,
+                :deliver_list,
+                :if_deliver,
+                :timeout_list,
+                :time_interval,
+		:timeout_status,
+                :rt_reccount:out_ind,
+		:rt_code:out_ind,
+		:rt_text:out_ind
+          );
+        END;
+    END-EXEC;
+
+    /* Release context */
+    octx->state = 0;
+
+    if (sqlca.sqlcode != 0) {
+        sql_error("Oracle Error");
+    }
+
+    strncpy(sp_result->text, rt_text, 128);
+
+    if (sqlca.sqlcode > 0) {
+        sp_result->code = ORA_ECOM;
+        return(sp_result);
+    } else if (sqlca.sqlcode < 0) {
+        sp_result->code = ORA_EFATAL;
+        return(sp_result);
+    }
+
+    /* return process record count to caller */
+    *reccount = rt_reccount;
+
+    sp_result->code = rt_code;
+
+    return(sp_result);
+}
+
+SP_RESULT* move_smc_session_to_bak(SP_SMC_SESSION_BAK* cond,
+                                   int* reccount) {
+    SP_RESULT* sp_result = NULL;
+
+    /* stored procedure input parameters */
+    int		hold_time;
+
+    /* stored procedure ouput parameters */
+    int		rt_code=0, rt_reccount=0;
+    char        rt_text[128]={0};
+
+    short	out_ind;
+
+    /* Context variable */
+    ORA_CONTEXT* octx;
+    sql_context  ctx;
+
+    /* Local sqlca struct */
+    struct sqlca sqlca;
+
+    sp_result = (SP_RESULT*)malloc(sizeof(SP_RESULT));
+    if(sp_result == NULL){
+        fprintf(stderr, "move_smc_session_to_bak: no memory!!\n");
+        exit(1);
+    }
+
+    /* get stored procedure parameters */ 
+
+    hold_time = cond->hold_time;
+
+    octx = get_context();
+    ctx = octx->ctx;
+
+    /* EXEC SQL WHENEVER SQLERROR DO sql_error("oracle error!"); */
+
+    EXEC SQL CONTEXT USE :ctx;
+
+    EXEC SQL EXECUTE
+        BEGIN move_smc_session_to_bak(
+                :hold_time,
+                :rt_reccount:out_ind,
+		:rt_code:out_ind,
+		:rt_text:out_ind
+          );
+        END;
+    END-EXEC;
+
+    /* Release context */
+    octx->state = 0;
+
+    if (sqlca.sqlcode != 0) {
+        sql_error("Oracle Error");
+    }
+
+    strncpy(sp_result->text, rt_text, 128);
+
+    if (sqlca.sqlcode > 0) {
+        sp_result->code = ORA_ECOM;
+        return(sp_result);
+    } else if (sqlca.sqlcode < 0) {
+        sp_result->code = ORA_EFATAL;
+        return(sp_result);
+    }
+
+    /* return process record count to caller */
+    *reccount = rt_reccount;
+
+    sp_result->code = rt_code;
+
+    return(sp_result);
+}
+
+/*
+ * Added by Linux, 2002/9/6
+ */
+SP_RESULT* reset_msg_submit(SP_RESET_MSG* cond, int* reccount) {
+    SP_RESULT* sp_result = NULL;
+
+    /* stored procedure input parameters */
+    int		from_status, to_status;
+    int		time_interval;
+
+    /* stored procedure ouput parameters */
+    int		rt_code=0, rt_reccount=0;
+    char        rt_text[128]={0};
+
+    short	out_ind;
+
+    /* Context variable */
+    ORA_CONTEXT* octx;
+    sql_context  ctx;
+
+    /* Local sqlca struct */
+    struct sqlca sqlca;
+
+    sp_result = (SP_RESULT*)malloc(sizeof(SP_RESULT));
+    if(sp_result == NULL){
+        fprintf(stderr, "reset_msg_submit: no memory!!\n");
+        exit(1);
+    }
+
+    /* get stored procedure parameters */ 
+
+    from_status = cond->from_status;
+    to_status = cond->to_status;
+    time_interval = cond->time_interval;
+
+    octx = get_context();
+    ctx = octx->ctx;
+
+    /* EXEC SQL WHENEVER SQLERROR DO sql_error("oracle error!"); */
+
+    EXEC SQL CONTEXT USE :ctx;
+
+    EXEC SQL EXECUTE
+        BEGIN reset_submit_dealing_rec(
+		:from_status,
+		:time_interval,
+		:to_status,
+                :rt_reccount:out_ind,
+		:rt_code:out_ind,
+		:rt_text:out_ind
+          );
+        END;
+    END-EXEC;
+
+    /* Release context */
+    octx->state = 0;
+
+    if (sqlca.sqlcode != 0) {
+        sql_error("Oracle Error");
+    }
+
+    strncpy(sp_result->text, rt_text, 128);
+
+    if (sqlca.sqlcode > 0) {
+        sp_result->code = ORA_ECOM;
+        return(sp_result);
+    } else if (sqlca.sqlcode < 0) {
+        sp_result->code = ORA_EFATAL;
+        return(sp_result);
+    }
+
+    /* return process record count to caller */
+    *reccount = rt_reccount;
+
+    sp_result->code = rt_code;
+
+    return(sp_result);
+}
+
+SP_RESULT* reset_msg_deliver(SP_RESET_MSG* cond, int* reccount) {
+    SP_RESULT* sp_result = NULL;
+
+    /* stored procedure input parameters */
+    int		from_status, to_status;
+    int		time_interval;
+
+    /* stored procedure ouput parameters */
+    int		rt_code=0, rt_reccount=0;
+    char        rt_text[128]={0};
+
+    short	out_ind;
+
+    /* Context variable */
+    ORA_CONTEXT* octx;
+    sql_context  ctx;
+
+    /* Local sqlca struct */
+    struct sqlca sqlca;
+
+    sp_result = (SP_RESULT*)malloc(sizeof(SP_RESULT));
+    if(sp_result == NULL){
+        fprintf(stderr, "reset_msg_deliver: no memory!!\n");
+        exit(1);
+    }
+
+    /* get stored procedure parameters */ 
+
+    from_status = cond->from_status;
+    to_status = cond->to_status;
+    time_interval = cond->time_interval;
+
+    octx = get_context();
+    ctx = octx->ctx;
+
+    /* EXEC SQL WHENEVER SQLERROR DO sql_error("oracle error!"); */
+
+    EXEC SQL CONTEXT USE :ctx;
+
+    EXEC SQL EXECUTE
+        BEGIN reset_deliver_dealing_rec(
+		:from_status,
+		:time_interval,
+		:to_status,
+                :rt_reccount:out_ind,
+		:rt_code:out_ind,
+		:rt_text:out_ind
+          );
+        END;
+    END-EXEC;
+
+    /* Release context */
+    octx->state = 0;
+
+    if (sqlca.sqlcode != 0) {
+        sql_error("Oracle Error");
+    }
+
+    strncpy(sp_result->text, rt_text, 128);
+
+    if (sqlca.sqlcode > 0) {
+        sp_result->code = ORA_ECOM;
+        return(sp_result);
+    } else if (sqlca.sqlcode < 0) {
+        sp_result->code = ORA_EFATAL;
+        return(sp_result);
+    }
+
+    /* return process record count to caller */
+    *reccount = rt_reccount;
+
+    sp_result->code = rt_code;
+
+    return(sp_result);
+}
+
+SP_RESULT* reset_msg_response(SP_RESET_MSG* cond, int* reccount) {
+    SP_RESULT* sp_result = NULL;
+
+    /* stored procedure input parameters */
+    int		from_status, to_status;
+    int		time_interval;
+
+    /* stored procedure ouput parameters */
+    int		rt_code=0, rt_reccount=0;
+    char        rt_text[128]={0};
+
+    short	out_ind;
+
+    /* Context variable */
+    ORA_CONTEXT* octx;
+    sql_context  ctx;
+
+    /* Local sqlca struct */
+    struct sqlca sqlca;
+
+    sp_result = (SP_RESULT*)malloc(sizeof(SP_RESULT));
+    if(sp_result == NULL){
+        fprintf(stderr, "reset_msg_response: no memory!!\n");
+        exit(1);
+    }
+
+    /* get stored procedure parameters */ 
+
+    from_status = cond->from_status;
+    to_status = cond->to_status;
+    time_interval = cond->time_interval;
+
+    octx = get_context();
+    ctx = octx->ctx;
+
+    /* EXEC SQL WHENEVER SQLERROR DO sql_error("oracle error!"); */
+
+    EXEC SQL CONTEXT USE :ctx;
+
+    EXEC SQL EXECUTE
+        BEGIN reset_session_dealing_rec(
+		:from_status,
+		:time_interval,
+		:to_status,
+                :rt_reccount:out_ind,
+		:rt_code:out_ind,
+		:rt_text:out_ind
+          );
+        END;
+    END-EXEC;
+
+    /* Release context */
+    octx->state = 0;
+
+    if (sqlca.sqlcode != 0) {
+        sql_error("Oracle Error");
+    }
+
+    strncpy(sp_result->text, rt_text, 128);
+
+    if (sqlca.sqlcode > 0) {
+        sp_result->code = ORA_ECOM;
+        return(sp_result);
+    } else if (sqlca.sqlcode < 0) {
+        sp_result->code = ORA_EFATAL;
+        return(sp_result);
+    }
+
+    /* return process record count to caller */
+    *reccount = rt_reccount;
+
+    sp_result->code = rt_code;
+
+    return(sp_result);
+}
+
+void ora_setlog(int debug, char* pname, char* file) {
+    debug_flag = debug;
+    progname = pname;
+
+    strncpy(errorlog, file, 256);
+}
+
+static int err_log(char* msg, ...) {
+    int         r;
+    va_list     ap;
+
+    va_start(ap, msg);
+    r = do_log(msg, ap);
+    va_end(ap);
+
+    return r;
+}
+
+static int do_log(char* fmt, va_list ap) {
+    FILE*       msgfd;
+    char*       s = ": ";
+    unsigned char*   x;
+    char        buffer[2048];
+    time_t      timeval;
+    int         len;
+    int		nulldir = 0;
+
+    if (!strcmp(errorlog, "")) {
+        nulldir = 1;
+    }
+
+    if ( nulldir || debug_flag) {
+        if (!debug_flag) {
+            fprintf(stderr, "%s: ", progname);
+        }
+
+        timeval = time(0);
+        strcpy(buffer, ctime(&timeval));
+        strcpy(buffer + 24, s);
+        len = strlen(buffer);
+
+        vsprintf(buffer + len, fmt, ap);
+        /* vfprintf(stderr, fmt, ap); */
+        fprintf(stderr, "%s", buffer);
+        fflush(stderr);
+        fprintf(stderr, "\n");
+
+    }
+
+    if (nulldir || debug_flag) {
+        return 0;
+    }
+
+    if (strcmp(errorlog, "stdout") != 0) {
+        if((msgfd = fopen(errorlog, "a")) == NULL) {
+            fprintf(stderr, "%s: Couldn't open %s for logging\n",
+                        progname, errorlog);
+            return -1;
+        }
+    } else {
+        msgfd = stdout;
+    }
+
+    timeval = time(0);
+    strcpy(buffer, ctime(&timeval));
+    sprintf(buffer + 24, ": %d", (int)getpid());
+
+    len = strlen(buffer);
+    strcpy(buffer + len, s);
+    len = strlen(buffer);
+
+    vsprintf(buffer + len, fmt, ap);
+
+    /* Filter out characters not in Latin-1. */
+    for (x = (unsigned char*)buffer; *x; x++) {
+        if (*x == '\r' || *x == '\n') {
+            *x = ' ';
+        } else if (*x < 32 || (*x >= 128 && *x <= 160)) {
+            *x = '?';
+        }
+    }
+    strcat(buffer, "\n");
+
+    fputs(buffer, msgfd);
+    fflush(msgfd);
+    if (msgfd != stdout) {
+        fclose(msgfd);
+    }
+
+    return 0;
+}
+
+static int write_log(char* filename, char* message)
+{
+        FILE  *flog;
+        time_t mytime;
+
+        if ((flog = fopen(filename, "a+")) == NULL) {
+                printf("filename:%s",filename);
+                perror("Open log file fail!\n");
+                return -1;
+        } else {
+                time(&mytime);
+                fprintf(flog,"%s\nTime:  %s\n",message,ctime(&mytime));
+                fclose(flog);
+        }
+
+        /* return 1 if write log successful */
+        return 1;
+}
+

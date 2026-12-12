@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="ISO8859-1" standalone="no"?> 
+<!-- CM_MLogic - China Motion middleware archive (1992-2004) -->
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!-- Archived source code. No open-source license is granted. -->
+<!-- See LICENSE and NOTICE for details. -->
+<!DOCTYPE smpxml SYSTEM "smpxml.dtd">
+
+<smpxml>
+	<description>
+		<Introduction>ÒÆ¶¯ÃÎÍøÍ³Ò»²âÊÔ·þÎñ</Introduction>
+		<VSP_ID>cmims</VSP_ID>
+		<Service_Id>CMCCTEST</Service_Id>
+		<Fee_User_Type>0</Fee_User_Type>
+		<Fee_Type>02</Fee_Type>
+		<Fee_Code>1</Fee_Code>
+	</description>
+	<smp name="service_test">
+	   <var name="content" type="STRING" value=""/>
+	   <var name="timestr" type="STRING" value=""/>
+	   <recvmsg>
+	       <command name="CMCCTEST" separator=""/>
+	       <onError>
+	          <log msg="receive user input error"/>
+	          <sleep period="1000000"/>
+	          <exit/>
+	       </onError>
+	   </recvmsg>
+	   <ds label="cmis" dbname="dbcmis" usr="editor" passwd="<REDACTED:DB_PASSWORD>">
+	       <onDBError>
+	          <log msg="Can't connect to database dbcmis"/>
+	          <sleep period="1000000"/>
+	          <exit/>
+	       </onDBError>
+	       <onError>
+	          <log msg="error occured when connect to database"/>
+       	          <sleep period="1000000"/>
+	          <exit/>
+               </onError>
+	   </ds>
+	   <procedure label="sp1" use="cmis" name="sp_get_curdate">
+	      <param type="OUTPUT" value="@timestr"/>
+              <onDBError>
+		<log msg="onDBError: PROC´íÎó,ÍË³ö"/>
+                <sleep period="1000000"/>
+	        <exit/>
+              </onDBError>
+              <onError>
+		<log msg="onError: PROC´íÎó,ÍË³ö"/>
+                <sleep period="1000000"/>
+	        <exit/>
+              </onError>	      
+	   </procedure>
+
+	   <log msg="msgcotent: @MSGCONTENT"/>
+	   <assign name="@SERVICE_ID" value="CMCCTEST"/>          
+	   <assign name="@DATA_TYPE" 	value="0"/>
+	   <assign name="@DATA_ENCODE" value="2"/>
+
+	   
+	   <assign name="@content" value="¹ã¶«,ÈóÑ¸,09580,919521,"/>
+	   <algorithm express="@content=@content+@timestr">
+	   <onError>
+	      <log msg="algorithm error"/>
+	      <exit/>
+	   </onError>
+
+	   </algorithm>
+	   <log msg="@content"/>
+	   <sendmsg sendto="@ORGIMOBILE" content="@content" decode="FALSE">
+	       <onError>
+	          <log msg="send msg:@ORGIMOBILE error"/>
+	          <sleep period="1000000"/>
+	          <exit/>
+	       </onError>
+	   </sendmsg>
+ 	</smp>
+</smpxml>	

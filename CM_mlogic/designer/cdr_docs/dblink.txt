@@ -1,0 +1,5 @@
+在网关机器上：
+connect system/manager
+
+create public database link to_smsbill_link connect to smsbl
+ identified by smsbl using 'smsbill';

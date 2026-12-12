@@ -1,0 +1,76 @@
+#!/bin/bash
+if [ $1 ]
+then
+    echo  'You will start the "'$1'" process !'
+    echo 'Please enter any key to continue, or Ctrl+c to stop the process !'
+    read
+	case $1 in
+	   cmims)
+  		     vsptmon -f cmims.xml
+  			 vspomon -f cmims.xml
+  			 echo 'Look,the "CMIMS.xml" process was start !'
+  			 echo;ps -ef|grep cmims.xml
+  			 ;;
+	   tqyb)
+  			vsptmon -f tqyb.xml
+  			vspomon -f tqyb.xml
+  			echo 'Look,the "TQYB.xml" process was start !'
+  			echo;ps -ef|grep tqyb.xml
+  			;;
+	   devp)
+  			vsptmon -f devp.xml
+  			vspomon -f devp.xml
+  			echo 'Look,the "DEVP.xml" process was start !'
+  			echo;ps -ef|grep devp.xml
+  			;;
+	  yhsms)
+  			vsptmon -f yhsms.xml
+  			vspomon -f yhsms.xml
+  			echo 'Look,the "YHSMS.xml" process was start !'
+  			echo;ps -ef|grep yhsms.xml
+  			;;
+	vsposch)
+  			vsposch 
+  			echo 'Look,the "vsposch" process was start !'
+  			echo;ps -ef|grep vsposch
+  			;;
+	cleaner) 
+  			cleaner -f 0 
+  			echo 'Look,the "cleaner" process was start !'
+  			echo;ps -ef|grep cleaner
+  			;;
+		smg)
+  			cd /home/smg/smsgw
+  			nohup ./task_timer 1>/dev/null 2>/dev/null&
+  			echo 'Look,the "sms-mt,sms-mo,task_timer" process was start !'
+  			echo
+  			ps -ef|grep sms-;ps -ef|grep task_timer
+  			;;
+		all)
+ 			vsptmon -f cmims.xml
+ 			vspomon -f cmims.xml
+ 			vsptmon -f tqyb.xml
+ 			vspomon -f tqyb.xml
+ 			vsptmon -f devp.xml
+ 			vspomon -f devp.xml
+ 			vsptmon -f yhsms.xml
+ 			vspomon -f yhsms.xml
+ 			vsposch
+ 			cleaner -f 0
+ 			cd /home/smg/smsgw
+ 			nohup ./task_timer 1>/dev/null 2>/dev/null&
+ 			;;
+		  *)
+      		;;
+   esac
+else
+    echo 'You must run as "killprocess option"'
+	echo 'option: cmims    //启动cmims实例进程'
+	echo '        tqyb     //启动tqyb实例进程'
+	echo '        devp     //启动devp实例进程'
+	echo '        yhsms    //启动yhsms实例进程'
+	echo '        vsposch  //启动vsposch路由调度进程'
+	echo '        cleaner  //启动cleaner清理进程'
+	echo '        smg      //启动sms-mo,sms-mt网关上下行进程'
+	echo '        all      //启动以上所有进程'
+fi

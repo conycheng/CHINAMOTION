@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="ISO8859-1" standalone="no"?>
+<!-- CM_MLogic - China Motion middleware archive (1992-2004) -->
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!-- Archived source code. No open-source license is granted. -->
+<!-- See LICENSE and NOTICE for details. -->
+<!DOCTYPE smpxml SYSTEM "smpxml.dtd">
+<smpxml>
+	<description>
+		<Introduction>½­Î÷Ë®ä°ÓÎÏ·</Introduction>
+		<VSP_ID>cmis</VSP_ID>
+		<Service_Id>9580</Service_Id>
+		<Fee_User_Type>0</Fee_User_Type>
+		<Fee_Type>03</Fee_Type>
+		<Fee_Code>10</Fee_Code>
+	</description>
+
+	<smp name="SH">
+	    <dlllib label="writeSock"  library="/home/smrun/smmid/extmod/libPalmGame.so" />
+	    <ds label="DS2"  dbname="dbcmis" usr="editor" passwd="<REDACTED:DB_PASSWORD>" >
+	        <onError>
+	            <exit label="End" />
+	        </onError>
+	        <onDBError>
+	            <goto label="End"/>
+	        </onDBError>
+	    </ds>
+	    <var label="Var3"  value="SH" type="STRING" name="@v_actcode" />
+	    <var label="Var4"  value="N" type="STRING" name="@v_feeflag" />
+	    <var label="Var16"  value="@SERVICE_NUM" type="STRING" name="@v_destno" />
+	    <var label="Var17"  value="" type="STRING" name="@v_serviceid" />
+	    <var label="Var19"  value="" type="STRING" name="@v_feetype" />
+	    <var label="Var20"  value="" type="STRING" name="@v_feecode" />
+	    <var label="Var21"  value="" type="INT" name="@v_moflag" />
+	    <var label="Var22"  value="" type="INT" name="@v_fee_usertype" />
+	    <var label="Var23"  value="" type="INT" name="@v_reg_delivery" />
+	    <var label="Var24"  value="" type="STRING" name="@v_respcode" />
+	    <var label="Var27"  value="" type="STRING" name="@socketstr" />
+	    <var label="Var28"  value="" type="STRING" name="@action_code" />
+	    <var label="Var30"  value="@ORGIMOBILE" type="STRING" name="@v_gsmno" />
+	    <var label="Var31"  value="SH" type="STRING" name="@v_gamecode" />
+	    <var label="Var37"  value="" type="STRING" name="@outcode" />
+	    <recvmsg label="RecvMsg7"  separator="" command="{958011}" />
+	    <if label="If39"  condition="@MSGCONTENT == &amp;SH&amp;" >
+	        <onTrue>
+	            <procedure label="Proc18"  use="DS2" name="sp_get_feeparm_action" >
+	                <parameter direct="INPUT" value="@v_actcode" type="STRING" />
+	                <parameter direct="INPUT" value="@v_feeflag" type="STRING" />
+	                <parameter direct="INPUT" value="@v_destno" type="STRING" />
+	                <parameter direct="OUTPUT" value="@v_serviceid" type="STRING" />
+	                <parameter direct="OUTPUT" value="@v_feetype" type="STRING" />
+	                <parameter direct="OUTPUT" value="@v_feecode" type="STRING" />
+	                <parameter direct="OUTPUT" value="@v_moflag" type="INT" />
+	                <parameter direct="OUTPUT" value="@v_fee_usertype" type="INT" />
+	                <parameter direct="OUTPUT" value="@v_reg_delivery" type="INT" />
+	                <parameter direct="OUTPUT" value="@v_respcode" type="STRING" />
+	                <onError>
+	                    <log label="Log11"  msg="DELETE ERROR ..." />
+	                    <exit label="End" />
+	                </onError>
+	                <onDBError>
+	                    <goto label="Log11"/>
+	                </onDBError>
+	            </procedure>
+	            <if label="If25"  condition="v_respcode=='0'" >
+	                <onTrue>
+	                    <procedure label="Proc29"  use="DS2" name="sp_get_sh_info" >
+	                        <parameter direct="INPUT" value="@v_gsmno" type="STRING" />
+	                        <parameter direct="INPUT" value="@v_destno" type="STRING" />
+	                        <parameter direct="INPUT" value="@v_gamecode" type="STRING" />
+	                        <parameter direct="INPUT" value="@v_actcode" type="STRING" />
+	                        <parameter direct="OUTPUT" value="@socketstr" type="STRING" />
+	                        <parameter direct="OUTPUT" value="@v_respcode" type="STRING" />
+	                        <onError>
+	                            <log label="Log35"  msg="sp_get_sh_info error ,exit ..." />
+	                            <exit label="End" />
+	                        </onError>
+	                        <onDBError>
+	                            <goto label="Log35"/>
+	                        </onDBError>
+	                    </procedure>
+	                    <dllcall label="DllCall13"  use="writeSocket" function="SendMsg" >
+	                        <parameter direct="INPUT" value="61.145.114.83" type="STRING" />
+	                        <parameter direct="INPUT" value="3118" type="STRING" />
+	                        <parameter direct="INPUT" value="@socketstr" type="STRING" />
+	                        <parameter direct="OUTPUT" value="@outcode" type="STRING" />
+	                        <onError>
+	                            <log label="Log14"  msg="write socket error ,exit ..." />
+	                            <exit label="End" />
+	                        </onError>
+	                    </dllcall>
+	                    <log label="Log38"  msg="write socket ok,exit ..." />
+	                    <goto label="End"/>
+	                </onTrue>
+	                <onFalse>
+	                    <exit label="End" />
+	                </onFalse>
+	            </if>
+	        </onTrue>
+	        <onFalse>
+	            <procedure label="Proc47"  use="DS2" name="sp_get_sh_info" >
+	                <parameter direct="INPUT" value="@v_gsmno" type="STRING" />
+	                <parameter direct="INPUT" value="@v_destno" type="STRING" />
+	                <parameter direct="INPUT" value="@v_gamecode" type="STRING" />
+	                <parameter direct="INPUT" value="@v_actcode" type="STRING" />
+	                <parameter direct="OUTPUT" value="@socketstr" type="STRING" />
+	                <parameter direct="OUTPUT" value="@v_respcode" type="STRING" />
+	                <onError>
+	                    <log label="Log49"  msg="proc error ... @v_respcode" />
+	                    <exit label="End" />
+	                </onError>
+	                <onDBError>
+	                    <goto label="Log49"/>
+	                </onDBError>
+	            </procedure>
+	            <dllcall label="DllCall48"  use="writeSock" function="SendMsg" >
+	                <parameter direct="INPUT" value="61.145.114.83" type="STRING" />
+	                <parameter direct="INPUT" value="3118" type="STRING" />
+	                <parameter direct="INPUT" value="@socketstr" type="STRING" />
+	                <parameter direct="INPUT" value="@v_respcode" type="STRING" />
+	                <onError>
+	                    <log label="Log51"  msg="write socket error..." />
+	                    <exit label="End" />
+	                </onError>
+	            </dllcall>
+	            <exit label="End" />
+	        </onFalse>
+	    </if>
+	</smp>
+</smpxml>
+

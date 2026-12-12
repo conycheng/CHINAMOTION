@@ -1,0 +1,1416 @@
+// CM_MLogic - China Motion middleware archive (1992-2004)
+// Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+// Archived source code. No open-source license is granted.
+// See LICENSE and NOTICE for details.
+//Microsoft Developer Studio generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// Chinese (P.R.C.) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_CHS)
+#ifdef _WIN32
+LANGUAGE LANG_CHINESE, SUBLANG_CHINESE_SIMPLIFIED
+#pragma code_page(936)
+#endif //_WIN32
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE DISCARDABLE 
+BEGIN
+    "#define _AFX_NO_SPLITTER_RESOURCES\r\n"
+    "#define _AFX_NO_OLE_RESOURCES\r\n"
+    "#define _AFX_NO_TRACKER_RESOURCES\r\n"
+    "#define _AFX_NO_PROPERTY_RESOURCES\r\n"
+    "\r\n"
+    "#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_CHS)\r\n"
+    "#ifdef _WIN32\r\n"
+    "LANGUAGE 4, 2\r\n"
+    "#pragma code_page(936)\r\n"
+    "#endif //_WIN32\r\n"
+    "#include ""res\\SCE.rc2""  // non-Microsoft Visual C++ edited resources\r\n"
+    "#include ""l.chs\\afxres.rc""          // Standard components\r\n"
+    "#include ""l.chs\\afxprint.rc""        // printing/print preview resources\r\n"
+    "#endif\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Icon
+//
+
+// Icon with lowest ID value placed first to ensure application icon
+// remains consistent on all systems.
+IDR_MAINFRAME           ICON    DISCARDABLE     "res\\SCE.ico"
+IDR_SCETYPE             ICON    DISCARDABLE     "res\\SCEDoc.ico"
+IDR_MAINFRAME1          ICON    DISCARDABLE     "res\\idr_main.ico"
+IDR_SCETYPE1            ICON    DISCARDABLE     "res\\idr_scet.ico"
+IDR_MAINFRAME2          ICON    DISCARDABLE     "res\\ico00001.ico"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Bitmap
+//
+
+IDR_MAINFRAME           BITMAP  MOVEABLE PURE   "res\\Toolbar.bmp"
+IDB_RECORD_PORTS        BITMAP  DISCARDABLE     "res\\record_p.bmp"
+IDB_RECORD_PORTS_MASK   BITMAP  DISCARDABLE     "res\\record_p_mask.bmp"
+IDR_SELECTION           BITMAP  DISCARDABLE     "res\\selectio.bmp"
+IDR_SELECTION2          BITMAP  DISCARDABLE     "res\\bmp00002.bmp"
+IDB_SPLASH              BITMAP  DISCARDABLE     "Splsh16.bmp"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Toolbar
+//
+
+IDR_MAINFRAME TOOLBAR DISCARDABLE  16, 15
+BEGIN
+    BUTTON      IDM_PRJ_NEW
+    BUTTON      IDM_PRJ_OPEN
+    BUTTON      IDM_PRJ_SAVE
+    BUTTON      ID_FILE_PRINT
+    SEPARATOR
+    BUTTON      ID_EDIT_CUT
+    SEPARATOR
+    BUTTON      ID_VIEW_SCALESUB10
+    BUTTON      ID_VIEW_SCALEADD10
+    BUTTON      ID_VIEW_SCALE100
+    BUTTON      ID_VIEW_SCALETOFIT
+    BUTTON      ID_VIEW_SUPERZOOM
+    SEPARATOR
+    BUTTON      ID_BUTTON_SMP_DRAW
+    SEPARATOR
+    BUTTON      IDM_SMP_SETTINGS
+    BUTTON      ID_BUILD_LINK
+    BUTTON      IDM_COMPILE_RESULT
+    BUTTON      IDM_EXPORT
+END
+
+IDR_SELECTION TOOLBAR DISCARDABLE  33, 32
+BEGIN
+    BUTTON      ID_CELL_START
+    BUTTON      ID_CELL_END
+    BUTTON      ID_CELL_VAR
+    BUTTON      ID_CELL_ASSIGN
+    BUTTON      ID_CELL_IF
+    BUTTON      ID_CELL_ALGORITHM
+    BUTTON      ID_CELL_RECVMSG
+    BUTTON      ID_CELL_SENDMSG
+    BUTTON      ID_CELL_DS
+    BUTTON      ID_CELL_PROC
+    BUTTON      ID_CELL_SQL
+    BUTTON      ID_CELL_DLLLIB
+    BUTTON      ID_CELL_DLLCALL
+    BUTTON      ID_CELL_LOG
+    BUTTON      ID_CELL_FILE
+    BUTTON      ID_CELL_SLEEP
+END
+
+IDR_SELECTION2 TOOLBAR DISCARDABLE  32, 32
+BEGIN
+    BUTTON      ID_CELL_START
+    BUTTON      ID_CELL_END
+    BUTTON      ID_CELL_RECVMSG
+    BUTTON      ID_CELL_SENDMSG
+    BUTTON      ID_CELL_VAR
+    BUTTON      ID_CELL_ASSIGN
+    BUTTON      ID_CELL_IF
+    BUTTON      ID_CELL_ALGORITHM
+    BUTTON      ID_CELL_DS
+    BUTTON      ID_CELL_PROC
+    BUTTON      ID_CELL_SQL
+    BUTTON      ID_CELL_DLLLIB
+    BUTTON      ID_CELL_DLLCALL
+    BUTTON      ID_CELL_LOG
+    BUTTON      ID_CELL_FILE
+    SEPARATOR
+    BUTTON      ID_BUTTON_SMP_DRAW
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Menu
+//
+
+IDR_MAINFRAME MENU PRELOAD DISCARDABLE 
+BEGIN
+    POPUP "文件(&F)"
+    BEGIN
+        MENUITEM "新的服务(&N)...\tCtrl+N",     IDM_PRJ_NEW
+        MENUITEM "打开服务(&O)...\tCtrl+O",     IDM_PRJ_OPEN
+        MENUITEM "保存服务(&S)\tCtrl+S",        IDM_PRJ_SAVE
+        MENUITEM SEPARATOR
+        MENUITEM "最近的服务",                  ID_FILE_MRU_MYFILE1, GRAYED
+        MENUITEM SEPARATOR
+        MENUITEM "打印设置(&P)...",             ID_FILE_PRINT_SETUP
+        MENUITEM SEPARATOR
+        MENUITEM "退出(&X)",                    ID_APP_EXIT
+    END
+    POPUP "查看(&V)"
+    BEGIN
+        MENUITEM "工具栏(&T)",                  ID_VIEW_TOOLBAR
+        MENUITEM "状态栏(&S)",                  ID_VIEW_STATUS_BAR
+    END
+    POPUP "帮助(&H)"
+    BEGIN
+        MENUITEM "关于 业务生成器(&A)...",      ID_APP_ABOUT
+    END
+END
+
+IDR_SCETYPE MENU PRELOAD DISCARDABLE 
+BEGIN
+    POPUP "文件(&F)"
+    BEGIN
+        MENUITEM "新的服务(&N)...\tCtrl+N",     IDM_PRJ_NEW
+        MENUITEM "打开服务(&O)...\tCtrl+O",     IDM_PRJ_OPEN
+        MENUITEM "保存服务(&S)\tCtrl+S",        IDM_PRJ_SAVE
+        MENUITEM SEPARATOR
+        MENUITEM "最近的服务",                  ID_FILE_MRU_MYFILE1, GRAYED
+        MENUITEM SEPARATOR
+        MENUITEM "打印(&P)...\tCtrl+P",         ID_FILE_PRINT
+        MENUITEM "打印预览(&V)",                ID_FILE_PRINT_PREVIEW
+        MENUITEM "打印设置(&R)...",             ID_FILE_PRINT_SETUP
+        MENUITEM SEPARATOR
+        MENUITEM "退出(&X)",                    ID_APP_EXIT
+    END
+    POPUP "编辑(&E)"
+    BEGIN
+        MENUITEM "删除(&D)\tDEL",               ID_EDIT_CUT
+        MENUITEM "全部清除(&E)",                ID_EDIT_CLEAR_ALL
+    END
+    POPUP "查看(&V)"
+    BEGIN
+        MENUITEM "工具栏(&T)",                  ID_VIEW_TOOLBAR
+        MENUITEM "元素工具箱(&E)",              IDM_ELEMENT
+        MENUITEM "模板工具栏(&P)",              IDM_SMP
+        MENUITEM "状态栏(&S)",                  ID_VIEW_STATUS_BAR
+        MENUITEM SEPARATOR
+        MENUITEM "编译输出栏(&C)",              IDM_COMPILE_OUT
+    END
+    POPUP "窗口(&W)"
+    BEGIN
+        MENUITEM "层叠(&C)",                    ID_WINDOW_CASCADE
+        MENUITEM "平铺(&T)",                    ID_WINDOW_TILE_HORZ
+        MENUITEM "排列图标(&A)",                ID_WINDOW_ARRANGE
+    END
+    POPUP "元素(&C)"
+    BEGIN
+        MENUITEM "开始",                        ID_CELL_START
+        MENUITEM "结束",                        ID_CELL_END
+        MENUITEM SEPARATOR
+        MENUITEM "变量申明",                    ID_CELL_VAR
+        MENUITEM "变量赋值",                    ID_CELL_ASSIGN
+        MENUITEM "比较",                        ID_CELL_IF
+        MENUITEM "运算",                        ID_CELL_ALGORITHM
+        MENUITEM SEPARATOR
+        MENUITEM "接收短信",                    ID_CELL_RECVMSG
+        MENUITEM "发送短信",                    ID_CELL_SENDMSG
+        MENUITEM SEPARATOR
+        MENUITEM "数据源",                      ID_CELL_DS
+        MENUITEM "存储过程",                    ID_CELL_PROC
+        MENUITEM "SQL",                         ID_CELL_SQL
+        MENUITEM SEPARATOR
+        MENUITEM "动态库",                      ID_CELL_DLLLIB
+        MENUITEM "库函数调用",                  ID_CELL_DLLCALL
+        MENUITEM SEPARATOR
+        MENUITEM "日志",                        ID_CELL_LOG
+        MENUITEM SEPARATOR
+        MENUITEM "铃声图片文件",                ID_CELL_FILE
+        MENUITEM SEPARATOR
+        MENUITEM "休眠",                        ID_CELL_SLEEP
+    END
+    POPUP "模板(&S)"
+    BEGIN
+        MENUITEM "添加模板(&A)",                ID_BUTTON_SMP_DRAW
+        MENUITEM "删除模板(&D)\tDEL",           ID_BUTTON_SMP_DRAW_DEL
+    END
+    POPUP "编译(&C)"
+    BEGIN
+        MENUITEM "服务属性设置...(&T)",         IDM_SMP_SETTINGS
+        MENUITEM SEPARATOR
+        MENUITEM "编译(&L)",                    ID_BUILD_LINK
+        MENUITEM "查看编译脚本(&R)",            IDM_COMPILE_RESULT
+        MENUITEM "导出编译脚本(&E)...",         IDM_EXPORT
+    END
+    POPUP "帮助(&H)"
+    BEGIN
+        MENUITEM "关于 业务生成器(&A)...",      ID_APP_ABOUT
+    END
+END
+
+CG_IDR_POPUP_GO_PALETTE_BAR MENU DISCARDABLE 
+BEGIN
+    POPUP "_POPUP_"
+    BEGIN
+        MENUITEM "删除(&D)",                    ID_DELETE_SMP_ID
+    END
+END
+
+IDR_SCETYPE2 MENU PRELOAD DISCARDABLE 
+BEGIN
+    POPUP "文件(&F)"
+    BEGIN
+        MENUITEM "新的服务(&R)...\tCtrl+R",     IDM_PRJ_NEW
+        MENUITEM "打开服务(&V)...\tCtrl+V",     IDM_PRJ_OPEN
+        MENUITEM "保存服务(&D)\tCtrl+D",        IDM_PRJ_SAVE
+        MENUITEM SEPARATOR
+        MENUITEM "打印(&P)...\tCtrl+P",         ID_FILE_PRINT
+        MENUITEM "打印预览(&V)",                ID_FILE_PRINT_PREVIEW
+        MENUITEM "打印设置(&R)...",             ID_FILE_PRINT_SETUP
+        MENUITEM SEPARATOR
+        MENUITEM "退出(&X)",                    ID_APP_EXIT
+    END
+    POPUP "编辑(&E)"
+    BEGIN
+        MENUITEM "删除(&D)\tDEL",               ID_EDIT_CUT
+        MENUITEM "全部清除(&E)",                ID_EDIT_CLEAR_ALL
+    END
+    POPUP "查看(&V)"
+    BEGIN
+        MENUITEM "工具栏(&T)",                  ID_VIEW_TOOLBAR
+        MENUITEM "元素工具箱(&E)",              IDM_ELEMENT
+        MENUITEM "模板工具栏(&P)",              IDM_SMP
+        MENUITEM "状态栏(&S)",                  ID_VIEW_STATUS_BAR
+    END
+    POPUP "窗口(&W)"
+    BEGIN
+        MENUITEM "层叠(&C)",                    ID_WINDOW_CASCADE
+        MENUITEM "平铺(&T)",                    ID_WINDOW_TILE_HORZ
+        MENUITEM "排列图标(&A)",                ID_WINDOW_ARRANGE
+    END
+    POPUP "元素(&C)"
+    BEGIN
+        MENUITEM "开始(&B)",                    ID_CELL_START
+        MENUITEM "结束(&E)",                    ID_CELL_END
+        MENUITEM SEPARATOR
+        MENUITEM "变量申明(&C)",                ID_CELL_VAR
+        MENUITEM "变量赋值(&A)",                ID_CELL_ASSIGN
+        MENUITEM "比较(&C)",                    ID_CELL_IF
+        MENUITEM "运算(&M)",                    ID_CELL_ALGORITHM
+        MENUITEM SEPARATOR
+        MENUITEM "接收短信(&R)",                ID_CELL_RECVMSG
+        MENUITEM "发送短信(&S)",                ID_CELL_SENDMSG
+        MENUITEM SEPARATOR
+        MENUITEM "数据源(&D)",                  ID_CELL_DS
+        MENUITEM "存储过程(&P)",                ID_CELL_PROC
+        MENUITEM "SQL(&L)",                     ID_CELL_SQL
+        MENUITEM SEPARATOR
+        MENUITEM "动态库(&B)",                  ID_CELL_DLLLIB
+        MENUITEM "库函数调用(&F)",              ID_CELL_DLLCALL
+        MENUITEM SEPARATOR
+        MENUITEM "日志(&O)",                    ID_CELL_LOG
+        MENUITEM SEPARATOR
+        MENUITEM "文件(&I)",                    ID_CELL_FILE
+        MENUITEM SEPARATOR
+        MENUITEM "休眠(&Z)",                    ID_CELL_SLEEP
+    END
+    POPUP "模板(&S)"
+    BEGIN
+        MENUITEM "添加模板(&A)",                ID_BUTTON_SMP_DRAW
+        MENUITEM "删除模板(&D)\tDEL",           ID_BUTTON_SMP_DRAW_DEL
+    END
+    POPUP "编译(&C)"
+    BEGIN
+        MENUITEM "服务属性设置...(&T)",         IDM_SMP_SETTINGS
+        MENUITEM SEPARATOR
+        MENUITEM "编译(&O)",                    ID_BUILD_COMPILE
+        MENUITEM "连接(&L)...",                 ID_BUILD_LINK
+    END
+    POPUP "帮助(&H)"
+    BEGIN
+        MENUITEM "关于 业务生成器(&A)...",      ID_APP_ABOUT
+    END
+END
+
+MENU_POP_CELL MENU DISCARDABLE 
+BEGIN
+    POPUP "_POPUP_"
+    BEGIN
+        MENUITEM "剪切(&T)",                    IDM_CUT, INACTIVE
+        MENUITEM "复制(&C)",                    IDM_COPY
+        MENUITEM "粘贴(&P)",                    IDM_PASTE
+        MENUITEM "删除(&D)",                    ID_EDIT_CUT
+        MENUITEM SEPARATOR
+        MENUITEM "属性(&P)",                    IDM_PROPERTY
+    END
+END
+
+MENU_POP_CELL1 MENU DISCARDABLE 
+BEGIN
+    POPUP "_POPUP_"
+    BEGIN
+        MENUITEM "剪切(&T)",                    IDM_CUT, INACTIVE
+        MENUITEM "复制(&C)",                    IDM_COPY
+        MENUITEM "粘贴(&P)",                    IDM_PASTE
+        MENUITEM "删除(&D)",                    ID_EDIT_CUT
+    END
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Accelerator
+//
+
+IDR_MAINFRAME ACCELERATORS PRELOAD MOVEABLE PURE 
+BEGIN
+    "N",            IDM_PRJ_NEW,            VIRTKEY, CONTROL, NOINVERT
+    "O",            IDM_PRJ_OPEN,           VIRTKEY, CONTROL, NOINVERT
+    "P",            ID_FILE_PRINT,          VIRTKEY, CONTROL, NOINVERT
+    "Q",            IDM_DELETE_SMP,         VIRTKEY, CONTROL, NOINVERT
+    "S",            ID_FILE_SAVE,           VIRTKEY, CONTROL, NOINVERT
+    "S",            IDM_PRJ_SAVE,           VIRTKEY, CONTROL, NOINVERT
+    "V",            ID_EDIT_PASTE,          VIRTKEY, CONTROL, NOINVERT
+    VK_BACK,        ID_EDIT_UNDO,           VIRTKEY, ALT, NOINVERT
+    VK_DELETE,      ID_EDIT_CUT,            VIRTKEY, SHIFT, NOINVERT
+    VK_F6,          ID_NEXT_PANE,           VIRTKEY, NOINVERT
+    VK_F6,          ID_PREV_PANE,           VIRTKEY, SHIFT, NOINVERT
+    VK_INSERT,      ID_EDIT_COPY,           VIRTKEY, CONTROL, NOINVERT
+    VK_INSERT,      ID_EDIT_PASTE,          VIRTKEY, SHIFT, NOINVERT
+    "X",            ID_EDIT_CUT,            VIRTKEY, CONTROL, NOINVERT
+    "Z",            ID_EDIT_UNDO,           VIRTKEY, CONTROL, NOINVERT
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_PALETTE_BAR DIALOG DISCARDABLE  0, 0, 65, 234
+STYLE WS_CHILD
+FONT 10, "System"
+BEGIN
+END
+
+IDD_DIALOG_COMPILE1 DIALOG DISCARDABLE  0, 0, 232, 136
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "编译结果"
+FONT 10, "System"
+BEGIN
+    DEFPUSHBUTTON   "关闭",IDOK,205,125,25,11
+    EDITTEXT        IDC_EDIT_COMPILE,0,0,230,124,ES_MULTILINE | 
+                    ES_AUTOVSCROLL | ES_AUTOHSCROLL | WS_VSCROLL | 
+                    WS_HSCROLL
+END
+
+IDD_DIALOG_ALGORITHM DIALOG DISCARDABLE  0, 0, 223, 149
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "算术运算元素属性"
+FONT 9, "宋体"
+BEGIN
+    LTEXT           "运算表达式：",IDC_STATIC,15,5,49,8
+    EDITTEXT        IDC_EDIT_ALTORITHM_EXPRESS,16,16,155,15,ES_AUTOHSCROLL
+    PUSHBUTTON      "变量选择...",IDC_BUTTON_VARLISTOUT,16,36,49,12,BS_FLAT
+    LISTBOX         IDC_LIST_VARS,71,36,98,83,LBS_SORT | 
+                    LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_TABSTOP
+    DEFPUSHBUTTON   "确定",IDOK,58,126,48,14
+    PUSHBUTTON      "取消(&C)",IDCANCEL,117,126,47,14
+END
+
+IDD_DIALOG_ASSIGN DIALOG DISCARDABLE  0, 0, 187, 151
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "赋值元素属性"
+FONT 9, "宋体"
+BEGIN
+    DEFPUSHBUTTON   "确定",IDOK,43,133,47,14
+    PUSHBUTTON      "取消(&C)",IDCANCEL,100,133,47,14
+    LTEXT           "变量名：",IDC_STATIC,13,16,33,8
+    LTEXT           "变量值：",IDC_STATIC,13,34,33,8
+    EDITTEXT        IDC_EDIT_ASSIGN_VARVALUE,47,32,62,14,ES_AUTOHSCROLL
+    PUSHBUTTON      "变量选择...",IDC_BUTTON_ASSIGNLISTOUT,112,34,47,12,
+                    BS_FLAT
+    LISTBOX         IDC_LIST_ASSIGNVARS,47,50,110,76,LBS_SORT | 
+                    LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_TABSTOP
+    COMBOBOX        IDC_COMBO_VAR,47,17,110,133,CBS_DROPDOWN | CBS_SORT | 
+                    WS_VSCROLL | WS_TABSTOP
+END
+
+IDD_DIALOG_COMPILE DIALOG DISCARDABLE  0, 0, 238, 146
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "编译结果"
+FONT 10, "宋体"
+BEGIN
+    DEFPUSHBUTTON   "关闭",IDOK,197,132,37,14
+    EDITTEXT        IDC_EDIT_COMPILE,0,0,236,124,ES_MULTILINE | 
+                    ES_AUTOVSCROLL | ES_AUTOHSCROLL | WS_VSCROLL | 
+                    WS_HSCROLL
+END
+
+IDD_DIALOG_DLLCALL DIALOG DISCARDABLE  0, 0, 214, 191
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "动态链接库调用元素属性"
+FONT 9, "宋体"
+BEGIN
+    LTEXT           "使用库：",IDC_STATIC,9,8,33,8
+    LTEXT           "函数名：",IDC_STATIC,94,7,33,8
+    EDITTEXT        IDC_EDIT_DLLCALL_FUNCTION,127,5,61,12,ES_AUTOHSCROLL
+    PUSHBUTTON      "增加",IDC_BUTTON_ADD,53,64,41,14
+    PUSHBUTTON      "删除",IDC_BUTTON_DEL,105,64,43,14
+    GROUPBOX        "参数列表",IDC_STATIC,1,25,206,133
+    LTEXT           "类型",IDC_STATIC,14,37,17,8
+    LTEXT           "参数方向",IDC_STATIC,55,37,33,8
+    LTEXT           "值",IDC_STATIC,101,37,12,8
+    COMBOBOX        IDC_COMBO_LIBS,43,5,48,30,CBS_DROPDOWN | CBS_SORT | 
+                    WS_VSCROLL | WS_TABSTOP
+    COMBOBOX        IDC_COMBO_VAR,101,45,87,61,CBS_DROPDOWN | 
+                    CBS_AUTOHSCROLL | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    COMBOBOX        IDC_COMBO_TYPE,13,45,39,56,CBS_DROPDOWNLIST | CBS_SORT | 
+                    WS_VSCROLL | WS_TABSTOP
+    CONTROL         "List1",IDC_LIST_PARAMS,"SysListView32",LVS_REPORT | 
+                    LVS_SINGLESEL | WS_BORDER | WS_TABSTOP,13,85,186,64
+    DEFPUSHBUTTON   "确定",IDOK,57,165,44,14
+    PUSHBUTTON      "取消(&C)",IDCANCEL,113,165,44,14
+    COMBOBOX        IDC_COMBO_DIRECT,54,45,45,55,CBS_DROPDOWN | CBS_SORT | 
+                    WS_VSCROLL | WS_TABSTOP
+END
+
+IDD_DIALOG_DLLLIB DIALOG DISCARDABLE  0, 0, 187, 96
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "动态链接库元素属性"
+FONT 9, "宋体"
+BEGIN
+    LTEXT           "动态链接库文件名：",IDC_STATIC,8,20,73,8
+    EDITTEXT        IDC_EDIT_DLLLIB_FILENAME,22,33,146,14,ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "确定",IDOK,39,67,47,14
+    PUSHBUTTON      "取消(&C)",IDCANCEL,92,67,47,14
+END
+
+IDD_DIALOG_DS DIALOG DISCARDABLE  0, 0, 181, 97
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "数据源元素属性"
+FONT 9, "宋体"
+BEGIN
+    LTEXT           "数据库服务名：",IDC_STATIC,15,13,59,8
+    LTEXT           "用户名：",IDC_STATIC,39,31,34,8
+    LTEXT           "密码：",IDC_STATIC,47,45,25,8
+    EDITTEXT        IDC_EDIT_DS_DBNAME,78,9,65,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_DS_USER,78,26,65,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_DS_PASSWD,78,43,65,14,ES_PASSWORD | 
+                    ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "确定",IDOK,38,71,47,14
+    PUSHBUTTON      "取消(&C)",IDCANCEL,93,71,47,14
+END
+
+IDD_DIALOG_FILE DIALOG DISCARDABLE  0, 0, 207, 169
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "文件元素属性"
+FONT 9, "宋体"
+BEGIN
+    LTEXT           "文件名：",IDC_STATIC,9,14,35,8
+    LTEXT           "变量：",IDC_STATIC,17,30,27,8
+    CONTROL         "将文件内容编码",IDC_CHECK_FILE_ENCODE,"Button",
+                    BS_AUTOCHECKBOX | WS_TABSTOP,15,44,72,10
+    EDITTEXT        IDC_EDIT_FILE_FILENAME,46,9,72,14,ES_AUTOHSCROLL
+    LISTBOX         IDC_LIST_FILES,123,26,70,102,LBS_SORT | 
+                    LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "变量选择...",IDC_BUTTON_FILELISTOUT,122,11,47,13,
+                    BS_FLAT
+    DEFPUSHBUTTON   "确定",IDOK,49,139,49,14
+    PUSHBUTTON      "取消(&C)",IDCANCEL,108,139,49,14
+    COMBOBOX        IDC_COMBO_VAR,46,27,72,130,CBS_DROPDOWN | CBS_SORT | 
+                    WS_VSCROLL | WS_TABSTOP
+END
+
+IDD_DIALOG_IF DIALOG DISCARDABLE  0, 0, 201, 163
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "条件元素属性"
+FONT 9, "宋体"
+BEGIN
+    LTEXT           "条件表达式：",IDC_STATIC,9,6,49,8
+    EDITTEXT        IDC_EDIT_IF_CONDITION,9,19,166,45,ES_MULTILINE | 
+                    ES_AUTOVSCROLL | WS_VSCROLL
+    PUSHBUTTON      "变量选择...",IDC_BUTTON_VARLISTOUT,9,67,49,12,BS_FLAT
+    LISTBOX         IDC_LIST_VARS,10,82,131,73,LBS_SORT | 
+                    LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_TABSTOP
+    DEFPUSHBUTTON   "确定",IDOK,147,125,49,14
+    PUSHBUTTON      "取消(&C)",IDCANCEL,147,144,49,14
+END
+
+IDD_DIALOG_LOG DIALOG DISCARDABLE  0, 0, 203, 167
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Log元素属性"
+FONT 9, "宋体"
+BEGIN
+    LTEXT           "Log 内容：",IDC_STATIC,10,5,44,8
+    EDITTEXT        IDC_EDIT_LOG_MSG,14,17,181,54,ES_MULTILINE | 
+                    ES_AUTOVSCROLL | WS_VSCROLL
+    PUSHBUTTON      "变量选择...",IDC_BUTTON_VARLISTOUT,14,74,47,12,BS_FLAT
+    LISTBOX         IDC_LIST_VARS,13,90,127,75,LBS_SORT | 
+                    LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_HSCROLL | 
+                    WS_TABSTOP
+    DEFPUSHBUTTON   "确定",IDOK,150,128,48,14
+    PUSHBUTTON      "取消(&C)",IDCANCEL,150,145,48,14
+END
+
+IDD_DIALOG_PROC DIALOG DISCARDABLE  0, 0, 242, 183
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "数据库存储过程元素属性"
+FONT 9, "宋体"
+BEGIN
+    LTEXT           "数据源：",IDC_STATIC,8,9,32,8
+    LTEXT           "存储过程名：",IDC_STATIC,109,10,49,8
+    EDITTEXT        IDC_EDIT_PROC_NAME,160,7,58,14,ES_AUTOHSCROLL
+    PUSHBUTTON      "增加",IDC_BUTTON_ADD,59,67,41,14
+    PUSHBUTTON      "删除",IDC_BUTTON_DEL,112,67,41,14
+    GROUPBOX        "参数列表",IDC_STATIC,8,28,223,127
+    LTEXT           "类型",IDC_STATIC,15,42,17,8
+    LTEXT           "参数方向",IDC_STATIC,56,42,33,8
+    LTEXT           "值",IDC_STATIC,102,42,12,8
+    COMBOBOX        IDC_COMBO_VAR,102,50,87,61,CBS_DROPDOWN | 
+                    CBS_AUTOHSCROLL | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    COMBOBOX        IDC_COMBO_TYPE,14,50,39,56,CBS_DROPDOWNLIST | CBS_SORT | 
+                    WS_VSCROLL | WS_TABSTOP
+    CONTROL         "List1",IDC_LIST_PARAMS,"SysListView32",LVS_REPORT | 
+                    LVS_SINGLESEL | WS_BORDER | WS_TABSTOP,19,85,200,64
+    COMBOBOX        IDC_COMBO_DSS,43,7,57,70,CBS_DROPDOWN | CBS_SORT | 
+                    WS_VSCROLL | WS_TABSTOP
+    DEFPUSHBUTTON   "确定",IDOK,65,160,49,15
+    PUSHBUTTON      "取消(&C)",IDCANCEL,130,160,49,15
+    COMBOBOX        IDC_COMBO_DIRECT,56,50,42,81,CBS_DROPDOWN | CBS_SORT | 
+                    WS_VSCROLL | WS_TABSTOP
+END
+
+IDD_DIALOG_RECVMSG DIALOG DISCARDABLE  0, 0, 261, 185
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "接收短信元素属性"
+FONT 9, "宋体"
+BEGIN
+    LTEXT           "短信命令：",IDC_STATIC,9,7,40,8
+    LTEXT           "分格符：",IDC_STATIC,195,7,32,8
+    LTEXT           "参数个数：",IDC_STATIC,156,65,40,8,NOT WS_VISIBLE | 
+                    WS_DISABLED
+    EDITTEXT        IDC_EDIT_CMD,51,7,42,12,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_SEPERATE,227,7,18,12,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_COUNTS,225,65,23,12,ES_AUTOHSCROLL | NOT 
+                    WS_VISIBLE | WS_DISABLED
+    PUSHBUTTON      "增加",IDC_BUTTON_ADD,57,62,45,14
+    PUSHBUTTON      "删除",IDC_BUTTON_DEL,111,62,44,14
+    GROUPBOX        "参数列表",IDC_STATIC,6,28,241,130
+    LTEXT           "类型",IDC_STATIC,16,44,17,8
+    LTEXT           "值",IDC_STATIC,96,44,12,8
+    COMBOBOX        IDC_COMBO_VAR,110,42,87,61,CBS_DROPDOWN | 
+                    CBS_AUTOHSCROLL | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    COMBOBOX        IDC_COMBO_TYPE,36,42,39,56,CBS_DROPDOWNLIST | CBS_SORT | 
+                    WS_VSCROLL | WS_TABSTOP
+    CONTROL         "List1",IDC_LIST_PARAMS,"SysListView32",LVS_REPORT | 
+                    LVS_SINGLESEL | WS_BORDER | WS_TABSTOP,19,83,216,64
+    DEFPUSHBUTTON   "确定",IDOK,71,163,48,14
+    PUSHBUTTON      "取消(&C)",IDCANCEL,131,163,48,14
+    CONTROL         "大小写敏感",IDC_CHECK_SENSITIVITY,"Button",
+                    BS_AUTOCHECKBOX | WS_TABSTOP,113,7,74,10
+END
+
+IDD_DIALOG_SENDMSG DIALOG DISCARDABLE  0, 0, 262, 167
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "发送短信元素属性"
+FONT 9, "宋体"
+BEGIN
+    LTEXT           "目标号码：",IDC_STATIC,7,10,41,8
+    LTEXT           "短信内容：",IDC_STATIC,7,27,41,8
+    CONTROL         "将短信内容解码",IDC_CHECK_DECODE,"Button",
+                    BS_AUTOCHECKBOX | WS_TABSTOP,9,122,72,10
+    EDITTEXT        IDC_EDIT_SENDMSG_SENDTO,49,7,76,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_SENDMSG_CONTENT,9,41,117,74,ES_MULTILINE | 
+                    ES_AUTOVSCROLL | WS_VSCROLL
+    PUSHBUTTON      "...",IDC_BUTTON_RECVLISTOUT,127,10,14,11,BS_FLAT
+    PUSHBUTTON      "...",IDC_BUTTON_VARLISTOUT,128,53,15,11,BS_FLAT
+    LISTBOX         IDC_LIST_RECV,144,9,109,37,LBS_SORT | 
+                    LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_TABSTOP
+    LISTBOX         IDC_LIST_VARS,144,54,108,62,LBS_SORT | 
+                    LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_TABSTOP
+    DEFPUSHBUTTON   "确定",IDOK,77,147,48,14
+    PUSHBUTTON      "取消(&C)",IDCANCEL,134,147,48,14
+    CONTROL         "在手机上直接显示短信息",IDC_CHECK_DISPLAY,"Button",
+                    BS_AUTOCHECKBOX | NOT WS_VISIBLE | WS_DISABLED | 
+                    WS_TABSTOP,90,122,104,10
+END
+
+IDD_DIALOG_SLEEP DIALOG DISCARDABLE  0, 0, 203, 97
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "延时等待元素属性"
+FONT 9, "宋体"
+BEGIN
+    LTEXT           "延时周期：",IDC_STATIC,16,20,41,8
+    EDITTEXT        IDC_EDIT_SLEEP_PERIOD,60,17,40,14,ES_AUTOHSCROLL
+    LTEXT           "(微秒: 1/1,000,000秒)",IDC_STATIC,102,20,86,8
+    DEFPUSHBUTTON   "确定",IDOK,37,65,49,14
+    PUSHBUTTON      "取消(&C)",IDCANCEL,95,65,49,14
+END
+
+IDD_DIALOG_SMP DIALOG DISCARDABLE  0, 0, 294, 175
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "模板属性设置"
+FONT 9, "宋体"
+BEGIN
+    DEFPUSHBUTTON   "确定",IDOK,237,24,50,14
+    PUSHBUTTON      "取消(&C)",IDCANCEL,237,41,50,14
+    LTEXT           "名字(&N)：",IDC_STATIC,13,14,38,8
+    EDITTEXT        IDC_EDIT1,51,11,40,14,ES_AUTOHSCROLL | ES_READONLY
+    CONTROL         "List1",IDC_LIST1,"SysListView32",LVS_REPORT | WS_BORDER | 
+                    WS_TABSTOP,15,47,200,112
+    PUSHBUTTON      "增加(&A)",IDC_BUTTON1,237,69,50,14
+    PUSHBUTTON      "修改(&M)",IDC_BUTTON2,237,88,50,14
+    PUSHBUTTON      "删除(&D)",IDC_BUTTON3,237,107,50,14
+    LTEXT           "起止标志(&F)：",IDC_STATIC,97,14,53,8
+    COMBOBOX        IDC_COMBO2,152,14,73,105,CBS_DROPDOWNLIST | CBS_SORT | 
+                    WS_VSCROLL | WS_TABSTOP
+    GROUPBOX        "模板之间的关系:",IDC_STATIC,7,32,217,136
+END
+
+IDD_DIALOG_SMP_DETAIL DIALOG DISCARDABLE  0, 0, 193, 89
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "模板关系设置"
+FONT 9, "宋体"
+BEGIN
+    RTEXT           "接收的消息(&M):",IDC_STATIC,27,12,56,8
+    EDITTEXT        IDC_EDIT_MESSAGE,93,12,68,14,ES_AUTOHSCROLL
+    RTEXT           "执行模板名字(&N):",IDC_STATIC,16,34,67,8
+    COMBOBOX        IDC_COMBO_NAME,93,34,68,75,CBS_DROPDOWNLIST | CBS_SORT | 
+                    WS_VSCROLL | WS_TABSTOP
+    DEFPUSHBUTTON   "确定",IDOK,42,59,50,14
+    PUSHBUTTON      "取消(&C)",IDCANCEL,102,59,50,14
+END
+
+IDD_DIALOG_SQL DIALOG DISCARDABLE  0, 0, 242, 193
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "SQL操作语句元素属性"
+FONT 9, "宋体"
+BEGIN
+    LTEXT           "数据源：",IDC_STATIC,9,10,33,8
+    LTEXT           "SQL语句：",IDC_STATIC,6,28,37,8
+    EDITTEXT        IDC_EDIT_SQL_EXECSQL,45,28,167,67,ES_MULTILINE | 
+                    ES_AUTOVSCROLL | WS_VSCROLL
+    PUSHBUTTON      "变量选择...",IDC_BUTTON_VARLIST,3,99,47,11,BS_FLAT
+    LISTBOX         IDC_LIST_VARS,52,99,125,67,LBS_SORT | 
+                    LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_TABSTOP
+    COMBOBOX        IDC_COMBO_DSS,45,8,68,52,CBS_DROPDOWN | CBS_SORT | 
+                    WS_VSCROLL | WS_TABSTOP
+    DEFPUSHBUTTON   "确定",IDOK,70,170,49,14
+    PUSHBUTTON      "取消(&C)",IDCANCEL,125,170,50,14
+END
+
+IDD_DIALOG_TEST DIALOGEX 0, 0, 198, 143
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "测试 Test"
+FONT 9, "宋体", 0, 0, 0x1
+BEGIN
+    DEFPUSHBUTTON   "确定",IDOK,45,114,50,14
+    PUSHBUTTON      "取消",IDCANCEL,103,113,50,14
+    LTEXT           "变量选择：",IDC_STATIC,12,11,41,8
+    EDITTEXT        IDC_EDIT_VARNAME,55,9,72,14,ES_AUTOHSCROLL
+    PUSHBUTTON      "...",IDC_BUTTON_LISTOUT,129,9,14,14
+    LISTBOX         IDC_LIST_VARS,55,27,118,77,LBS_SORT | 
+                    LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_TABSTOP,
+                    WS_EX_TRANSPARENT | WS_EX_CLIENTEDGE
+END
+
+IDD_DIALOG_VAR DIALOG DISCARDABLE  0, 0, 203, 161
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "变量定义元素属性"
+FONT 9, "宋体"
+BEGIN
+    LTEXT           "变量名：",IDC_STATIC,17,13,33,11
+    LTEXT           "变量类型：",IDC_STATIC,9,31,41,8
+    LTEXT           "变量初值：",IDC_STATIC,9,46,42,8
+    EDITTEXT        IDC_EDIT_VARNAME,54,10,65,14,ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_VARVALUE,54,44,55,12,ES_AUTOHSCROLL
+    PUSHBUTTON      "...",IDC_BUTTON_TYPELISTOUT,109,44,14,11,BS_FLAT
+    LISTBOX         IDC_LIST_TYPES,54,60,135,69,LBS_SORT | 
+                    LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_TABSTOP
+    COMBOBOX        IDC_COMBO_TYPE,54,27,65,44,CBS_DROPDOWNLIST | CBS_SORT | 
+                    WS_VSCROLL | WS_TABSTOP
+    DEFPUSHBUTTON   "确定",IDOK,27,139,47,14
+    PUSHBUTTON      "取消(&C)",IDCANCEL,80,139,47,14
+END
+
+IDD_ABOUTBOX DIALOG DISCARDABLE  0, 0, 214, 109
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "智能短信平台业务生成器"
+FONT 9, "宋体"
+BEGIN
+    ICON            IDR_MAINFRAME,IDC_STATIC,7,7,21,21
+    LTEXT           "版权所有 (c) 2003-2005",IDC_STATIC,71,60,88,11
+    DEFPUSHBUTTON   "确定",IDOK,154,88,53,14,WS_GROUP
+    LTEXT           "",IDC_STATIC_VERSION,104,31,83,8
+    LTEXT           "智能短信平台业务生成器",IDC_STATIC_TITLE,51,13,143,12
+    LTEXT           "Version",IDC_STATIC,73,31,31,8,SS_NOPREFIX
+    LTEXT           "深圳市国顺电子技术开发有限公司",IDC_STATIC,75,46,120,11
+END
+
+IDD_DIALOG_HEAD DIALOG DISCARDABLE  0, 0, 276, 183
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "服务属性设置"
+FONT 9, "宋体"
+BEGIN
+    RTEXT           "虚拟SP号码(&V)：",IDC_STATIC,14,7,66,11
+    EDITTEXT        IDC_EDIT1,88,7,45,14,ES_AUTOHSCROLL
+    RTEXT           "服务号码(&S)：",IDC_STATIC,14,26,66,12
+    EDITTEXT        IDC_EDIT2,88,26,45,14,ES_AUTOHSCROLL
+    RTEXT           "计费用户类型(&U)：",IDC_STATIC,7,45,73,8
+    COMBOBOX        IDC_COMBO1,88,45,174,96,CBS_DROPDOWNLIST | CBS_SORT | 
+                    WS_VSCROLL | WS_TABSTOP
+    RTEXT           "资费类别(&T)：",IDC_STATIC,14,62,66,8
+    COMBOBOX        IDC_COMBO3,88,62,174,81,CBS_DROPDOWNLIST | CBS_SORT | 
+                    WS_VSCROLL | WS_TABSTOP
+    RTEXT           "信息费用(&D)：",IDC_STATIC,14,79,66,8
+    EDITTEXT        IDC_EDIT6,88,79,45,14,ES_AUTOHSCROLL
+    LTEXT           "(人民币:分)",IDC_STATIC,139,82,45,8
+    RTEXT           "说明(&I)：",IDC_STATIC,14,98,66,8
+    EDITTEXT        IDC_EDIT7,88,98,174,41,ES_MULTILINE | ES_AUTOVSCROLL | 
+                    WS_VSCROLL
+    DEFPUSHBUTTON   "确定",IDOK,88,162,50,14
+    PUSHBUTTON      "取消(&C)",IDCANCEL,144,162,50,14
+END
+
+IDD_DIALOG_NEWPRJ DIALOG DISCARDABLE  0, 0, 274, 97
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "新建服务"
+FONT 9, "宋体"
+BEGIN
+    DEFPUSHBUTTON   "确定",IDOK,162,76,50,14
+    PUSHBUTTON      "取消(&C)",IDCANCEL,216,76,50,14
+    LTEXT           "服务文件名(&F):",IDC_STATIC,61,7,57,8
+    ICON            IDR_MAINFRAME,IDC_STATIC,7,7,21,21
+    EDITTEXT        IDC_EDIT1,61,21,152,14,ES_AUTOHSCROLL
+    LTEXT           "目录(&D):",IDC_STATIC,61,41,33,8
+    EDITTEXT        IDC_EDIT2,61,55,151,14,ES_AUTOHSCROLL
+    PUSHBUTTON      "选择(&S)...",IDC_BUTTON1,217,55,50,14
+END
+
+
+#ifndef _MAC
+/////////////////////////////////////////////////////////////////////////////
+//
+// Version
+//
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,0,0,1
+ PRODUCTVERSION 1,0,0,1
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x4L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404b0"
+        BEGIN
+            VALUE "Comments", "\0"
+            VALUE "CompanyName", "\0"
+            VALUE "FileDescription", "SCE Microsoft 基础类应用程序\0"
+            VALUE "FileVersion", "1, 0, 0, 1\0"
+            VALUE "InternalName", "SCE\0"
+            VALUE "LegalCopyright", "版权所有 (C) 2002\0"
+            VALUE "LegalTrademarks", "\0"
+            VALUE "OriginalFilename", "SCE.EXE\0"
+            VALUE "PrivateBuild", "\0"
+            VALUE "ProductName", "SCE 应用程序\0"
+            VALUE "ProductVersion", "1, 0, 0, 1\0"
+            VALUE "SpecialBuild", "\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x804, 1200
+    END
+END
+
+#endif    // !_MAC
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO DISCARDABLE 
+BEGIN
+    IDD_PALETTE_BAR, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 58
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 227
+    END
+
+    IDD_DIALOG_COMPILE1, DIALOG
+    BEGIN
+        RIGHTMARGIN, 230
+        BOTTOMMARGIN, 135
+    END
+
+    IDD_DIALOG_ALGORITHM, DIALOG
+    BEGIN
+        TOPMARGIN, 1
+        BOTTOMMARGIN, 148
+    END
+
+    IDD_DIALOG_ASSIGN, DIALOG
+    BEGIN
+        LEFTMARGIN, 1
+        RIGHTMARGIN, 185
+        BOTTOMMARGIN, 150
+    END
+
+    IDD_DIALOG_COMPILE, DIALOG
+    BEGIN
+        RIGHTMARGIN, 236
+        BOTTOMMARGIN, 145
+    END
+
+    IDD_DIALOG_DLLCALL, DIALOG
+    BEGIN
+        LEFTMARGIN, 1
+        RIGHTMARGIN, 212
+        BOTTOMMARGIN, 189
+    END
+
+    IDD_DIALOG_DLLLIB, DIALOG
+    BEGIN
+        RIGHTMARGIN, 185
+        BOTTOMMARGIN, 94
+    END
+
+    IDD_DIALOG_DS, DIALOG
+    BEGIN
+        LEFTMARGIN, 1
+        RIGHTMARGIN, 179
+        BOTTOMMARGIN, 96
+    END
+
+    IDD_DIALOG_FILE, DIALOG
+    BEGIN
+        LEFTMARGIN, 1
+        RIGHTMARGIN, 206
+        TOPMARGIN, 1
+        BOTTOMMARGIN, 167
+    END
+
+    IDD_DIALOG_IF, DIALOG
+    BEGIN
+        LEFTMARGIN, 1
+        RIGHTMARGIN, 199
+    END
+
+    IDD_DIALOG_LOG, DIALOG
+    BEGIN
+        LEFTMARGIN, 1
+        RIGHTMARGIN, 201
+        BOTTOMMARGIN, 165
+    END
+
+    IDD_DIALOG_PROC, DIALOG
+    BEGIN
+        LEFTMARGIN, 1
+        RIGHTMARGIN, 240
+        BOTTOMMARGIN, 181
+    END
+
+    IDD_DIALOG_RECVMSG, DIALOG
+    BEGIN
+        RIGHTMARGIN, 258
+        BOTTOMMARGIN, 183
+    END
+
+    IDD_DIALOG_SENDMSG, DIALOG
+    BEGIN
+        LEFTMARGIN, 1
+        RIGHTMARGIN, 260
+        BOTTOMMARGIN, 162
+    END
+
+    IDD_DIALOG_SLEEP, DIALOG
+    BEGIN
+        LEFTMARGIN, 1
+        RIGHTMARGIN, 201
+        TOPMARGIN, 1
+        BOTTOMMARGIN, 95
+    END
+
+    IDD_DIALOG_SMP, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 287
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 168
+    END
+
+    IDD_DIALOG_SMP_DETAIL, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 186
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 82
+    END
+
+    IDD_DIALOG_SQL, DIALOG
+    BEGIN
+        RIGHTMARGIN, 241
+        BOTTOMMARGIN, 192
+    END
+
+    IDD_DIALOG_TEST, DIALOG
+    BEGIN
+        LEFTMARGIN, 1
+        RIGHTMARGIN, 197
+        BOTTOMMARGIN, 141
+    END
+
+    IDD_DIALOG_VAR, DIALOG
+    BEGIN
+        RIGHTMARGIN, 202
+        BOTTOMMARGIN, 160
+    END
+
+    IDD_ABOUTBOX, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 207
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 102
+    END
+
+    IDD_DIALOG_HEAD, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 269
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 176
+    END
+
+    IDD_DIALOG_NEWPRJ, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 267
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 90
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog Info
+//
+
+IDD_DIALOG_SMP DLGINIT
+BEGIN
+    IDC_COMBO2, 0x403, 5, 0
+0xd0d6, 0xe4bc, "\000" 
+    IDC_COMBO2, 0x403, 5, 0
+0xaabf, 0xbcca, "\000" 
+    IDC_COMBO2, 0x403, 5, 0
+0xe1bd, 0xf8ca, "\000" 
+    0
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE PRELOAD DISCARDABLE 
+BEGIN
+    IDR_MAINFRAME           "智能短信平台业务生成器"
+    IDR_SCETYPE             "\n智能短信平台业务生成器\n智能短信平台业务生成器\nService Files(*.msf)\n.msf\nMSF\nMSF Document"
+    IDS_CURRENT_SERVICE     "                                                                                 "
+END
+
+STRINGTABLE PRELOAD DISCARDABLE 
+BEGIN
+    AFX_IDS_APP_TITLE       "短信智能平台业务生成器"
+    AFX_IDS_IDLEMESSAGE     "就绪"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    ID_INDICATOR_EXT        "扩展名"
+    ID_INDICATOR_CAPS       "大写"
+    ID_INDICATOR_NUM        "数字"
+    ID_INDICATOR_SCRL       "滚动"
+    ID_INDICATOR_OVR        "改写"
+    ID_INDICATOR_REC        "记录"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    ID_FILE_NEW             "建立新文档\n新建"
+    ID_FILE_OPEN            "打开一个现有文档\n打开"
+    ID_FILE_CLOSE           "关闭活动文档\n关闭"
+    ID_FILE_SAVE            "保存活动文档\n保存"
+    ID_FILE_SAVE_AS         "将活动文档以一个新文件名保存\n另存为"
+    ID_FILE_PAGE_SETUP      "改变打印选项\n页面设置"
+    ID_FILE_PRINT_SETUP     "改变打印机及打印选项\n打印设置"
+    ID_FILE_PRINT           "打印活动文档\n打印"
+    ID_FILE_PRINT_PREVIEW   "显示整页\n打印预览"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    ID_APP_ABOUT            "显示程序信息，版本号和版权\n关于"
+    ID_APP_EXIT             "退出应用程序；提示保存文档\n退出"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    ID_FILE_MRU_FILE1       "打开该文档"
+    ID_FILE_MRU_FILE2       "打开该文档"
+    ID_FILE_MRU_FILE3       "打开该文档"
+    ID_FILE_MRU_FILE4       "打开该文档"
+    ID_FILE_MRU_FILE5       "打开该文档"
+    ID_FILE_MRU_FILE6       "打开该文档"
+    ID_FILE_MRU_FILE7       "打开该文档"
+    ID_FILE_MRU_FILE8       "打开该文档"
+    ID_FILE_MRU_FILE9       "打开该文档"
+    ID_FILE_MRU_FILE10      "打开该文档"
+    ID_FILE_MRU_FILE11      "打开该文档"
+    ID_FILE_MRU_FILE12      "打开该文档"
+    ID_FILE_MRU_FILE13      "打开该文档"
+    ID_FILE_MRU_FILE14      "打开该文档"
+    ID_FILE_MRU_FILE15      "打开该文档"
+    ID_FILE_MRU_FILE16      "打开该文档"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    ID_NEXT_PANE            "切换到下一个窗格\n下一窗格"
+    ID_PREV_PANE            "切换回前一个窗格\n前一窗格"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    ID_WINDOW_NEW           "为活动文档打开另一个窗口\n新建窗口"
+    ID_WINDOW_ARRANGE       "将图标排列在窗口底部\n排列图标"
+    ID_WINDOW_CASCADE       "排列窗口成相互重叠\n层叠窗口"
+    ID_WINDOW_TILE_HORZ     "排列窗口成互不重叠\n平铺窗口"
+    ID_WINDOW_TILE_VERT     "排列窗口成互不重叠\n平铺窗口"
+    ID_WINDOW_SPLIT         "将活动的窗口分隔成窗格\n分隔"
+    ID_FILE_MRU_MYFILE6     "打开该文档"
+    ID_FILE_MRU_MYFILE7     "打开该文档"
+    ID_FILE_MRU_MYFILE8     "打开该文档"
+    ID_FILE_MRU_MYFILE9     "打开该文档"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    ID_EDIT_CLEAR           "删除被选对象\nDEL"
+    ID_EDIT_CLEAR_ALL       "全部删除\n全部删除"
+    ID_EDIT_COPY            "复制被选对象并将其置于剪贴板上\n复制"
+    ID_EDIT_CUT             "删除选中的图形对象\n删除"
+    ID_EDIT_FIND            "查找指定的正文\n查找"
+    ID_EDIT_PASTE           "插入剪贴板内容\n粘贴"
+    ID_FILE_MRU_MYFILE1     "打开该文档"
+    ID_FILE_MRU_MYFILE2     "打开该文档"
+    ID_EDIT_REPEAT          "重复上一步操作\n重复"
+    ID_EDIT_REPLACE         "用不同的正文替换指定的正文\n替换"
+    ID_EDIT_SELECT_ALL      "选择整个文档\n选择全部"
+    ID_EDIT_UNDO            "撤消最后一步操作\n撤消"
+    ID_EDIT_REDO            "重新执行先前已撤消的操作\n重新执行"
+    ID_FILE_MRU_MYFILE3     "打开该文档"
+    ID_FILE_MRU_MYFILE4     "打开该文档"
+    ID_FILE_MRU_MYFILE5     "打开该文档"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    ID_VIEW_TOOLBAR         "显示或隐藏工具栏\n显隐工具栏"
+    ID_VIEW_STATUS_BAR      "显示或隐藏状态栏\n显隐状态栏"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    AFX_IDS_SCSIZE          "改变窗口大小"
+    AFX_IDS_SCMOVE          "改变窗口位置"
+    AFX_IDS_SCMINIMIZE      "将窗口缩小成图标"
+    AFX_IDS_SCMAXIMIZE      "把窗口放大到最大尺寸"
+    AFX_IDS_SCNEXTWINDOW    "切换到下一个文档窗口"
+    AFX_IDS_SCPREVWINDOW    "切换到先前的文档窗口"
+    AFX_IDS_SCCLOSE         "关闭活动的窗口并提示保存所有文档"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    AFX_IDS_SCRESTORE       "把窗口恢复到正常大小"
+    AFX_IDS_SCTASKLIST      "激活任务表"
+    AFX_IDS_MDICHILD        "激活该窗口"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    AFX_IDS_PREVIEW_CLOSE   "关闭打印预览模式\n取消预阅"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    ID_CELL_RECVMSG         "接收短信元素\n接收短信元素"
+    ID_CELL_SENDMSG         "发送短信元素\n发送短信元素"
+    ID_VIEW_SCALESUB10      "缩小视图\n缩小视图"
+    ID_VIEW_SCALEADD10      "放大视图\n放大视图"
+    ID_VIEW_SCALE100        "正常比例\n正常比例"
+    ID_VIEW_SCALETOFIT      "扩展到整个画面\n扩展到整个画面"
+    ID_VIEW_SUPERZOOM       "放大镜\n放大镜"
+    ID_CELL_START           "一个业务中只能有一个开始元素\n开始元素"
+    ID_CELL_END             "一个业务中只能有一个结束元素\n结束元素"
+    ID_BUILD_COMPILE        "编译\n编译"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    ID_BUILD_LINK           "编译\n编译"
+    ID_CELL_VAR             "变量申明元素\n变量申明元素"
+    ID_CELL_ASSIGN          "变量赋值元素\n变量赋值元素"
+    ID_CELL_IF              "比较元素\n比较元素"
+    ID_BUTTON_VAR           "运算元素\n运算元素"
+    ID_CELL_DS              "数据源元素\n数据源元素"
+    ID_CELL_PROC            "存储过程元素\n存储过程元素"
+    ID_CELL_SQL             "SQL元素\nSQL元素"
+    ID_CELL_DLLLIB          "动态库元素\n动态库元素"
+    ID_CELL_DLLCALL         "库函数调用元素\n库函数调用元素"
+    ID_CELL_LOG             "日志元素\n日志元素"
+    ID_CELL_FILE            "铃声图片文件元素\n铃声图片文件元素"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDM_ELEMENT             "显示或隐藏元素工具箱\n显隐元素工具箱"
+    IDM_SMP                 "显示或隐藏工具栏\n显隐工具栏"
+    ID_BUTTON_SMP_DRAW      "添加一个新的模板\n添加一个新的模板"
+    IDM_PRJ_NEW             "新建工程文件\n新建工程文件"
+    IDM_PRJ_OPEN            "打开工程文件\n打开工程文件"
+    IDM_PRJ_SAVE            "保存工程文件\n保存工程文件"
+    IDM_DELETE_SMP          "删除一个SMP\n删除一个SMP"
+    ID_DELETE_SMP_ID        "删除选中的图形对象\n删除"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDM_GRID                "背景为格子类型\n背景为格子类型"
+    ID_CELL_SLEEP           "休眠元素\n休眠元素"
+    ID_BUTTON_SMP_DRAW_DEL  "删除一个模板\n删除一个模板"
+    IDM_SMP_SETTINGS        "设置服务的基本属性\n设置服务的基本属性"
+    IDM_COMPILE_OUT         "查看编译输出\n查看编译输出"
+    IDM_COMPILE_RESULT      "查看编译脚本\n查看编译脚本"
+    IDM_EXPORT              "导出编译脚本\n导出编译脚本"
+    IDM_PROPERTY            "元素的属性\n元素的属性"
+    IDM_CUT                 "剪切\n剪切"
+    IDM_COPY                "复制\n复制"
+    IDM_PASTE               "粘贴\n粘贴"
+END
+
+#endif    // Chinese (P.R.C.) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+/////////////////////////////////////////////////////////////////////////////
+// English (U.S.) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+#endif //_WIN32
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Menu
+//
+
+IDR_GOPALTYPE MENU PRELOAD DISCARDABLE 
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "&New\tCtrl+N",                ID_FILE_NEW
+        MENUITEM "&Open...\tCtrl+O",            ID_FILE_OPEN
+        MENUITEM "&Close",                      ID_FILE_CLOSE
+        MENUITEM "&Save\tCtrl+S",               ID_FILE_SAVE
+        MENUITEM "Save &As...",                 ID_FILE_SAVE_AS
+        MENUITEM SEPARATOR
+        MENUITEM "&Print...\tCtrl+P",           ID_FILE_PRINT
+        MENUITEM "Print Pre&view",              ID_FILE_PRINT_PREVIEW
+        MENUITEM "P&rint Setup...",             ID_FILE_PRINT_SETUP
+        MENUITEM SEPARATOR
+        MENUITEM "Recent File",                 ID_FILE_MRU_FILE1, GRAYED
+        MENUITEM SEPARATOR
+        MENUITEM "Dialog Test...",              ID_FILE_GODIALOG
+        MENUITEM SEPARATOR
+        MENUITEM "E&xit",                       ID_APP_EXIT
+    END
+    POPUP "&Edit"
+    BEGIN
+        MENUITEM "&Delete\tDEL",                ID_EDIT_CLEAR
+        MENUITEM "Clear &All",                  ID_EDIT_CLEAR_ALL
+        MENUITEM SEPARATOR
+        MENUITEM "Auto &Layout",                ID_FILE_AUTOLAYOUT
+    END
+    POPUP "&View"
+    BEGIN
+        MENUITEM "&Toolbar",                    ID_VIEW_TOOLBAR
+        MENUITEM "&Status Bar",                 ID_VIEW_STATUS_BAR
+        MENUITEM "&Palette Bar",                ID_VIEW_PALETTE_BAR
+        MENUITEM "Use Bitmap Cache",            ID_VIEW_USEBITMAPCACHE
+        MENUITEM "Use Double Buffering",        ID_VIEW_USEDOUBLEBUFFERING
+        MENUITEM SEPARATOR
+        MENUITEM "Scale 50%",                   ID_VIEW_SCALE50
+        MENUITEM "Scale 100%",                  32799
+        MENUITEM "Scale 200%",                  ID_VIEW_SCALE200
+        MENUITEM "Scale to Fit",                32858
+        MENUITEM SEPARATOR
+        MENUITEM "Scale -10%",                  32857
+        MENUITEM "Scale +10%",                  32856
+        MENUITEM "Super Zoom",                  32855
+    END
+    POPUP "&Grid"
+    BEGIN
+        MENUITEM "&Dimensions...",              ID_GRID_DIMENSIONS
+        POPUP "S&tyle"
+        BEGIN
+            MENUITEM "&Invisible",                  ID_GRID_STYLE_INVISIBLE
+            MENUITEM "&Dots",                       ID_GRID_STYLE_DOTS
+            MENUITEM "&Crosses",                    ID_GRID_STYLE_CROSSES
+            MENUITEM "&Lines",                      ID_GRID_STYLE_LINES
+        END
+        MENUITEM "&Auto Snap...",               ID_GRID_AUTOSNAP
+        MENUITEM "&Object Spot...",             ID_GRID_OBJECTSPOT
+    END
+    POPUP "&Create"
+    BEGIN
+        MENUITEM "&Shape...",                   ID_CREATE_SHAPE
+        MENUITEM "&MetaFile / Bitmap...",       ID_CREATE_METAFILE
+        MENUITEM "&Port...",                    ID_CREATE_PORT
+        MENUITEM "&Text...",                    ID_CREATE_TEXT
+        MENUITEM SEPARATOR
+        MENUITEM "Record...",                   ID_CREATE_RECORDTEST
+        MENUITEM "Simple &Node...",             ID_CREATE_SIMPLENODE
+    END
+    POPUP "&Object"
+    BEGIN
+        MENUITEM "&Group...",                   ID_CREATE_AREA
+        MENUITEM "Ungroup",                     ID_OBJECT_UNGROUP
+        MENUITEM SEPARATOR
+        MENUITEM "Bring to &Front",             ID_OBJECT_BRINGTOFRONT
+        MENUITEM "Send to &Back",               ID_OBJECT_SENDTOBACK
+        MENUITEM "Scroll to Selection",         ID_OBJECT_SCROLLTOSELECTION
+        MENUITEM SEPARATOR
+        MENUITEM "A&nimate",                    ID_OBJECT_ANIMATE
+        POPUP "M&ove"
+        BEGIN
+            MENUITEM "&Right",                      ID_OBJECT_MOVE_RIGHT
+            MENUITEM "&Left",                       ID_OBJECT_MOVE_LEFT
+            MENUITEM "&Up",                         ID_OBJECT_MOVE_UP
+            MENUITEM "&Down",                       ID_OBJECT_MOVE_DOWN
+        END
+        MENUITEM "&Snap Selected",              ID_OBJECT_SNAPSELECTED
+        MENUITEM "Snap &All",                   ID_OBJECT_SNAPALL
+        MENUITEM SEPARATOR
+        POPUP "&Align"
+        BEGIN
+            MENUITEM "&Left Sides",                 ID_OBJECT_ALIGN_LEFTSIDES
+
+            MENUITEM "&Right Sides",                ID_OBJECT_ALIGN_RIGHTSIDES
+
+            MENUITEM "&Tops",                       ID_OBJECT_ALIGN_TOPS
+            MENUITEM "Bottoms",                     ID_OBJECT_ALIGN_BOTTOMS
+            MENUITEM SEPARATOR
+            MENUITEM "&Super Align...",             ID_OBJECT_ALIGN_SUPERALIGN
+
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "&Properties...",              ID_OBJECT_MODIFY
+        MENUITEM SEPARATOR
+        MENUITEM "&Clear Selectable",           32780
+        MENUITEM "Set &Invisible",              ID_OBJECT_HIDE
+        MENUITEM "Hide All Ports",              ID_OBJECT_HIDEALLPORTS
+        MENUITEM "S&how All",                   ID_OBJECT_SHOWALL
+        MENUITEM SEPARATOR
+        MENUITEM "Row x Column Test...",        ID_OBJECT_ROWCOLTEST
+    END
+    POPUP "&Window"
+    BEGIN
+        MENUITEM "&New Window",                 ID_WINDOW_NEW
+        MENUITEM "&Cascade",                    ID_WINDOW_CASCADE
+        MENUITEM "&Tile",                       ID_WINDOW_TILE_HORZ
+        MENUITEM "&Arrange Icons",              ID_WINDOW_ARRANGE
+    END
+    POPUP "&Dump"
+    BEGIN
+        MENUITEM "&Document",                   ID_DUMP_DOCUMENT
+        MENUITEM "&Bitmap Caches",              ID_DUMP_BITMAPCACHES
+        MENUITEM "&Application",                ID_DUMP_APPLICATION
+        MENUITEM "&View",                       ID_DUMP_VIEW
+    END
+    POPUP "&Help"
+    BEGIN
+        MENUITEM "&About GO++...",              ID_APP_ABOUT
+    END
+END
+
+#endif    // English (U.S.) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+#define _AFX_NO_SPLITTER_RESOURCES
+#define _AFX_NO_OLE_RESOURCES
+#define _AFX_NO_TRACKER_RESOURCES
+#define _AFX_NO_PROPERTY_RESOURCES
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_CHS)
+#ifdef _WIN32
+LANGUAGE 4, 2
+#pragma code_page(936)
+#endif //_WIN32
+#include "res\SCE.rc2"  // non-Microsoft Visual C++ edited resources
+#include "l.chs\afxres.rc"          // Standard components
+#include "l.chs\afxprint.rc"        // printing/print preview resources
+#endif
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

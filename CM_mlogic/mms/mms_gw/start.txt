@@ -1,0 +1,15 @@
+insert into mms_category(category_id,filepath)
+values('cm-mms-mt-000','c:\mms\mt')
+/
+commit
+/
+
+insert into mms_mt_ind(mms_id,filepath,filename,category_id)
+values('000','20031126\001','cmind','cm-mms-mt-000')
+/
+commit
+/
+
+create sequence mms_mo_seq
+/
+

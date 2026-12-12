@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="ISO8859-1" standalone="no"?>
+<!-- CM_MLogic - China Motion middleware archive (1992-2004) -->
+<!-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved. -->
+<!-- Archived source code. No open-source license is granted. -->
+<!-- See LICENSE and NOTICE for details. -->
+<!DOCTYPE smpxml SYSTEM "smpxml.dtd">
+
+<smpxml>
+	<description>
+		<Introduction>È¡ÏûÓÎÏ·Ê±½«ÐÅÏ¢´«¸øºÏ×÷ÉÌ</Introduction>
+		<VSP_ID>cmims</VSP_ID>
+		<Service_Id>3</Service_Id>
+		<Fee_User_Type>0</Fee_User_Type>
+		<Fee_Type>05</Fee_Type>
+		<Fee_Code>8</Fee_Code>
+	</description>
+	<smp name="cyx">
+		<var name="comid"	type="STRING" value=""/>
+		<var name="socketstr"	type="STRING" value=""/>
+		<var name="ipaddress"	type="STRING" value=""/>
+		<var name="portid" 	type="STRING" value=""/>
+		<var name="cancel_id" 	type="STRING" value=""/>
+		<var name="outcode" 	type="STRING" value=""/>
+		
+		<assign name="@DATA_TYPE" 	value="0"/>
+		<assign name="@DATA_ENCODE" value="2"/>
+
+		<dlllib label="gamelib" library="/home/smrun/smmid/extmod/libPalmGame.so"/>
+
+		<ds label="db" dbname="dbcmis" usr="editor" passwd="<REDACTED:DB_PASSWORD>">
+			<onError>
+				<log msg="²»ÄÜÁ¬½Óµ½Êý¾Ý¿âdbcmis"/>
+				<exit/>
+			</onError>
+			<onDBError>
+				<log msg="²»ÄÜÁ¬½Óµ½Êý¾Ý¿âdbcmis"/>
+				<exit/>
+			</onDBError>
+		</ds>
+
+		<sql label="selSendOne" use="db" execsql="SELECT cancel_id @cancel_id,company_id @comid,content @socketstr,ipaddress @ipaddress,portid @portid FROM m_service_cancel WHERE  due_flag='N'">
+			<onError>
+				<log msg="onError: Ñ¡È¡·¢ËÍÊý¾ÝÊ§°Ü£¬ÍË³ö"/>
+				<sleep period="1000000"/>
+				<exit/>
+			</onError>
+			<onDBError>
+				<log msg="onDBError: Ñ¡È¡·¢ËÍÊý¾ÝÊ§°Ü£¬ÍË³ö"/>
+				<sleep period="1000000"/>
+				<exit/>
+			</onDBError>
+			<onNOData>
+				<sleep period="1000000"/>
+				<goto label="selSendOne"/>
+			</onNOData>
+		</sql>
+
+		<log msg = "in cancel_id: @cancel_id"/>
+		<log msg = "in ipaddress: @ipaddress"/>
+		<log msg = "in portid: @portid"/>
+  	<assign name="@SERVICE_NUM" value="09580"/>
+
+
+		<sql use="db" execsql="UPDATE m_service_cancel SET due_flag='Y' WHERE cancel_id=@cancel_id">
+			<onError>
+				<log msg="onError: UPDATE±êÖ¾Î»Îª'Y'´íÎó£¬ÖÂÃü´íÎó"/>
+				<sleep period="1000000"/>
+				<exit/>
+			</onError>
+			<onDBError>
+				<log msg="onDBError: UPDATE±êÖ¾Î»Îª'Y'´íÎó£¬ÖÂÃü´íÎó"/>
+				<sleep period="1000000"/>
+				<exit/>
+			</onDBError>
+		</sql>
+    <if condition="@socketstr=='*'">
+        <onTrue>
+           <log msg="socketstr is null"/>
+        </onTrue>
+        <onFalse>
+                    <log msg="comid is : @comid "/>
+                    <log msg="ipadd is : @ipaddress"/>
+                    <log msg="portid is : @portid"/>
+                     <dllcall use="gamelib" function="SendMsg">
+                        <parameter type="STRING" direct="INPUT" value="@ipaddress"/>
+                        <parameter type="STRING" direct="INPUT" value="@portid"/>
+                        <parameter type="STRING" direct="INPUT" value="@socketstr"/>
+                        <parameter type="STRING" direct="OUTPUT" value="@outcode"/>
+                        <onError>
+                             <log msg="socket Í¨ÐÅ´íÎó:@outcode"/>
+                        </onError>
+                     </dllcall>
+                     <log msg="socket return is : @outcode"/>
+                     <log msg = "socketstr is @socketstr"/>
+
+        </onFalse>
+    </if>
+		<goto label="selSendOne"/>
+
+	</smp>
+</smpxml>

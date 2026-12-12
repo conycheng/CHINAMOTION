@@ -1,0 +1,46 @@
+Active Internet connections (servers and established)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State      
+tcp        0      2 192.168.100.98:telnet   192.168.100.48:4886     ESTABLISHED 
+tcp        0      0 192.168.100.98:telnet   192.168.100.67:1111     ESTABLISHED 
+tcp        0      0 *:6000                  *:*                     LISTEN      
+tcp        0      0 *:smtp                  *:*                     LISTEN      
+tcp        0      0 *:printer               *:*                     LISTEN      
+tcp        0      0 *:linuxconf             *:*                     LISTEN      
+tcp        0      0 *:cvspserver            *:*                     LISTEN      
+tcp        0      0 *:finger                *:*                     LISTEN      
+tcp        0      0 *:login                 *:*                     LISTEN      
+tcp        0      0 *:shell                 *:*                     LISTEN      
+tcp        0      0 *:telnet                *:*                     LISTEN      
+tcp        0      0 *:ftp                   *:*                     LISTEN      
+tcp        0      0 *:auth                  *:*                     LISTEN      
+tcp        0      0 *:952                   *:*                     LISTEN      
+tcp        0      0 *:1024                  *:*                     LISTEN      
+tcp        0      0 *:sunrpc                *:*                     LISTEN      
+udp        0      0 *:ntalk                 *:*                                 
+udp        0      0 *:talk                  *:*                                 
+udp        0      0 *:950                   *:*                                 
+udp        0      0 *:1024                  *:*                                 
+udp        0      0 *:sunrpc                *:*                                 
+raw        0      0 *:icmp                  *:*                     7           
+raw        0      0 *:tcp                   *:*                     7           
+Active UNIX domain sockets (servers and established)
+Proto RefCnt Flags       Type       State         I-Node Path
+unix  0      [ ACC ]     STREAM     LISTENING     607    /tmp/.X11-unix/X0
+unix  0      [ ACC ]     STREAM     LISTENING     566    /tmp/.font-unix/fs-1
+unix  0      [ ACC ]     STREAM     LISTENING     465    /dev/printer
+unix  8      [ ]         DGRAM                    371    /dev/log
+unix  1      [ ]         STREAM     CONNECTED     614    @00000002
+unix  1      [ ]         STREAM     CONNECTED     610    @00000001
+unix  1      [ ]         STREAM     CONNECTED     628    @00000005
+unix  0      [ ACC ]     STREAM     LISTENING     523    /dev/gpmctl
+unix  0      [ ]         DGRAM                    18936  
+unix  0      [ ]         DGRAM                    812    
+unix  0      [ ]         DGRAM                    643    
+unix  1      [ ]         STREAM     CONNECTED     629    /tmp/.X11-unix/X0
+unix  1      [ ]         STREAM     CONNECTED     615    /tmp/.font-unix/fs-1
+unix  1      [ ]         STREAM     CONNECTED     617    /tmp/.X11-unix/X0
+unix  0      [ ]         DGRAM                    569    
+unix  0      [ ]         DGRAM                    509    
+unix  0      [ ]         DGRAM                    460    
+unix  0      [ ]         DGRAM                    393    
+unix  0      [ ]         DGRAM                    383    
