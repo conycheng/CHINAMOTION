@@ -1,0 +1,269 @@
+-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+szdbs =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+      (ADDRESS =
+        (COMMUNITY = TCP_COMM)
+        (PROTOCOL = TCP)
+        (HOST = [REDACTED_HOST])
+        (PORT = 1521)
+      )
+    )
+    (CONNECT_DATA =
+      (SID = [REDACTED_SID])
+    )
+  )
+szdbs2 =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+      (ADDRESS =
+        (COMMUNITY = TCP_COMM)
+        (PROTOCOL = TCP)
+        (HOST = [REDACTED_HOST])
+        (PORT = 1521)
+      )
+    )
+    (CONNECT_DATA =
+      (SID = [REDACTED_SID])
+    )
+  )
+
+hzdbs =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+      (ADDRESS =
+        (COMMUNITY = TCP_COMM)
+        (PROTOCOL = TCP)
+        (HOST = [REDACTED_HOST])
+        (PORT = 1521)
+      )
+    )
+    (CONNECT_DATA =
+      (SID = [REDACTED_SID])
+    )
+  )
+
+                     
+zsdbs =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+      (ADDRESS =
+        (COMMUNITY = TCP_COMM)
+        (PROTOCOL = TCP)
+        (HOST = [REDACTED_HOST])
+        (PORT = 1521)
+      )
+    )
+    (CONNECT_DATA =
+      (SID = [REDACTED_SID])
+    )
+  )
+
+mzdbs =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+      (ADDRESS =
+        (COMMUNITY = TCP_COMM)
+        (PROTOCOL = TCP)
+        (HOST = [REDACTED_HOST])
+        (PORT = 1521)
+      )
+    )
+    (CONNECT_DATA =
+      (SID = [REDACTED_SID])
+    )
+  )
+
+
+gzdbs =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+      (ADDRESS =
+        (COMMUNITY = TCP_COMM)
+        (PROTOCOL = TCP)
+        (HOST = [REDACTED_HOST])
+        (PORT = 1521)
+      )
+    )
+    (CONNECT_DATA =
+      (SID = [REDACTED_SID])
+    )
+  )
+
+dgdbs =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+      (ADDRESS =
+        (COMMUNITY = TCP_COMM)
+        (PROTOCOL = TCP)
+        (HOST = [REDACTED_HOST])
+        (PORT = 1521)
+      )
+    )
+    (CONNECT_DATA =
+      (SID = [REDACTED_SID])
+    )
+  )
+fsdbs =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+      (ADDRESS =
+        (COMMUNITY = TCP_COMM)
+        (PROTOCOL = TCP)
+        (HOST = [REDACTED_HOST])
+        (PORT = 1521)
+      )
+    )
+    (CONNECT_DATA =
+      (SID = [REDACTED_SID])
+    )
+  )
+sddbs =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+      (ADDRESS =
+        (COMMUNITY = TCP_COMM)
+        (PROTOCOL = TCP)
+        (HOST = [REDACTED_HOST])
+        (PORT = 1521)
+      )
+    )
+    (CONNECT_DATA =
+      (SID = [REDACTED_SID])
+    )
+  )
+
+bjdbs =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+      (ADDRESS =
+        (COMMUNITY = TCP_COMM)
+        (PROTOCOL = TCP)
+        (HOST = [REDACTED_HOST])
+        (PORT = 1521)
+      )
+    )
+    (CONNECT_DATA =
+      (SID = [REDACTED_SID])
+    )
+  )
+
+stdbs =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+      (ADDRESS =
+        (COMMUNITY = TCP_COMM)
+        (PROTOCOL = TCP)
+        (HOST = [REDACTED_HOST])
+        (PORT = 1521)
+      )
+    )
+    (CONNECT_DATA =
+      (SID = [REDACTED_SID])
+    )
+  )
+swdbs =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+      (ADDRESS =
+        (COMMUNITY = TCP_COMM)
+        (PROTOCOL = TCP)
+        (HOST = [REDACTED_HOST])
+        (PORT = 1521)
+      )
+    )
+    (CONNECT_DATA =
+      (SID = [REDACTED_SID])
+    )
+  )
+
+
+zjdbs =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+      (ADDRESS =
+        (COMMUNITY = TCP_COMM)
+        (PROTOCOL = TCP)
+        (HOST = [REDACTED_HOST])
+        (PORT = 1521)
+      )
+    )
+    (CONNECT_DATA =
+      (SID = [REDACTED_SID])
+    )
+  )
+szdbs3 =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+      (ADDRESS =
+        (COMMUNITY = TCP_COMM)
+        (PROTOCOL = TCP)
+        (HOST = [REDACTED_HOST])
+        (PORT = 1521)
+      )
+    )
+    (CONNECT_DATA =
+      (SID = [REDACTED_SID])
+    )
+  )
+
+zhdbs =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+      (ADDRESS =
+        (COMMUNITY = TCP_COMM)
+        (PROTOCOL = TCP)
+        (HOST = [REDACTED_HOST])
+        (PORT = 1521)
+      )
+    )
+    (CONNECT_DATA =
+      (SID = [REDACTED_SID])
+    )
+  )
+
+zjdbs =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+      (ADDRESS =
+        (COMMUNITY = TCP_COMM)
+        (PROTOCOL = TCP)
+        (HOST = [REDACTED_HOST])
+        (PORT = 1521)
+      )
+    )
+    (CONNECT_DATA =
+      (SID = [REDACTED_SID])
+    )
+  )
+
+jmdbs =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+      (ADDRESS =
+        (COMMUNITY = TCP_COMM)
+        (PROTOCOL = TCP)
+        (HOST = [REDACTED_HOST])
+        (PORT = 1521)
+      )
+    )
+    (CONNECT_DATA =
+      (SID = [REDACTED_SID])
+    )
+  )
+
+sgdbs =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+      (ADDRESS =
+        (COMMUNITY = TCP_COMM)
+        (PROTOCOL = TCP)
+        (HOST = [REDACTED_HOST])
+        (PORT = 1521)
+      )
+    )
+    (CONNECT_DATA =
+      (SID = [REDACTED_SID])
+    )
+  )
+

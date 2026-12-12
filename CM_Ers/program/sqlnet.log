@@ -1,0 +1,43 @@
+-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+
+
+***********************************************************************
+Fatal NI connect error 12203, connecting to:
+ (DESCRIPTION=(ADDRESS_LIST=(ADDRESS=(PROTOCOL=BEQ)(PROGRAM=oracle80)(ARGV0=oracle80ORCL)(ARGS='(DESCRIPTION=(LOCAL=YES)(ADDRESS=(PROTOCOL=beq)))')))(CONNECT_DATA=(SID=[REDACTED_SID])(CID=(PROGRAM=C:\PROGRAM FILES\POWERSOFT\PB6\PB60.EXE)(HOST=[REDACTED_HOST])(USER=[REDACTED_USER]))))
+
+  VERSION INFORMATION:
+	TNS for 32-bit Windows: Version 8.0.5.0.0 - Production
+	Oracle Bequeath NT Protocol Adapter for 32-bit Windows: Version 8.0.4.0.0 - Production
+  Time: 23-3月 -00 15:47:55
+  Tracing not turned on.
+  Tns error struct:
+    nr err code: 12203
+    TNS-12203: TNS:不能连接到目标
+    ns main err code: 12560
+    TNS-12560: TNS:协议适配器错误
+    ns secondary err code: 0
+    nt main err code: 102
+    TNS-00102: 关键字值约束操作错误
+    nt secondary err code: 0
+    nt OS err code: 0
+
+
+***********************************************************************
+Fatal NI connect error 12203, connecting to:
+ (DESCRIPTION=(ADDRESS_LIST=(ADDRESS=(PROTOCOL=BEQ)(PROGRAM=oracle80)(ARGV0=oracle80ORCL)(ARGS='(DESCRIPTION=(LOCAL=YES)(ADDRESS=(PROTOCOL=beq)))')))(CONNECT_DATA=(SID=[REDACTED_SID])(CID=(PROGRAM=C:\PROGRAM FILES\POWERSOFT\PB6\PB60.EXE)(HOST=[REDACTED_HOST])(USER=[REDACTED_USER]))))
+
+  VERSION INFORMATION:
+	TNS for 32-bit Windows: Version 8.0.5.0.0 - Production
+	Oracle Bequeath NT Protocol Adapter for 32-bit Windows: Version 8.0.4.0.0 - Production
+  Time: 24-3月 -00 09:28:55
+  Tracing not turned on.
+  Tns error struct:
+    nr err code: 12203
+    TNS-12203: TNS:不能连接到目标
+    ns main err code: 12560
+    TNS-12560: TNS:协议适配器错误
+    ns secondary err code: 0
+    nt main err code: 102
+    TNS-00102: 关键字值约束操作错误
+    nt secondary err code: 0
+    nt OS err code: 0

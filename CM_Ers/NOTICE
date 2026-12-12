@@ -1,0 +1,35 @@
+ERS 归档仓库 · 版权与第三方声明
+================================
+
+一、版权声明
+------------
+统一版权声明：
+
+    Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+
+与同工作区 `01.01.CM_BMS`、`01.02.CM_Dms` 等 China Motion 归档项目一致。
+第一方资产包括：PowerBuilder 库（.PBL/.PBD）、Oracle SQL 脚本、配置、
+维修/故障代码字典、界面图片与文档。
+
+本仓库为保真归档，原始文件字节（含 GB18030/UTF-16LE 编码与 CRLF 换行）保持不变，
+未在源码内插入版权头；版权归属由本文件与 LICENSE 统一声明。
+
+二、第三方/运行时组件（保留原版权）
+------------------------------------
+- PowerBuilder 6 运行库：48 个 DLL（pbvm60.dll、pbdwe60.dll、pbodb60.dll、
+  pborc60.dll、pbtra60.dll 等），Sybase/PowerSoft 专有许可
+- Oracle 8i 客户端 / OCI：cporc60.dll、cphst60.dll、cpfnd60.dll、TNSNAMES.ORA
+  （Oracle 专有许可）
+- `bms_ers.exe`：约 10 KB 的 PB 运行时加载器
+- `ers_7.pbl` / `admin.pbl` 中从 BMS 系统复用的客户/寻呼/GSM 查询对象，
+  为同一作者（China Motion）历史资产
+
+三、Git 仓库归档
+----------------
+`dist/CM_Ers.bundle` 为完整 Git 仓库归档包（含全部提交），
+校验值见 `dist/CM_Ers.bundle.sha256`；可用 `git clone dist/CM_Ers.bundle` 恢复。
+
+四、敏感信息
+------------
+`doc/维修系统交接事项.doc`、`sql/adduser.sql`、`TNSNAMES.ORA` 等含历史口令、
+IP 地址与连接串。按归档原则原样保留，不得外传或用于生产。详见 SECURITY.md。
