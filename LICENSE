@@ -1,0 +1,18 @@
+Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+
+This repository and the first-party materials contained in it are archived
+historical source code and documents of China Motion IT Ltd. (润迅).
+
+All rights are reserved. No open-source license is granted for any first-party
+file in this repository. No permission is granted to copy, modify, distribute,
+publish, sublicense, or use the materials for production purposes, except as
+permitted by applicable law.
+
+Certain directories contain third-party components that are not owned by
+China Motion IT Ltd. Those components retain their own original license and
+copyright notices. See NOTICE.md and the README/NOTICE/LICENSE files inside
+the relevant subdirectories for details.
+
+This repository is provided for internal technical retrieval, audit, forensics
+and historical research only. It is not maintained and is not suitable for
+deployment.

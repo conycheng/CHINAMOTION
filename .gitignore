@@ -1,0 +1,15 @@
+# Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+# 操作系统与编辑器临时文件
+.DS_Store
+Thumbs.db
+*~
+*.tmp
+*.bak
+*.swp
+# IDE 本地状态
+.idea/
+.vscode/
+*.iml
+# 构建产物
+*.class
+classes/
