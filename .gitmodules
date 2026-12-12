@@ -1,0 +1,32 @@
+[submodule "CM_eBMS"]
+	path = CM_eBMS
+	url = https://github.com/conycheng/CM_eBMS.git
+	branch = main
+[submodule "CM_BMS"]
+	path = CM_BMS
+	url = https://github.com/conycheng/CM_BMS.git
+	branch = main
+[submodule "CM_Dms"]
+	path = CM_Dms
+	url = https://github.com/conycheng/CM_Dms.git
+	branch = main
+[submodule "CM_Ers"]
+	path = CM_Ers
+	url = https://github.com/conycheng/CM_Ers.git
+	branch = main
+[submodule "CM_Ess"]
+	path = CM_Ess
+	url = https://github.com/conycheng/CM_Ess.git
+	branch = main
+[submodule "CM_Cmmail"]
+	path = CM_Cmmail
+	url = https://github.com/conycheng/CM_Cmmail.git
+	branch = main
+[submodule "CM_mBSS"]
+	path = CM_mBSS
+	url = https://github.com/conycheng/CM_mBSS.git
+	branch = main
+[submodule "CM_mlogic"]
+	path = CM_mlogic
+	url = https://github.com/conycheng/CM_mlogic.git
+	branch = main
