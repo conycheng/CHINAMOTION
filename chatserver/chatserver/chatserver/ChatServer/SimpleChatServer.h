@@ -1,0 +1,10 @@
+// Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+//
+#pragma once
+
+class CSimpleChatServer
+{
+public:
+	CSimpleChatServer(void);
+	~CSimpleChatServer(void);
+};

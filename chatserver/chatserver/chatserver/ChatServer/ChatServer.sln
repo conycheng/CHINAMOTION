@@ -1,0 +1,22 @@
+﻿# Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+Microsoft Visual Studio Solution File, Format Version 7.00
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ChatServer", "ChatServer.vcproj", "{35627BA9-E6AF-41CD-8097-756F01E9D91B}"
+EndProject
+Global
+	GlobalSection(SolutionConfiguration) = preSolution
+		ConfigName.0 = Debug
+		ConfigName.1 = Release
+	EndGlobalSection
+	GlobalSection(ProjectDependencies) = postSolution
+	EndGlobalSection
+	GlobalSection(ProjectConfiguration) = postSolution
+		{35627BA9-E6AF-41CD-8097-756F01E9D91B}.Debug.ActiveCfg = Debug|Win32
+		{35627BA9-E6AF-41CD-8097-756F01E9D91B}.Debug.Build.0 = Debug|Win32
+		{35627BA9-E6AF-41CD-8097-756F01E9D91B}.Release.ActiveCfg = Release|Win32
+		{35627BA9-E6AF-41CD-8097-756F01E9D91B}.Release.Build.0 = Release|Win32
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+	EndGlobalSection
+	GlobalSection(ExtensibilityAddIns) = postSolution
+	EndGlobalSection
+EndGlobal

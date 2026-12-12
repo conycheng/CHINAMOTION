@@ -1,0 +1,663 @@
+
+<HTML>
+<HEAD>
+<TITLE>CodeGuru: The K.I.S.S. Approach to I/O Completion Ports</TITLE>
+<META Name="description" Content="I/O completion ports are the holy grail of performance.  This article provides an extremely lightweight and open framework for easily implementing IOCP's in your application(s). By Robert Simpson.">
+<META NAME="Author" CONTENT="Robert Simpson">
+<META Name="keywords" Content="">
+<META NAME="date" CONTENT="20040527">
+
+<link REL="stylesheet" HREF="/css/text.css" TYPE="text/css">
+<script language="JavaScript" type="text/javascript">
+<!--
+function MM_preloadImages() { //v3.0
+  var d=document; if(d.images){ if(!d.MM_p) d.MM_p=new Array();
+    var i,j=d.MM_p.length,a=MM_preloadImages.arguments; for(i=0; i<a.length; i++)
+    if (a[i].indexOf("#")!=0){ d.MM_p[j]=new Image; d.MM_p[j++].src=a[i];}}
+}
+
+function MM_swapImgRestore() { //v3.0
+  var i,x,a=document.MM_sr; for(i=0;a&&i<a.length&&(x=a[i])&&x.oSrc;i++) x.src=x.oSrc;
+}
+
+function MM_findObj(n, d) { //v3.0
+  var p,i,x;  if(!d) d=document; if((p=n.indexOf("?"))>0&&parent.frames.length) {
+    d=parent.frames[n.substring(p+1)].document; n=n.substring(0,p);}
+  if(!(x=d[n])&&d.all) x=d.all[n]; for (i=0;!x&&i<d.forms.length;i++) x=d.forms[i][n];
+  for(i=0;!x&&d.layers&&i<d.layers.length;i++) x=MM_findObj(n,d.layers[i].document); return x;
+}
+
+function MM_swapImage() { //v3.0
+  var i,j=0,x,a=MM_swapImage.arguments; document.MM_sr=new Array; for(i=0;i<(a.length-2);i+=3)
+   if ((x=MM_findObj(a[i]))!=null){document.MM_sr[j++]=x; if(!x.oSrc) x.oSrc=x.src; x.src=a[i+2];}
+}
+
+function HM_doPreload() { // dmr
+   MM_preloadImages('/img/visualc-but-on.gif',
+                    '/img/net-but-on.gif',
+                    '/img/vb-but-on.gif',
+                    '/img/forums-but-on.gif',
+                    '/img/reviews-but-on.gif',
+                    '/img/directory-but-on.gif',
+                    '/img/submit-but-on.gif',
+                    '/img/announcements-but-on.gif',
+                    '/img/guru-but-on.gif',
+                    '/img/guest-but-on.gif',
+                    '/img/about-but-on.gif',
+                    '/img/faq-but-on.gif')
+}
+window.onload=HM_doPreload;
+//-->
+</script>
+</HEAD>
+<BODY BGCOLOR="#666666" LEFTMARGIN="0" TOPMARGIN="4" MARGINWIDTH="0" MARGINHEIGHT="4">
+<script language="JavaScript1.2" src="/hierscripts/HM_Loader.js" type="text/javascript"></script>
+
+<MAP NAME="tabs_Map">
+  <AREA SHAPE="rect" ALT="Earthwebnews" COORDS="709,0,765,17" HREF="http://www.earthwebnews.com">
+  <AREA SHAPE="rect" ALT="Software Development" COORDS="559,0,707,17" HREF="http://softwaredev.earthweb.com">
+  <AREA SHAPE="rect" ALT="Hardware and Systems" COORDS="423,0,558,17" HREF="http://hardware.earthweb.com">
+  <AREA SHAPE="rect" ALT="Web Developer" COORDS="303,0,422,17" HREF="http://webdeveloper.earthweb.com/">
+  <AREA SHAPE="rect" ALT="Networking and Communications" COORDS="106,0,301,17" HREF="http://networking.earthweb.com/">
+  <AREA SHAPE="rect" ALT="IT Management" COORDS="0,0,104,17" HREF="http://itmanagement.earthweb.com">
+</MAP> 
+
+<table width="100%" cellpadding="4" cellspacing="0" border="0">
+  <tr>
+    <td align="center"><img src="/img/sp.gif" width="1" height="100" border="0" alt="" vspace="0" hspace="0" align="left"><script type="text/javascript" language="JavaScript">
+<!--
+         google_ad_client = 'internet_728x90';
+         google_ad_width = 728;
+         google_ad_height = 90;
+         google_ad_format = '728x90_sln';
+         google_safe = 'high';
+// -->
+</script>
+<script type="text/javascript" language="JavaScript" src="http://pagead2.googlesyndication.com/pagead/show_ads.js"></script>
+<noscript>
+<img height=1 width=1 border=0 src="http://pagead2.googlesyndication.com/pagead/imp.gif?client=ca-internet_728x90&event=noscript"/>
+</noscript><IMG SRC="http://www.codeguru.com/RealMedia/ads/adstream_lx.cgi/ew/ewsoftware/www.codeguru.com/Cpp/Cpp/cpp_mfc/files/article/c7239/i/1201174538/468x60-1/Google_26e/internet_728x90.html/64333961383764303430666232396330?_RM_EMPTY_" WIDTH=1 HEIGHT=1></td>
+  </tr>
+</table>
+
+<!--Top Navigation-->
+<table width="100%" cellpadding="0" cellspacing="0" border="0">
+  <tr>
+    <td>
+      <table width="780" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td><IMG SRC="/img/tabs.gif" WIDTH=780 HEIGHT=17 BORDER=0 USEMAP="#tabs_Map" ALT="Earthweb Tabs" vspace="0" hspace="0"></td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+<table width="100%" cellpadding="0" cellspacing="0" border="0">
+  <tr>
+    <td background="/img/top-bg.gif">
+      <table width="780" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td width="272"><a href="/"><img src="/img/logo.gif" width="272" height="82" border="0" alt="CodeGuru" vspace="0" hspace="0"></a></td>
+          <td background="/img/top-bg-2.gif">
+            <table width="508" cellpadding="0" cellspacing="0" border="0" background="">
+               <tr>
+                 <td width="508" colspan="2"><img src="/img/sp.gif" width="508" height="1" border="0" alt="" vspace="0" hspace="0"></td>
+               </tr>
+               <tr><form method="post" name="myform" action="http://search.internet.com/www.codeguru.com">
+                 <td width="1"><img src="/img/sp.gif" width="1" height="54" border="0" alt="" vspace="0" hspace="0"></td>
+                 <td><a href="http://www.earthweb.com"><img src="/img/eweb.gif" width="135" height="20" border="0" align="right" alt="Earthweb"></a>
+                 <input type="hidden" name="starget" value="">
+              	 <input type="hidden" name="IC_QueryDatabase" value="">
+              	 <img src="/img/search.gif" width="50" height="23" border="0" align="absmiddle" alt="Search">
+              	 <select name="searchsite" style="color: #000000; font-family:  verdana, arial, sans-serif ; font-weight: normal; font-size: 9pt; background-color: #ffffff;">
+                 <option value="CodeGuru" selected>CodeGuru.com</option>
+                 <option value="CodeGuru-Articles">---Articles</option>
+                 <option value="CodeGuru-Comments">---Comments</option>
+                 <option value="CodeGuru-Forums">---Forums</option>
+                 <option value="Earthweb">Earthweb</option>
+                 </select>
+              <input type="text" name="IC_QueryText" size="10">
+              <input type="image" border="0" name="submit" value="Go!" src="/img/go.gif" width="40" height="23" alt="Go" align="absmiddle">
+                 </td>
+               </tr></form>
+               <tr>
+                 <td width="1"><img src="/img/sp.gif" width="1" height="27" border="0" alt="" vspace="0" hspace="0"></td>
+                 <td align="center"> 
+                 <IMG SRC="/img/eweb-nav.gif" WIDTH=330 HEIGHT=14 BORDER=0 USEMAP="#eweb_nav_Map" vspace="0" hspace="0">
+					<MAP NAME="eweb_nav_Map">
+					<AREA SHAPE="rect" ALT="Forums" COORDS="253,0,330,14" HREF="http://www.codeguru.com/forum">
+					<AREA SHAPE="rect" ALT="Wireless" COORDS="185,0,244,14" HREF="http://www.developer.com/ws/">
+					<AREA SHAPE="rect" ALT="Jars" COORDS="145,0,176,14" HREF="http://www.jars.com">
+					<AREA SHAPE="rect" ALT="Gamelan" COORDS="77,0,136,14" HREF="http://www.developer.com/java/">
+					<AREA SHAPE="rect" ALT="Developer.com" COORDS="0,0,69,14" HREF="http://www.developer.com">
+					</MAP>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+
+<!--End Top-->
+<table width="100%" cellpadding="0" cellspacing="0" border="0">
+  <tr>
+    <td width="1%" background="/img/leftnav-bg.gif" valign="top">
+    <!--Left Navigation-->
+<table width="146" bgcolor="#999999" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td>
+          <a href="/"><img src="/img/leftnav-top.gif" width="146" height="30" border="0" alt="CodeGuru Navigation"></a></td>
+        </tr>
+        <tr>
+          <td><a href="/Cpp" onMouseOver="HM_f_PopUp('HM_Menu1',event)" onMouseOut="HM_f_PopDown('HM_Menu1')"><img src="/img/visualc-but-off.gif" width="146" height="25" alt="Visual C++ / C++" border="0" name="visualc" vspace="0" hspace="0"></a></td>
+        </tr>
+        <tr>
+          <td><a href="/Csharp" onMouseOver="HM_f_PopUp('HM_Menu2',event)" onMouseOut="HM_f_PopDown('HM_Menu2')"><img src="/img/net-but-off.gif" width="146" height="25" alt=".Net / C#" border="0" name="net" vspace="0" hspace="0"></a></td>
+        </tr>
+        <tr>
+          <td><a href="/vb" onMouseOver="HM_f_PopUp('HM_Menu3',event)" onMouseOut="HM_f_PopDown('HM_Menu3')"><img src="/img/vb-but-off.gif" width="146" height="25" alt="Visual Basic" border="0" name="vb" vspace="0" hspace="0"></a></td>
+        </tr>
+        <tr>
+          <td><a href="/edit-article.php" onMouseOut="MM_swapImgRestore()" onMouseOver="MM_swapImage('submit','','/img/submit-but-on.gif',1)"><img src="/img/submit-but-off.gif" width="146" height="25" alt="Submit an Article" border="0" name="submit" vspace="0" hspace="0"></a></td>
+        </tr>
+        <tr>
+          <td><a href="/forum" onMouseOut="MM_swapImgRestore()" onMouseOver="MM_swapImage('forums','','/img/forums-but-on.gif',1)"><img src="/img/forums-but-off.gif" width="146" height="25" alt="Discussion Forums" border="0" name="forums" vspace="0" hspace="0"></a></td>
+        </tr>
+        <tr>
+          <td><a href="/resources" onMouseOut="MM_swapImgRestore()" onMouseOver="MM_swapImage('directory','','/img/directory-but-on.gif',1)"><img src="/img/directory-but-off.gif" width="146" height="25" alt="Resource Directory" border="0" name="directory" vspace="0" hspace="0"></a></td>
+        </tr>
+        <tr>
+          <td><a href="/announcements" onMouseOut="MM_swapImgRestore()" onMouseOver="MM_swapImage('announcements','','/img/announcements-but-on.gif',1)"><img src="/img/announcements-but-off.gif" width="146" height="25" alt="Announcements" border="0" name="announcements" vspace="0" hspace="0"></a></td>
+        </tr>
+        <tr>
+          <td><a href="http://extra.codeguru.com/bookList/booklist.asp" onMouseOut="MM_swapImgRestore()" onMouseOver="MM_swapImage('booklist','','/img/booklist-but-on.gif',1)"><img src="/img/booklist-but-off.gif" width="146" height="25" alt="Book List" border="0" name="booklist" vspace="0" hspace="0"></a></td>
+        </tr>
+        <tr>
+          <td><a href="http://extra.codeguru.com/default.asp" onMouseOut="MM_swapImgRestore()" onMouseOver="MM_swapImage('reviews','','/img/reviews-but-on.gif',1)"><img src="/img/reviews-but-off.gif" width="146" height="25" alt="Book Reviews" border="0" name="reviews" vspace="0" hspace="0"></a></td>
+        </tr>
+        <tr>
+          <td><a href="/gurus.php" onMouseOut="MM_swapImgRestore()" onMouseOver="MM_swapImage('guru','','/img/guru-but-on.gif',1)"><img src="/img/guru-but-off.gif" width="146" height="25" alt="Guru Lists" border="0" name="guru" vspace="0" hspace="0"></a></td>
+        </tr>
+        <tr>
+          <td><a href="http://www.theguestbook.com/read.php/608196" onMouseOut="MM_swapImgRestore()" onMouseOver="MM_swapImage('guest','','/img/guest-but-on.gif',1)"><img src="/img/guest-but-off.gif" width="146" height="25" alt="Guest Book" border="0" name="guest" vspace="0" hspace="0"></a></td>
+        </tr>
+        <tr>
+          <td><a href="/about.php" onMouseOut="MM_swapImgRestore()" onMouseOver="MM_swapImage('about','','/img/about-but-on.gif',1)"><img src="/img/about-but-off.gif" width="146" height="25" alt="About Us" border="0" name="about" vspace="0" hspace="0"></a></td>
+        </tr>
+        <tr>
+          <td><a href="/faq.php" onMouseOut="MM_swapImgRestore()" onMouseOver="MM_swapImage('faq','','/img/faq-but-on.gif',1)"><img src="/img/faq-but-off.gif" width="146" height="25" alt="FAQs" border="0" name="faq" vspace="0" hspace="0"></a></td>
+        </tr>
+        <tr>
+          <td><a href="/sitemap.php" onMouseOut="MM_swapImgRestore()" onMouseOver="MM_swapImage('sitemap','','/img/map-but-on.gif',1)"><img src="/img/map-but-off.gif" width="146" height="25" alt="Site Map" border="0" name="sitemap" vspace="0" hspace="0"></a></td>
+        </tr>
+
+</table>
+<table width="146" cellpadding="3" cellspacing="0" border="0" bgcolor="#053061">
+  <tr><form action="/login.php" method="post">
+  <input type="hidden" name="action" value="login">
+  <input type="hidden" name="url" value="/Cpp/Cpp/cpp_mfc/files/article.php/c7239/">
+    <td colspan="2" align="center">
+            	  <img src="/img/member-top.gif" width="113" height="13" border="0" vspace="5" alt="Member Sign In">
+          		</td>
+        	  </tr>
+        	  <tr>
+          		<td align="right"><span class="bodycopy"><font color="#FFFFFF">User ID:</font></span></td>
+          		<td><input type="text" size="7" style="width: 60px" name="username"></td>
+        	  </tr>
+        	  <tr>
+          		<td align="right"><span class="bodycopy"><font color="#FFFFFF">Password:</font></span></td>
+          		<td><input type="password" size="7" style="width: 60px" name="password"></td>
+        	  </tr>
+                  <tr>
+          		<td align="center" colspan="2"><span class="bodycopy"><font color="#FFFFFF">Remember Me:</font></span> <input type="checkbox" name="perm" value="1"></td>
+        	  </tr>
+
+        	  <tr>
+          		<td colspan="2" align="center"><input type="image" border="0" name="member" src="/img/signin-blue.gif" width="73" height="23" align="absmiddle"></td>
+        	  </tr></form>
+						<tr>
+        	    <td colspan="2" align="center"><a href="/forgotpw.php" class="moreinfo">Forgot Password?</a></td>
+        	  </tr>
+        	  <tr>
+        	    <td colspan="2" align="center"><a href="/register.php?url=/Cpp/Cpp/cpp_mfc/files/article.php/c7239/" class="moreinfo">Not a member?<br>Click here for more information and to register.</a></td>
+        	  </tr>
+        	</table>
+
+<table width="146" bgcolor="#999999" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td bgcolor="#000000"><img src="/img/sp.gif" width="1" height="1" border="0" alt=""></td>
+        </tr>
+        <tr>
+          <td bgcolor="#999999"><img src="/img/sp.gif" width="1" height="1" border="0" alt=""></td>
+        </tr>
+      </table>
+      <img src="/img/sp.gif" width="151" height="10" border="0" alt="">
+      <table width="146" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td align="center">
+          <table border=0 style='border: solid 1pt black; font-size: 8pt; font-family: Verdana, Arial, Helvetica' width=125 height=125 cellpadding=1 cellspacing=0>
+<tr>
+<td align=center bgcolor=#CC0000>	
+<font color=white><B>Travel Ideas:</b></font>
+</td>
+</tr>
+<tr>
+<td valign=top align=center bgcolor=white>
+&nbsp;<a href=http://wd-world.orlandofloridareservations.com/>Disney Vacations</a><BR>
+&nbsp;<a href=http://www.hawaiifanatic.com/>Hawaii</a><BR>
+&nbsp;<a href=http://www.neworleansfanatic.com/>New Orleans</a><BR>
+&nbsp;<a href=http://www.orlandofanatic.com/>Orlando</a><BR>
+&nbsp;<a href=http://www.springbreakrooms.com/>Spring Break</a><BR>
+&nbsp;<a href=http://www.wdwfanatic.com/>Disney World</a><BR>
+&nbsp;<a href=http://www.halfpriceorlando.com/>Disney Tickets</a><BR>
+&nbsp;<a href=http://universalstudios.orlandofloridareservations.com/>Universal Studios</a><BR>
+</td>
+</tr>
+</table><IMG SRC="http://www.codeguru.com/RealMedia/ads/adstream_lx.cgi/ew/ewsoftware/www.codeguru.com/Cpp/Cpp/cpp_mfc/files/article/c7239/i/1877075166/125x125-1/Reservation_System_4c/AD_C.html/64333961383764303430666232396330?_RM_EMPTY_" WIDTH=1 HEIGHT=1>          <p>
+          <a href="http://www.jobs.internet.com"><img src="/img/jobs.gif" width="120" height="35" alt="jobs.internet.com" border="0"></a>
+          <p>
+            <table width="100%" cellpadding="3" cellspacing="0" border="0" background="">
+              <tr>
+                <td bgcolor="#000000" align="center" class="bodycopy"><font color="#FFFFFF"><b>internet.commerce</b></font></td>
+              </tr>
+              <tr>
+                <td bgcolor="#CCCCCC" class="bodycopy" align="left"><a href="http://www.internet.com/partners/">Partners &amp; Affiliates</A><BR>
+<a href=http://shopping.yahoo.com/b_pdas_20148420>PDAs</a>
+<IMG SRC="http://www.codeguru.com/RealMedia/ads/adstream_lx.cgi/ew/ewsoftware/www.codeguru.com/Cpp/Cpp/cpp_mfc/files/article/c7239/i/1530793302/cp1/Yahoo_CP_2e/PDAs.html/64333961383764303430666232396330?_RM_EMPTY_" WIDTH=1 HEIGHT=1 BORDER=0><br><a href="http://www.tophosts.com">Search Web Hosting</a>
+<IMG SRC="http://www.codeguru.com/RealMedia/ads/adstream_lx.cgi/ew/ewsoftware/www.codeguru.com/Cpp/Cpp/cpp_mfc/files/article/c7239/i/1345537580/cp2/Top_Hosts_37e/search.html/64333961383764303430666232396330?_RM_EMPTY_" WIDTH=1 HEIGHT=1 BORDER=0><br><a href="http://www.text-link-ads.com">Text Link Ads</a>
+<IMG SRC="http://www.codeguru.com/RealMedia/ads/adstream_lx.cgi/ew/ewsoftware/www.codeguru.com/Cpp/Cpp/cpp_mfc/files/article/c7239/i/515681745/cp3/TripInsuranceQuotes_3a/TextLinkAds.html/64333961383764303430666232396330?_RM_EMPTY_" WIDTH=1 HEIGHT=1 BORDER=0>
+<br><a href="http://www.9gdeal.com/jupiter_media.aspx?pjt=18aee215-c6e4-4606-9ce7-d723e0cf48b3">Wireless Products</a>
+<IMG SRC="http://www.codeguru.com/RealMedia/ads/adstream_lx.cgi/ew/ewsoftware/www.codeguru.com/Cpp/Cpp/cpp_mfc/files/article/c7239/i/1046084995/cp4/9G_Communications_4a/WirelessProducts.html/64333961383764303430666232396330?_RM_EMPTY_" WIDTH=1 HEIGHT=1 BORDER=0><br><a href="http://www.netfirms.com">Low Cost Web Hosting</a>
+<IMG SRC="http://www.codeguru.com/RealMedia/ads/adstream_lx.cgi/ew/ewsoftware/www.codeguru.com/Cpp/Cpp/cpp_mfc/files/article/c7239/i/550067779/cp5/Netfirms_4a/LowCostWebHosting.html/64333961383764303430666232396330?_RM_EMPTY_" WIDTH=1 HEIGHT=1 BORDER=0><br><a href="http://www.greenlight.co.uk">Search Engine Ranking</a>
+<IMG SRC="http://www.codeguru.com/RealMedia/ads/adstream_lx.cgi/ew/ewsoftware/www.codeguru.com/Cpp/Cpp/cpp_mfc/files/article/c7239/i/863300171/cp6/Greenlight_1d/SearchEngineRanking.html/64333961383764303430666232396330?_RM_EMPTY_" WIDTH=1 HEIGHT=1 BORDER=0><br><a href="http://www.valueweb.com/dedicated/dedicated-hosting.htm">Dedicated Servers</a>
+<IMG SRC="http://www.codeguru.com/RealMedia/ads/adstream_lx.cgi/ew/ewsoftware/www.codeguru.com/Cpp/Cpp/cpp_mfc/files/article/c7239/i/2022103581/cp7/ValueWeb_5a/DedicatedServers.html/64333961383764303430666232396330?_RM_EMPTY_" WIDTH=1 HEIGHT=1 BORDER=0><br><a href="http://www.aim-center.com">Cheap Auto Insurance</a>
+<IMG SRC="http://www.codeguru.com/RealMedia/ads/adstream_lx.cgi/ew/ewsoftware/www.codeguru.com/Cpp/Cpp/cpp_mfc/files/article/c7239/i/760076945/cp8/American_Auto_Insurance_4d/CheapAutoInsurance.html/64333961383764303430666232396330?_RM_EMPTY_" WIDTH=1 HEIGHT=1 BORDER=0><br><a href="http://www.valueweb.com">eCommerce Web Hosting</a>
+<IMG SRC="http://www.codeguru.com/RealMedia/ads/adstream_lx.cgi/ew/ewsoftware/www.codeguru.com/Cpp/Cpp/cpp_mfc/files/article/c7239/i/1409742575/cp9/ValueWeb_Ecommerce_2a/eCommerceWebHosting.html/64333961383764303430666232396330?_RM_EMPTY_" WIDTH=1 HEIGHT=1 BORDER=0>
+<br><a href="http://www.hotelsincity.com">Hotel Deals</a>
+<IMG SRC="http://www.codeguru.com/RealMedia/ads/adstream_lx.cgi/ew/ewsoftware/www.codeguru.com/Cpp/Cpp/cpp_mfc/files/article/c7239/i/1852813252/cp10/HotelsinCity_CP_2d/HotelDeals.html/64333961383764303430666232396330?_RM_EMPTY_" WIDTH=1 HEIGHT=1 BORDER=0><br></td>
+              </tr>
+            </table>                
+          </td>
+        </tr>
+      </table>     
+<br>
+<br>
+<table width="146" cellpadding="4" bgcolor="#053061">
+<tr>
+<td>
+<font color="#CCCC66"><b>RSS Feeds</font></b><p>
+<a href="/icom_includes/feeds/codeguru/rss-all.xml"><img src="/img/xml.gif" width="36" height="14" border="0" align="absmiddle" hspace="5"><font color="#ffffff">All</font></a>
+<br><img src="/img/sp.gif" width="1" height="2" border="0" alt=""><br>
+<a href="/icom_includes/feeds/codeguru/rss-cpp.xml"><img src="/img/xml.gif" width="36" height="14" border="0" align="absmiddle" hspace="5"><font color="#ffffff">VC++/C++</font></a>
+<br><img src="/img/sp.gif" width="1" height="2" border="0" alt=""><br>
+<a href="/icom_includes/feeds/codeguru/rss-csharp.xml"><img src="/img/xml.gif" width="36" height="14" border="0" align="absmiddle" hspace="5"><font color="#ffffff">.NET/C#</font></a>
+<br><img src="/img/sp.gif" width="1" height="2" border="0" alt=""><br>
+<a href="/icom_includes/feeds/codeguru/rss-vb.xml"><img src="/img/xml.gif" width="36" height="14" border="0" align="absmiddle" hspace="5"><font color="#ffffff">VB</font></a>
+
+</td>
+</tr>
+</table>    </td>
+
+    <td width="99%" bgcolor="#FFFFFF" background="" valign="top">
+    <img src="/img/sp.gif" width="629" height="1" border="0" alt="">
+
+    <table width="100%" border="0" cellspacing="0" cellpadding="4" border="0">
+      <tr>
+	<td>
+
+
+
+
+<span class='bodycopy'><b><a href='/'>Home</a></b> >> <b><a href='/Cpp/'>Visual C++ / C++</a></b> >> <b><a href='/Cpp/Cpp/'>C++</a></b> >> <b><a href='/Cpp/Cpp/cpp_mfc/'>C++ & MFC</a></b> >> <b><a href='/Cpp/Cpp/cpp_mfc/files/'>File I/O</a></b><br><br>
+
+
+<!--content_start-->
+<A HREF="http://www.codeguru.com/RealMedia/ads/click_lx.cgi/ew/ewsoftware/www.codeguru.com/Cpp/Cpp/cpp_mfc/files/article/c7239/i/1124533308/ciu/default/empty.gif/64333961383764303430666232396330" target="_top"><IMG SRC="http://www.codeguru.com/RealMedia/ads/Creatives/default/empty.gif"  WIDTH=2 HEIGHT=2 ALT="" BORDER=0 BORDER="0"></A><img src="http://www.codeguru.com/RealMedia/ads/adstream_lx.cgi/ew/ewsoftware/www.codeguru.com/Cpp/Cpp/cpp_mfc/files/article/c7239/i/1124533308/ciu/default/empty.gif/64333961383764303430666232396330?_RM_EMPTY_" Width="1" Height="1" Border="0"><BR>
+<font class="sectionhead">The K.I.S.S. Approach to I/O Completion Ports</font><br>
+<font class="title">A Generic IOCP Framework</font><br>
+<b>Rating:</b> <font color="#990000"><img src="/img/star.gif" width="13" height="12"><img src="/img/star.gif" width="13" height="12"><img src="/img/star.gif" width="13" height="12"><img src="/img/star.gif" width="13" height="12"><img src="/img/star.gif" width="13" height="12"></font><br>
+<br>
+
+<table cellpadding="5" cellspacing="0" border="0">
+  <tr>
+    <td align="right">
+    </td>
+    <td class="bodycopy">
+    <b>Robert Simpson</b> (<a href='/member.php/73049/'>view profile</a>)<br>
+    June 11, 2004    </td>
+  </tr>
+</table>	 
+
+  <p><b>Environment:</b>&nbsp;
+  VC++ 7.0, WinNT
+
+<p>
+<span class="bodycopy">
+
+<p><H3>Introduction</H3>
+
+<p>For building high-performance I/O-intensive applications, nothing beats I/O completion ports. I've read many articles and code samples for I/O completion ports, but it seemed like they were either too specific, or way too heavy for general purpose use. I'm a big fan of the KISS method (Keep It Simple Stupid&mdash;in case you've been living in isolation too long), so I decided to develop a few lightweight classes of my own.</P>
+
+<H3>Design Goals</H3>
+
+<br>(continued)<p><center><A HREF="http://www.codeguru.com/RealMedia/ads/click_lx.cgi/ew/ewsoftware/www.codeguru.com/Cpp/Cpp/cpp_mfc/files/article/c7239/i/1338737694/336x280/default/empty.gif/64333961383764303430666232396330" target="_top"><IMG SRC="http://www.codeguru.com/RealMedia/ads/Creatives/default/empty.gif"  WIDTH=2 HEIGHT=2 ALT="" BORDER=0 BORDER="0"></A><img src="http://www.codeguru.com/RealMedia/ads/adstream_lx.cgi/ew/ewsoftware/www.codeguru.com/Cpp/Cpp/cpp_mfc/files/article/c7239/i/1338737694/336x280/default/empty.gif/64333961383764303430666232396330?_RM_EMPTY_" Width="1" Height="1" Border="0"></center><p>The design goals were simple. First, I wanted to do this whole thing using a minimal number of classes. One thing I always hate about using someone else's code is that invariably they have a lot of their own classes for every little thing even remotely related to the core technology they're trying to demonstrate. A threadpool class, an event source base class, and a callback class will do nicely for us here. Any class wanting to use the threadpool and receive events on it would inherit the base event source class, and rather than using the <STRONG>OVERLAPPED</STRONG> struct, you'd use the callback class. The threadpool would be completely transparent, but also completely reusable for any kind of IOCP operation imaginable.</P>
+
+<P>Additionally, I needed a few more capabilities. I needed to be able to cleanly dispose of <STRONG>any</STRONG> of these objects <EM>during</EM> a callback. I needed to be able to re-use a callback class from <EM>within</EM> a callback. Most importantly, this whole thing won't work at all if we have to serialize access to things using mutexes or critical sections during every single IOCP callback operation. The last thing we want is our worker threads potentially blocking on each other during every completed I/O event.</P>
+
+<H3>The Players</H3>
+
+<TABLE cellSpacing="1" cellPadding="1" border="1">
+<TR valign="top"><TD><STRONG>CAsyncEventSource</STRONG></TD>
+<TD>A base class to be inherited by all classes that want to perform any kind of asynchronous I/O on the threadpool. Its job is to keep track of how many pending I/O operations are queued up for an instance of this class, and provide a way to wait for all pending operations to complete (for a clean disposal) for this instance. It also has several static utility members to associate a handle with the threadpool, check whether the current thread is part of the pool, and so forth.</TD></TR>
+
+<TR valign="top"><TD><STRONG>CAsyncCallback</STRONG></TD>
+<TD>A wrapper around the <STRONG>OVERLAPPED</STRONG> struct for starters. This class provides an entry point for the thread pool to execute on, which in turn allows the class to callback into your class. It also helps manage the pending I/O count in <STRONG>CAsyncEventSource</STRONG>, and provides some functions to post events to the threadpool.</TD></TR>
+
+<TR valign="top"><TD><STRONG>CThreadPool2&lt;&gt;</STRONG></TD>
+<TD>A template class, shamelessly stolen and modified from ATL7's <STRONG>CThreadPool</STRONG> template class. This one fixes bugs in ATL's implementation and provides a little more robust functionality. (More on that below.)</TD></TR>
+</TABLE>
+
+<H3>The Issues</H3>
+
+<P>The first issue that came up was ATL7's <STRONG>CThreadPool&lt;&gt;</STRONG> template class. The <STRONG>ThreadProc()</STRONG> function has a <STRONG>while()</STRONG> loop on <STRONG>GetQueuedCompletionStatus()</STRONG>'s return value. <STRONG>OOPS!</STRONG> <EM>If any queued I/O event fails, or the function call itself failed, the thread will exit!</EM> When the time came to destruct the class, it would wait indefinitely on a thread that was no longer running. Next, I needed a new method to query whether or not the current active thread was one that belonged to the thread pool. So, I made these changes to the class and decided to extract it out of the headers and call it <STRONG>CThreadPool2</STRONG>. Although we include <STRONG> atlbase.h</STRONG>, you don't have to be writing an ATL application to use this class. <STRONG>CThreadPool2</STRONG> is the only class of the three that even remotely resembles ATL or depends on anything in <STRONG>atlbase.h</STRONG>.</P>
+
+<P>When designing the CAsync classes, I had several issues to overcome. First, because <STRONG>CAsyncCallback</STRONG> replaces the <STRONG>OVERLAPPED</STRONG> struct, I now had the opportunity to create a robust callback mechanism. I needed to make sure that it was thread-safe, that a given instance of the class could be re-used from <EM>within</EM> a callback, and that it could be safely destroyed from within a callback. I also needed to make sure that it properly incremented/decremented the pending I/O operations for the <STRONG>CAsyncEventSource</STRONG> it was tied to, even if it <EM>was</EM> re-used or destroyed during a callback operation.</P>
+
+<P>Next, the <STRONG>CAsyncEventSource</STRONG> has a <STRONG>WaitForPending()</STRONG> function to allow a parent class to wait for all overlapped operations to complete before destroying itself. However, this wait operation needed to be able to determine whether it was being called from <EM>within</EM> a callback. If it was being called from within a callback, the count of pending I/O operations would never reach zero (the operation won't complete until this function exits, which never happens), and would cause an infinite wait. The answer, of course, is to detect whether the active thread is a thread belonging to the thread pool. If it is, we have to artificially decrease our refcount to accommodate the fact that the current overlapped operation will not be complete until this function returns. That, unfortunately, presents us with another problem. If this function returns and the parent class is destroyed immediately afterwards (during the callback), we could be in trouble. You see, the <STRONG>CAsyncCallback</STRONG>, once it finishes its callback function, has to decrement the pending I/O refcounts. If the <STRONG> CAsyncEventSource</STRONG> class is destroyed during the function call, <STRONG> CAsyncCallback</STRONG>'s pointer to it becomes invalid.</P>
+
+<H3>TLS to the Rescue</H3>
+
+<P>So, we needed a way for <STRONG>CAsyncCallback</STRONG> to meet our destruction requirements (legal to destroy during a callback, legal to re-use during a callback, and legal for the <STRONG>CAsyncEventSource</STRONG> base and parent to be destroyed during a callback). The solution was simple. Thread local storage. <STRONG>CAsyncCallback</STRONG> will store a value in our TLS index before making the callback. If that value remains unchanged after the function returns, <STRONG>CAsyncCallback</STRONG> will assume the base <STRONG>CAsyncEventSource</STRONG> it is tied to still exists and will decrement the pending I/O refcount. <STRONG>CAsyncEventSource</STRONG>'s destructor will (if called from a thread in the threadpool) reset this TLS index's value, thereby causing <STRONG>CAsyncCallback</STRONG> NOT to decrement the refcount on return.</P>
+
+<H3>Keeping Track of Everything</H3>
+
+<P><STRONG>CAsyncCallback</STRONG>'s constructor requires a pointer to a <STRONG>CAsyncEventSource</STRONG> and an <STRONG>ASYNCRESULT</STRONG> callback function. These remain constant for the lifetime of the object. One of the main problems in doing asynchronous I/O is that it is possible to lose track of all the pending overlapped operations in the queue, so it is important to keep track of them all. Thus, before you may use an instance of <STRONG>CAsyncCallback</STRONG>, you must first call the <STRONG>Acquire()</STRONG> function on it. <STRONG>Acquire()</STRONG> does three things. First, it makes sure the instance hasn't already been acquired by another thread; second, it locks itself so that no other thread can use it to make overlapped function calls; and third, it tells its underlying <STRONG>CAsyncEventSource</STRONG> that a new overlapped operation is about to begin.</p>
+
+<p>After successfully <STRONG>Acquire()</STRONG>ing the object, you then issue your overlapped I/O request. If that request fails for any reason other than <STRONG>ERROR_IO_PENDING</STRONG>, you must release the class by calling the <STRONG>UnAcquire()</STRONG> method. If the overlapped operation begins or returns successfully, you do not have to worry about calling <STRONG>UnAcquire()</STRONG>; the <STRONG>CAsyncCallback</STRONG> function will perform those functions automatically during the callback operation.</P>
+
+<H3>Subscribing to the ThreadPool</H3>
+
+<P><STRONG>CAsyncEventSource</STRONG> has several static utility members, <STRONG>Subscribe()</STRONG> being one of them. Once you have a <STRONG>HANDLE</STRONG> to something and want to associate it with the threadpool's completion port, you'd simply pass the <STRONG>HANDLE</STRONG> to <STRONG>CAsyncEventSource::Subscribe()</STRONG>. There is no way to unassociate a handle with the IOCP once it has been associated; your only option for that is to close the handle.</P>
+
+<H3>Receiving Events</H3>
+
+<P>To receive an event, you first must declare a static entrypoint callback in your class. This entrypoint is where the completed overlapped operation will end up. It takes the following form:</P>
+
+<pre>
+<STRONG><span class='codeKeyword'>static</span> CALLBACK myfunc(CAsyncEventSource *pThis,
+                       LPVOID Param1, LPVOID Param2, LPVOID Param3,
+                       LPVOID Param4,
+                       CAsyncCallback *pc)</STRONG>
+</pre>
+
+<P>Because your class inherits from <STRONG>CAsyncEventSource</STRONG>, you can cast <STRONG>pThis</STRONG> to a class pointer for your class and make a non-static function call into it from here. You also can take the opportunity to cast the various parameters to type-specific parameters while you're at it.</P>
+
+<H3>Asynchronous I/O in Action</H3>
+
+<p>What follows is the beginning of a simple class declaration that uses overlapped I/O:</p>
+
+<pre>
+<span class='codeKeyword'>class</span> CMyClass : <span class='codeKeyword'>public</span> CAsyncEventSource
+{
+<span class='codeKeyword'>public</span>:
+  CMyClass(<span class='codeKeyword'>void</span>) : m_cbRead(<span class='codeKeyword'>this</span>, _ReadEvent),
+                   m_hFile(INVALID_HANDLE_VALUE) {}
+
+<span class='codeKeyword'>protected</span>:
+  CAsyncCallback m_cbRead;
+  HANDLE         m_hFile;
+
+  <span class='codeKeyword'>virtual</span> <span class='codeKeyword'>void</span> OnRead(LPVOID pvBuffer, DWORD dwBytesRead,
+                      BOOL bSuccess, CAsyncCallback *pc) = 0;
+
+<span class='codeKeyword'>private</span>:
+  <span class='codeKeyword'>static</span> <span class='codeKeyword'>void</span> CALLBACK _ReadEvent(CAsyncEventSource *pThis, 
+                                  LPVOID pvParam1, LPVOID pvParam2,
+                                  LPVOID pvParam3, LPVOID pvParam4,
+                                  CAsyncCallback *pc)
+  {
+    CMyClass *p = <span class='codeKeyword'>static_cast</span>&lt;CMyClass *&gt;(pThis);
+    DWORD     dwBytes;
+    BOOL      bSuccess;
+    
+    bSuccess = GetOverlappedResult(p-&gt;m_hFile, pc, &amp;dwBytes,
+                                   FALSE);
+    p-&gt;OnRead((LPVOID)pvParam1, dwBytes, bSuccess, pc);
+  }
+&lt;snip&gt;
+</pre>
+
+<P>Somewhere in your class, you'd have to define <STRONG>m_hFile</STRONG> and <STRONG> Subscribe()</STRONG> to the threadpool. Afterwards, a function that makes an overlapped I/O read request would then look like this:</P>
+
+<pre>
+BOOL MyAsyncRead(LPVOID pvBuffer, DWORD dwBuffSize)
+  {
+    BOOL bRet = FALSE;
+
+    <span class="codeComment">// Attempt to acquire the callback</span>
+    <span class='codeKeyword'>if</span> (m_cbRead.Acquire())
+    {
+      m_cbRead.m_Param1 = (LPVOID)pvBuffer;
+
+      <span class="codeComment">// Make the overlapped read request</span>
+      bRet = ReadFile(m_hFile, pvBuffer, dwBuffSize, <span class='codeKeyword'>NULL</span>,
+                      &amp;m_cbRead);
+      <span class='codeKeyword'>if</span> (bRet == FALSE)
+      {
+        <span class="codeComment">// If we received an error other than pending, manually</span>
+        <span class="codeComment">// UnAcquire() the callback</span>
+        <span class='codeKeyword'>if</span> (GetLastError() == ERROR_IO_PENDING) bRet = TRUE;
+        <span class='codeKeyword'>else</span> m_cbRead.UnAcquire();
+      }
+    }
+    <span class='codeKeyword'>return</span> bRet;
+  }
+</pre>
+
+<p>The above is just an example. <STRONG>pvBuffer</STRONG> would have to survive the lifetime of the callback using the above function. The class can just as easily be modified to hold its own internal buffers.</p>
+
+<H3>The CSocketNT Class</H3>
+
+<P>Where would a framework be without an implementation? The source code from this article comes with <STRONG>CSocketNT</STRONG>, a class I wrote to take advantage of the overlapped I/O framework above. Using it is pretty straightforward, and it's designed to be used as a base class.</P>
+
+<P><STRONG>CSocketNT</STRONG> is designed to be a thin wrapper only around the core overlapped I/O functions, namely <STRONG>ConnectEx</STRONG>, <STRONG>AcceptEx</STRONG>, <STRONG>WSARecv</STRONG>, <STRONG>WSARecvFrom</STRONG>, <STRONG>WSASend</STRONG>, and <STRONG>WSASendTo</STRONG>. In the case of <STRONG>ConnectEx</STRONG>, because it only appears in XP and later OSs, I implemented a cheap forgery that posts an overlapped event to the thread pool that services a blocking connect. The caveat, of course, is that for the duration of the blocking connect, that worker thread cannot process any IOCPs. There was no way I was about to clutter the implementation by supporting non-blocking <STRONG>WSAEventSelect</STRONG> and a corresponding set of waiting threads to handle event notifications.</P>
+
+<h3>Updated v1.01</h3>
+
+<ul>
+<li>Fixed classes so they compile cleanly at warning level 4.</li>
+<li>Fixed a bug in the CAsyncCallback mechanism that was sending the member parameters to the callback function rather than the local copy of the paramters. (If I'd have compiled at warning level 4 to begin with, it wouldn't have happened!)</li>
+<li>Fixed a problem in CAsyncEventSource when multiple event sources are present. If an event source with no events outstanding were to be destroyed in a thread in the pool while other event sources were pending operations, it would artificially reduce its refcount and assert an error. Had to make sure that not only was it being destroyed by a thread in the pool, but it that it was THIS particular eventsource that had a pending overlapped operation on it.</li>
+<li>Added support for initializing COM in the threads of the pool if you #define THREADPOOL_USES_COM.</li>
+</ul><p>
+
+
+
+  <b>Downloads</b><br>
+    <li><a href="/dbfiles/get_file/async.zip?id=7239&lbl=ASYNC_ZIP&ds=20040611">async.zip</a> - <br>
+    <p>
+
+
+</span>
+<!--content_stop-->
+
+
+<table border="0" width="100%" cellpadding="3">
+  <tr> 
+    <td align="left" valign="TOP"> <br>
+<a href="/Cpp/Cpp/cpp_mfc/files/email.php/c7239/"><IMG SRC="/img/emailicon.gif" BORDER="0"></a>
+
+<a href="/Cpp/Cpp/cpp_mfc/files/print.php/c7239/"><IMG SRC="/img/printicon.gif" BORDER="0"></a>           
+
+    </td>
+  </tr>
+</table>
+
+
+        </td>
+      </tr>
+
+      <tr>
+        <td>
+<a name="rating"></a>
+<table width="100%" cellpadding="4" cellspacing="0" border="1" bgcolor="#CCCCCC">
+  <tr>
+    <input type="hidden" name="url" value="/Cpp/Cpp/cpp_mfc/files/article.php/c7239/">
+    <td class="bodycopy">
+    <font color="#CC0000"><b>RATE THIS ARTICLE:</B></font>&nbsp;&nbsp;
+<input type="radio" value="5" name="vote">Excellent&nbsp;&nbsp;<input type="radio" value="4" name="vote">Very Good&nbsp;&nbsp;<input type="radio" value="3" name="vote">Average&nbsp;&nbsp;<input type="radio" value="2" name="vote">Below Average&nbsp;&nbsp;<input type="radio" value="1" name="vote">Poor&nbsp;&nbsp;<input type="image" src="/img/rate.gif" border="0" width="73" height="23" align="absmiddle">
+
+<br><br><b>(You must be signed in to rank an article. Not a member? <a href="/register.php?url=/Cpp/Cpp/cpp_mfc/files/article.php/c7239/">Click here</a> to register)</b>
+    </td>
+  </tr>
+</form>
+</table>
+
+
+
+<br>
+
+
+  <!--COMMENTS-->  
+<table width="100%" cellpadding="4" cellspacing="0" border="0" bgcolor="#CCCCCC">
+  <tr>
+    <td class="bodycopy" colspan="2"><font class="title">Latest Comments: </font></td>
+  </tr>
+  <tr>
+    <td class="bodycopy">
+No Comments Posted.    <hr>
+    </td>
+  </tr> 
+  <tr>
+    <td class="bodycopy" colspan="2"><font class="title">Add a Comment: </font></td>
+  </tr>
+  <tr>
+    <td class="bodycopy">
+		    <input type="hidden" name="action" value="add">
+    <center>
+    <table class="bodycopy">
+      <tr valign="top">
+        <td align="right" class="bodycopy"><strong>Title: </strong></td>
+        <td><input type="text" name="title"  size="60" maxlength="256"></td>
+      </tr>
+      <tr valign="top">
+        <td align="right" class="bodycopy"><strong>Comment: </strong></td>
+        <td><textarea name="subject" rows=5 cols=60 wrap="physical"></textarea></td>
+      </tr>
+      <tr valign="top">
+        <td align="right" class="bodycopy"><strong>Pre-Formatted: </strong></td>
+        <td><input type="checkbox" name="preformatted" value="on">Check this if you want the text to display with the formatting as typed (good for source code)</td>
+      </tr>
+    </table>
+    <br>
+    <input type="image" src="/img/submit.gif" width="73" height="23" border="0" name="AddComment" value="Add Comment">
+    </center>
+		<br><br><b>(You must be signed in to comment on an article. Not a member? <a href="/register.php?url=/Cpp/Cpp/cpp_mfc/files/article.php/c7239/">Click here</a> to register)</b>
+       </td>
+ </form>
+  </tr>
+</table>
+
+
+        </td>
+      </tr>
+
+    </table>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" bgcolor="#666666"><img src="/img/sp.gif" width="1" height="2" border="0" alt=""></td>
+  </tr>
+</table>
+
+<table width="100%" cellpadding="10" cellspacing="0" border="0" bgcolor="#FFFFFF">
+  <tr>
+    <td align="center"><SCRIPT LANGUAGE=JavaScript>
+<!--
+var plugin = 0;
+if (navigator.mimeTypes && navigator.mimeTypes["application/x-shockwave-flash"] && navigator.mimeTypes["application/x-shockwave-flash"].enabledPlugin)
+{
+if (navigator.plugins && navigator.plugins["Shockwave Flash"])plugin = 1;
+}
+else if (navigator.userAgent && navigator.userAgent.indexOf("MSIE")>=0
+&& (navigator.userAgent.indexOf("Windows 95")>=0 || navigator.userAgent.indexOf("Windows 98")>=0 || navigator.userAgent.indexOf("Windows NT")>=0)) {
+document.write('<SCRIPT LANGUAGE=VBScript>\n');
+document.write('on error resume next \n');
+document.write('plugin = ( IsObject(CreateObject("ShockwaveFlash.ShockwaveFlash.3")))\n');
+document.write('if ( plugin <= 0 ) then plugin = ( IsObject(CreateObject("ShockwaveFlash.ShockwaveFlash.4")))\n');
+document.write('if ( plugin <= 0 ) then plugin = ( IsObject(CreateObject("ShockwaveFlash.ShockwaveFlash.5")))\n');
+document.write('if ( plugin <= 0 ) then plugin = ( IsObject(CreateObject("ShockwaveFlash.ShockwaveFlash.6")))\n');
+document.write('</SCRIPT> \n');
+}
+if ( plugin )
+{
+document.write('<OBJECT classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000"');
+document.write('  codebase="http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=3,0,0,0" ');
+document.write(' ID=plugin04-750 WIDTH=750 HEIGHT=100>');
+document.write(' <PARAM NAME=movie VALUE="http://www.codeguru.com/RealMedia/ads/Creatives/House_Jupiter_PlugIn_Event_1a/plugin04-750.swf?clickTAG=http://www.codeguru.com/RealMedia/ads/click_lx.ads/ew/ewsoftware/www.codeguru.com/Cpp/Cpp/cpp_mfc/files/article/c7239/i/1633948420/468x60-2/House_Jupiter_PlugIn_Event_1b/plugin04-750.html/64333961383764303430666232396330?http://www.jupiterevents.com/plugin/summer04/index.html"><PARAM NAME=menu VALUE=false> <PARAM NAME=quality VALUE=high> <PARAM NAME=bgcolor VALUE=WHITE>  ');
+document.write(' <EMBED src="http://www.codeguru.com/RealMedia/ads/Creatives/House_Jupiter_PlugIn_Event_1a/plugin04-750.swf?clickTAG=http://www.codeguru.com/RealMedia/ads/click_lx.ads/ew/ewsoftware/www.codeguru.com/Cpp/Cpp/cpp_mfc/files/article/c7239/i/1633948420/468x60-2/House_Jupiter_PlugIn_Event_1b/plugin04-750.html/64333961383764303430666232396330?http://www.jupiterevents.com/plugin/summer04/index.html" menu=false quality=high bgcolor=WHITE  ');
+document.write(' swLiveConnect=FALSE WIDTH=750 HEIGHT=100');document.write(' TYPE="application/x-shockwave-flash" PLUGINSPAGE="http://www.macromedia.com/shockwave/download/index.cgi?P1_Prod_Version=ShockwaveFlash">');document.write(' </EMBED>');
+document.write(' </OBJECT>');
+}
+else if (!(navigator.appName && navigator.appName.indexOf("Netscape")>=0 && navigator.appVersion.indexOf("2.")>=0))
+{document.write('<a href="http://www.codeguru.com/RealMedia/ads/click_lx.ads/ew/ewsoftware/www.codeguru.com/Cpp/Cpp/cpp_mfc/files/article/c7239/i/1633948420/468x60-2/House_Jupiter_PlugIn_Event_1b/plugin04-750.html/64333961383764303430666232396330?http://www.jupiterevents.com/plugin/summer04/index.html"><IMG SRC="http://www.codeguru.com/RealMedia/ads/Creatives/House_Jupiter_PlugIn_Event_1a/plugin04-750.gif" ALT="The Digital Music Business Event" WIDTH=750 HEIGHT=100 BORDER=0></a>');
+}
+//-->
+</SCRIPT>
+<NOSCRIPT><a href="http://www.codeguru.com/RealMedia/ads/click_lx.ads/ew/ewsoftware/www.codeguru.com/Cpp/Cpp/cpp_mfc/files/article/c7239/i/1633948420/468x60-2/House_Jupiter_PlugIn_Event_1b/plugin04-750.html/64333961383764303430666232396330?http://www.jupiterevents.com/plugin/summer04/index.html" target="new"><IMG SRC="http://www.codeguru.com/RealMedia/ads/Creatives/House_Jupiter_PlugIn_Event_1a/plugin04-750.gif" ALT="The Digital Music Business Event" WIDTH=750 HEIGHT=100 BORDER=0></a>
+</NOSCRIPT><IMG SRC="http://www.codeguru.com/RealMedia/ads/adstream_lx.cgi/ew/ewsoftware/www.codeguru.com/Cpp/Cpp/cpp_mfc/files/article/c7239/i/1633948420/468x60-2/House_Jupiter_PlugIn_Event_1b/plugin04-750.html/64333961383764303430666232396330?_RM_EMPTY_" WIDTH=1 HEIGHT=1>
+</td>
+  </tr>
+  <tr>
+    <td class="bodycopy" align="center">
+      <CENTER>
+
+<BR CLEAR="all"><center><table border="0" cellspacing="0" cellpadding="5" bgcolor="#FFFFFF">
+                <tr> 
+                  <form method="POST" action="http://search.internet.com/www.jupiterweb.com">
+                    <td align="center"><font size="-2" face="verdana, arial, helvetica"><b>JupiterWeb networks:</b></font> 
+                      <p> <a href="http://www.internet.com" class="foot"><img src="/icom_includes/footers/icom_foot.gif" alt="internet.com" width="97" height="15" hspace="0" border="0" align="absmiddle"></a><img src="/icom_includes/footers/ruledivide_foot.gif" alt="" width="1" height="25" hspace="10" border="0" align="absmiddle"><a href="http://www.earthweb.com"><img src="/icom_includes/footers/earthweb_foot2.gif" alt="earthweb.com" width="93" height="12" hspace="5" border="0" align="absmiddle"></a><img src="/icom_includes/footers/ruledivide_foot.gif" alt="" width="1" height="25" hspace="10" border="0" align="absmiddle"><a href="http://www.devx.com"><img src="/icom_includes/footers/devx_foot2.gif" alt="Devx.com" width="35" height="30" hspace="0" border="0" align="absmiddle"></a><img src="/icom_includes/footers/ruledivide_foot.gif" alt="" width="1" height="25" hspace="10" border="0" align="absmiddle"><a href="http://www.clickz.com"><img src="/icom_includes/footers/clickz_foot2.gif" alt="ClickZ" width="55" height="24" hspace="0" border="0" align="absmiddle"></a>
+                      <p> 
+                      <font size="-2" face="verdana, arial, helvetica"><b>Search JupiterWeb:</b> 
+                      <input type="HIDDEN" name="IC_Summary" value="1">
+                      <input type="HIDDEN" name="IC_StartNumber" value="0">
+                      <input type="HIDDEN" name="IC_BatchSize" value="10">
+                      <input type="HIDDEN" name="IC_RelevanceThreshold" value="50">
+                      <input type="hidden" name="IC_QueryDatabase" value="all">
+                      <input type="text" name="IC_QueryText" size="50">
+                      <input type="image" border="0" value="Find" name="SUBMIT" src="/icom_includes/footers/but_find.gif" width="41" height="20" align="absmiddle">
+                      </font>
+                      <p>
+                      <font size="-2" face="verdana, arial, helvetica">
+                     <a href="http://www.jupitermedia.com/" class="foot"> Jupitermedia Corporation</a> has four divisions:
+                      <br><a href="http://www.jupiterweb.com/" class="foot">JupiterWeb</a>, <a href="http://www.jupiterresearch.com/" class="foot">JupiterResearch</a>, <a href="http://www.jupiterevents.com/" class="foot">JupiterEvents</a> and <a href="http://www.jupiterimages.com/" class="foot">JupiterImages</a>
+                      <p>
+                      <span class="foot">Copyright <!--YEAR-->2004 Jupitermedia Corporation All Rights Reserved.<br>
+                        <a href="http://www.jupitermedia.com/corporate/legal.html" class="foot">Legal 
+                        Notices</a>, <a href="http://www.jupitermedia.com/corporate/reprints.html#Licensing1" class="foot">Licensing</a>, 
+                        <a href="http://www.jupitermedia.com/corporate/reprints.html#Reprints1" class="foot">Reprints</a>, 
+                        & <a href="http://www.jupitermedia.com/corporate/reprints.html#Permissions" class="foot">Permissions</a>, 
+                        <a href="http://www.jupitermedia.com/corporate/privacy/privacypolicy.html" class="foot">Privacy 
+                        Policy</a>. </font>
+                      <p> <font size="-2" face="verdana, arial, helvetica"><a href="http://www.jupitermedia.com/corporate/" class="foot">Jupitermedia Corporate 
+                        Info</a> | <a href="http://e-newsletters.internet.com/" class="foot">Newsletters</a> 
+                        | <a href="http://jobs.internet.com/" class="foot">Tech 
+                        Jobs</a> | <a href="http://e-newsletters.internet.com/mailinglists.html" class="foot">E-mail 
+                        Offers</a></span></font>
+
+                    </td>
+                  </form>
+                </tr>
+              </table></center>
+
+</CENTER>
+
+    </td>
+  </tr>
+  
+</table>     </BODY>
+</HTML>
+   
