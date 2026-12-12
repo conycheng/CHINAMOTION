@@ -1,0 +1,22 @@
+Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+
+This repository is a historical code archive. All first-party files (Java
+sources, SQL/INI/properties/TXT resources, JBuilder project files and class
+documentation) are owned by China Motion IT Ltd.
+
+All rights are reserved. No license, express or implied, is granted to any
+third party by this file or by the presence of the source code in this
+repository. No part of the first-party code may be used, copied, modified,
+distributed, or sublicensed without prior written permission from the
+copyright holder.
+
+THIRD-PARTY COMPONENT
+
+The directory config/mysqljdbc/ contains the mm.mysql JDBC driver,
+Copyright (C) 1998 Mark Matthews, licensed under the GNU Library General
+Public License, Version 2. That component is not owned by China Motion IT
+Ltd.; its original copyright notice and license text are preserved in
+config/mysqljdbc/ (see COPYING). The LGPL terms apply to that component
+only and do not grant any license over the first-party code.
+
+See NOTICE.md for the copyright normalization history of this archive.

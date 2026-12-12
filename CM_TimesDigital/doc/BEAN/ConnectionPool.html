@@ -1,0 +1,100 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<!--
+Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+-->
+<HTML><!--JBuilder QuickDoc-->
+<HEAD>
+<TITLE>Class BEAN.ConnectionPool</TITLE><META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=utf-8">
+</HEAD>
+<BODY>
+
+<H2>
+<FONT SIZE="-1">BEAN</FONT>
+<BR>Class ConnectionPool</H2>
+<DL>
+<DT>public class <B>ConnectionPool</B><DT>implements Runnable
+</DL>
+<DL><DD>ConnectionPool<DL><DD></DD></DL></DD>
+</DL>
+<DL><DT><B>Version:</B><DD>1.00</DD>
+<DT><B>Author:</B><DD>Ken Lin</DD>
+</DL>
+<TABLE BORDER="1" CELLPADDING="3" CELLSPACING="0" WIDTH="100%">
+<TR BGCOLOR="#CCCCFF"><TD COLSPAN=1><FONT SIZE="+2">
+<B>Constructor Detail</B>
+</FONT></TD></TR></TABLE>
+
+<H3>ConnectionPool</H3>
+<PRE>
+public <B>ConnectionPool</B>(String&nbsp;driver,
+                      String&nbsp;url,
+                      String&nbsp;username,
+                      String&nbsp;password,
+                      int&nbsp;initialConnections,
+                      int&nbsp;maxConnections,
+                      boolean&nbsp;waitIfBusy)</PRE>
+<DL><DD>Construct a new ConnectionPool<DL><DD></DD></DL></DD>
+</DL>
+<DL><DT><B>Parameters:</B><DD><CODE>driver</CODE> - DataBase driver name</DD>
+<DD><CODE>url</CODE> - DataBase 俱 置</DD>
+<DD><CODE>username</CODE> - DataBase username</DD>
+<DD><CODE>password</CODE> - DataBase password</DD>
+<DD><CODE>initialConnections</CODE> - 程 开币 connection 计</DD>
+<DD><CODE>maxConnections</CODE> - 开币 程大 connection 计</DD>
+<DD><CODE>waitIfBusy</CODE> - connection 计量己骸 是否单 true 单 false 单</DD>
+<DT><B>Throws:</B><DD><CODE>SQLException</CODE> - if an SQLException error occurs</DD>
+</DL>
+<HR>
+
+<TABLE BORDER="1" CELLPADDING="3" CELLSPACING="0" WIDTH="100%">
+<TR BGCOLOR="#CCCCFF"><TD COLSPAN=1><FONT SIZE="+2">
+<B>Method Detail</B>
+</FONT></TD></TR></TABLE>
+
+<H3>getConnection</H3>
+<PRE>
+public synchronized Connection <B>getConnection</B>()</PRE>
+<DL><DD>get Connection<DL><DD></DD></DL></DD>
+</DL>
+<DL><DT><B>Returns:</B><DD>回肚 connection ,讽connection 己达 maxConnections 若 waitIfBusy 设 true则单ㄍ,若设 false 则 出 SQLException</DD>
+<DT><B>Throws:</B><DD><CODE>SQLException</CODE> - if an SQLException error occurs</DD>
+</DL>
+<HR>
+
+<H3>free</H3>
+<PRE>
+public synchronized void <B>free</B>(Connection&nbsp;connection)</PRE>
+<DL><DD>睦 Connection .<DL><DD></DD></DL></DD>
+</DL>
+<DL><DT><B>Parameters:</B><DD><CODE>connection</CODE> - 饼睦 connection</DD>
+</DL>
+<HR>
+
+<H3>totalConnections</H3>
+<PRE>
+public synchronized int <B>totalConnections</B>()</PRE>
+<DL><DD>回肚 前 ΤConnection 计量.<DL><DD></DD></DL></DD>
+</DL>
+<DL><DT><B>Returns:</B><DD>回肚 Τconnection 计量,abailableConnection + busyConnection</DD>
+</DL>
+<HR>
+
+<H3>closeAllConnections</H3>
+<PRE>
+public synchronized void <B>closeAllConnections</B>()</PRE>
+<DL><DD>闽超 Τ Connection .<DL><DD></DD></DL></DD>
+</DL>
+<DL></DL>
+<HR>
+
+<H3>getInfo</H3>
+<PRE>
+public synchronized String <B>getInfo</B>()</PRE>
+<DL><DD>回肚 前 ConnectionPool information.<DL><DD></DD></DL></DD>
+</DL>
+<DL><DT><B>Returns:</B><DD>回肚 前 ConnectionPool information.包含 data base url ,uesrname ,availabel connection 计量,Busy connection 计量,和　max　connection 计量</DD>
+</DL>
+<HR>
+
+</BODY>
+</HTML>

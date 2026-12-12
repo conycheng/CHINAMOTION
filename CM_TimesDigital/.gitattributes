@@ -1,0 +1,13 @@
+# Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+# 归档字节保护：禁止 Git 改写原始源码字节与换行
+* -text
+# 二进制资源声明
+*.doc binary
+*.xls binary
+*.ppt binary
+*.pdf binary
+*.zip binary
+*.rar binary
+*.gz binary
+*.tar binary
+*.jar binary

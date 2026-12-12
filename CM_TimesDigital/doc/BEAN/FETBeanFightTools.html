@@ -1,0 +1,132 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<!--
+Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+-->
+<HTML><!--JBuilder QuickDoc-->
+<HEAD>
+<TITLE>Class BEAN.FETBeanFightTools</TITLE><META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=utf-8">
+</HEAD>
+<BODY>
+
+<H2>
+<FONT SIZE="-1">BEAN</FONT>
+<BR>Class FETBeanFightTools</H2>
+<DL>
+<DT>class <B>FETBeanFightTools</B>
+</DL>
+<TABLE BORDER="1" CELLPADDING="3" CELLSPACING="0" WIDTH="100%">
+<TR BGCOLOR="#CCCCFF"><TD COLSPAN=1><FONT SIZE="+2">
+<B>Method Detail</B>
+</FONT></TD></TR></TABLE>
+
+<H3>getMb</H3>
+<PRE>
+public static String[][] <B>getMb</B>(String&nbsp;mobile)</PRE>
+<DL><DD>get user information 获得玩家信息<DL><DD></DD></DL></DD>
+</DL>
+<DL></DL>
+<HR>
+
+<H3>getMb2</H3>
+<PRE>
+public static String[][] <B>getMb2</B>(String&nbsp;mobile)</PRE>
+<DL><DD>get user information 指定玩家信息<DL><DD></DD></DL></DD>
+</DL>
+<DL></DL>
+<HR>
+
+<H3>nickConvertMobile</H3>
+<PRE>
+public static String <B>nickConvertMobile</B>(String&nbsp;mobile,
+                                       String&nbsp;nick)</PRE>
+<DL><DD>nickname convert to mobile<DL><DD></DD></DL></DD>
+</DL>
+<DL></DL>
+<HR>
+
+<H3>getFightList2</H3>
+<PRE>
+public static String <B>getFightList2</B>(String&nbsp;mobile,
+                                   String&nbsp;bean_phase)</PRE>
+<DL><DD>get fight list 寻找对手<DL><DD></DD></DL></DD>
+</DL>
+<DL></DL>
+<HR>
+
+<H3>getFightList</H3>
+<PRE>
+public static String <B>getFightList</B>(String&nbsp;mobile,
+                                  String&nbsp;bean_phase)</PRE>
+<DL><DD>get fight list 寻找对手(第二种)<DL><DD></DD></DL></DD>
+</DL>
+<DL></DL>
+<HR>
+
+<H3>beanMatchFightComputer</H3>
+<PRE>
+static void <B>beanMatchFightComputer</B>(String&nbsp;mobile)</PRE>
+<DL><DD>get matchfightcomputer 计算机对战<DL><DD></DD></DL></DD>
+</DL>
+<DL></DL>
+<HR>
+
+<H3>beanMatchFight</H3>
+<PRE>
+static void <B>beanMatchFight</B>(String&nbsp;sender,
+                           String&nbsp;receiver)</PRE>
+<DL><DD>get matchfight match玩家对战<DL><DD></DD></DL></DD>
+</DL>
+<DL></DL>
+<HR>
+
+<H3>beanCheckFight</H3>
+<PRE>
+static boolean <B>beanCheckFight</B>(String&nbsp;mobile)</PRE>
+<DL><DD>准备对战时 例外处理 未在对战中....return true else ....return false<DL><DD></DD></DL></DD>
+</DL>
+<DL></DL>
+<HR>
+
+<H3>beanCheckAssign</H3>
+<PRE>
+static boolean <B>beanCheckAssign</B>(String&nbsp;mobile,
+                               String&nbsp;mobile2)</PRE>
+<DL><DD>指定玩家<DL><DD></DD></DL></DD>
+</DL>
+<DL></DL>
+<HR>
+
+<H3>getFightCardSide</H3>
+<PRE>
+static String <B>getFightCardSide</B>(String&nbsp;mobile)</PRE>
+<DL><DD>发送战帖之 取得对手信息<DL><DD></DD></DL></DD>
+</DL>
+<DL></DL>
+<HR>
+
+<H3>beanCleanFight</H3>
+<PRE>
+static void <B>beanCleanFight</B>()</PRE>
+<DL><DD>清除对战纪录over two hours<DL><DD></DD></DL></DD>
+</DL>
+<DL></DL>
+<HR>
+
+<H3>beanCancelFight</H3>
+<PRE>
+static void <B>beanCancelFight</B>(String&nbsp;mobile)</PRE>
+<DL><DD>取消对战 If FIGHT_STATUS ='0' or '1' Else FIGHT_STATUS ='7' Then Update FIGHT_STATUS ='6'<DL><DD></DD></DL></DD>
+</DL>
+<DL></DL>
+<HR>
+
+<H3>beanAddDate</H3>
+<PRE>
+static String <B>beanAddDate</B>(int&nbsp;minutes)</PRE>
+<DL><DD>计算变动日期(以分钟为单位) 输入分钟差 输出日期 exp:2001/05/01/12/23/55<DL><DD></DD></DL></DD>
+</DL>
+<DL></DL>
+<HR>
+
+</BODY>
+</HTML>
