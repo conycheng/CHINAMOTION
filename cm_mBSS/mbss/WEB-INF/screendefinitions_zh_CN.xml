@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!--
+  Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+-->
+
+<screen-definitions>
+
+  <template>/template.jsp</template>
+  
+  <screen>
+    <screen-name>main</screen-name>
+    <parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+    <parameter key="body" value="/logon_demo_1.jsp" direct="false"/>
+    <parameter key="footer" value="/footer.jsp" direct="false"/>
+   </screen>
+  
+   <screen>
+    <screen-name>logon_demo_1</screen-name>
+    <parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+    <parameter key="body" value="/logon_demo_1.jsp" direct="false"/>
+    <parameter key="footer" value="/footer.jsp" direct="false"/>
+   </screen>
+   
+   <screen>
+    <screen-name>logon_demo_2</screen-name>
+    <parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+    <parameter key="body" value="/logon_demo_2.jsp" direct="false"/>
+    <parameter key="footer" value="/footer.jsp" direct="false"/>
+   </screen>
+   
+   <screen>
+    <screen-name>error</screen-name>
+    <parameter key="title" value="Sign On Error" direct="true"/>
+    <parameter key="banner" value="/banner.jsp" direct="false"/>
+    <parameter key="sidebar" value="/sidebar.jsp" direct="false"/>
+    <parameter key="body" value="/error.jsp" direct="false"/>
+    <parameter key="footer" value="/footer.jsp" direct="false"/>
+   </screen>
+</screen-definitions>

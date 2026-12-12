@@ -1,0 +1,910 @@
+<screen>
+<screen-name>FY.autopaybuild</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/FY/autopaybuild.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>FY.autopaycancel</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/FY/autopaycancel.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>FY.autopayin</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/FY/autopayin.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>FY.autopayindata</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/FY/autopayindata.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>FY.autopayinview</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/FY/autopayinview.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>FY.autopaylist</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/FY/autopaylist.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>FY.highfeepay1</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/FY/highfeepay1.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>FY.highfeepay2</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/FY/highfeepay2.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>FY.highfeequery</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/FY/highfeequery.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>FY.payfee1</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/FY/payfee1.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>FY.payfee2</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/FY/payfee2.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>FY.payfee3</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/FY/payfee3.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>FY.printbill1</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/FY/printbill1.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>FY.printbill2</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/FY/printbill2.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>FY.returnfee</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/FY/returnfee.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>FY.returnfee2</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/FY/returnfee2.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>FY.vssver</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/FY/vssver.scc" direct="false"/>
+</screen>
+<screen>
+<screen-name>HM.assign_number_00</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/HM/assign_number_00.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>HM.assign_number_01</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/HM/assign_number_01.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>HM.assign_number_02</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/HM/assign_number_02.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>HM.assign_number_selection_fee_00</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/HM/assign_number_selection_fee_00.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>HM.assign_number_selection_fee_01</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/HM/assign_number_selection_fee_01.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>HM.assign_number_selection_fee_02</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/HM/assign_number_selection_fee_02.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>HM.associate_number_with_card_00</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/HM/associate_number_with_card_00.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>HM.associate_number_with_card_01</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/HM/associate_number_with_card_01.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>HM.associate_number_with_card_02</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/HM/associate_number_with_card_02.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>HM.change_number_status_00</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/HM/change_number_status_00.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>HM.change_number_status_01</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/HM/change_number_status_01.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>HM.change_number_status_02</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/HM/change_number_status_02.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>HM.collect_number_00</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/HM/collect_number_00.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>HM.collect_number_01</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/HM/collect_number_01.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>HM.collect_number_02</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/HM/collect_number_02.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>HM.create_number_00</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/HM/create_number_00.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>HM.create_number_01</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/HM/create_number_01.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>HM.create_number_02</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/HM/create_number_02.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>HM.create_number_03</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/HM/create_number_03.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>HM.create_number_04</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/HM/create_number_04.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>HM.create_number_05</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/HM/create_number_05.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>HM.create_number_06</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/HM/create_number_06.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>HM.vssver</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/HM/vssver.scc" direct="false"/>
+</screen>
+<screen>
+<screen-name>HS001.0101</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/HS/HS001/0101.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>HS001.0103</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/HS/HS001/0103.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>HS001.vssver</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/HS/HS001/vssver.scc" direct="false"/>
+</screen>
+<screen>
+<screen-name>HS001.0102</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/HS/HS001/0102.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>HS002.0101</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/HS/HS002/0101.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>HS002.0102</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/HS/HS002/0102.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>HS002.0103</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/HS/HS002/0103.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>HS002.0201</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/HS/HS002/0201.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>HS002.0202</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/HS/HS002/0202.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>HS002.vssver</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/HS/HS002/vssver.scc" direct="false"/>
+</screen>
+<screen>
+<screen-name>HS003.0101</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/HS/HS003/0101.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>HS003.0102</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/HS/HS003/0102.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>HS003.0103</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/HS/HS003/0103.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>HS003.vssver</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/HS/HS003/vssver.scc" direct="false"/>
+</screen>
+<screen>
+<screen-name>KH.check_cust_info</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/KH/check_cust_info.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>KH.choose_mobile_product</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/KH/choose_mobile_product.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>KH.choose_open_type</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/KH/choose_open_type.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>KH.choose_service_pack</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/KH/choose_service_pack.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>KH.input_card_service_info</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/KH/input_card_service_info.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>KH.input_cdma_service_info</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/KH/input_cdma_service_info.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>KH.input_cust_info</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/KH/input_cust_info.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>KH.input_gsm_service_info</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/KH/input_gsm_service_info.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>KH.input_old_cust_no</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/KH/input_old_cust_no.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>KH.input_open_cust_fee</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/KH/input_open_cust_fee.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>KH.input_service_pack_info</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/KH/input_service_pack_info.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>KH.list_before_cust_info</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/KH/list_before_cust_info.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>KH.list_open_cust_fee</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/KH/list_open_cust_fee.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>KH.vssver</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/KH/vssver.scc" direct="false"/>
+</screen>
+<screen>
+<screen-name>KH.check_cust_id</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/KH/check_cust_id.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>KH.body</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/KH/body.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>KL.0001</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/KL/0001.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>KL.0101</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/KL/0101.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>KL.010101</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/KL/010101.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>KL.010102</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/KL/010102.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>KL.0102</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/KL/0102.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>KL.010201</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/KL/010201.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>KL.010202</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/KL/010202.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>KL.0103</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/KL/0103.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>KL.010301</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/KL/010301.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>KL.010302</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/KL/010302.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>KL.0201</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/KL/0201.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>KL.020101</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/KL/020101.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>KL.020102</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/KL/020102.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>KL.0301</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/KL/0301.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>KL.030101</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/KL/030101.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>KL.030102</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/KL/030102.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>KL.0401</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/KL/0401.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>KL.040101</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/KL/040101.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>KL.040102</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/KL/040102.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>KL.0501</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/KL/0501.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>KL.050101</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/KL/050101.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>KL.050102</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/KL/050102.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>KL.0601</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/KL/0601.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>KL.060101</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/KL/060101.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>KL.060102</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/KL/060102.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>KL.vssver</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/KL/vssver.scc" direct="false"/>
+</screen>
+<screen>
+<screen-name>QF001.0101</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/QF/QF001/0101.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>QF001.0201</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/QF/QF001/0201.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>QF001.vssver</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/QF/QF001/vssver.scc" direct="false"/>
+</screen>
+<screen>
+<screen-name>QF004.0101</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/QF/QF004/0101.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>QF004.0201</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/QF/QF004/0201.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>QF004.0202</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/QF/QF004/0202.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>QF004.0301</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/QF/QF004/0301.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>QF004.0302</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/QF/QF004/0302.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>QF004.vssver</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/QF/QF004/vssver.scc" direct="false"/>
+</screen>
+<screen>
+<screen-name>QF002.0101</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/QF/QF002/0101.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>QF002.0102</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/QF/QF002/0102.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>QF002.vssver</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/QF/QF002/vssver.scc" direct="false"/>
+</screen>
+<screen>
+<screen-name>RY.gsgl1</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/RY/gsgl1.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>RY.gsgl2</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/RY/gsgl2.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>RY.gsgl3</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/RY/gsgl3.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>RY.gsgl4</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/RY/gsgl4.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>RY.rygl1</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/RY/rygl1.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>RY.rygl2</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/RY/rygl2.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>RY.rygl3</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/RY/rygl3.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>RY.rygl4</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/RY/rygl4.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>RY.vssver</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/RY/vssver.scc" direct="false"/>
+</screen>
+<screen>
+<screen-name>SC001.zfsc_00</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/SC/SC001/zfsc_00.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>SC001.zfsc_01</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/SC/SC001/zfsc_01.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>SC001.zfsc_02</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/SC/SC001/zfsc_02.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>SC001.vssver</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/SC/SC001/vssver.scc" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD001.ggjbzl_00</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD001/ggjbzl_00.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD001.ggjbzl_01</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD001/ggjbzl_01.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD001.vssver</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD001/vssver.scc" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD002.ggsfzl_00</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD002/ggsfzl_00.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD002.ggsfzl_01</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD002/ggsfzl_01.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD002.vssver</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD002/vssver.scc" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD003.ggtszl_00</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD003/ggtszl_00.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD003.ggtszl_01</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD003/ggtszl_01.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD003.vssver</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD003/vssver.scc" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD004.yd_stop_serv_01</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD004/yd_stop_serv_01.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD004.yd_stop_serv_02</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD004/yd_stop_serv_02.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD004.vssver</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD004/vssver.scc" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD005.yd_open_serv_01</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD005/yd_open_serv_01.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD005.yd_open_serv_02</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD005/yd_open_serv_02.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD005.vssver</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD005/vssver.scc" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD006.yd_change_servcard_01</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD006/yd_change_servcard_01.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD006.yd_change_servcard_02</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD006/yd_change_servcard_02.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD006.yd_change_servcard_03</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD006/yd_change_servcard_03.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD006.vssver</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD006/vssver.scc" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD007.yd_change_servno_01</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD007/yd_change_servno_01.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD007.yd_change_servno_02</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD007/yd_change_servno_02.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD007.yd_change_servno_03</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD007/yd_change_servno_03.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD007.vssver</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD007/vssver.scc" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD008.yd_change_cust_01</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD008/yd_change_cust_01.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD008.yd_change_cust_02</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD008/yd_change_cust_02.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD008.yd_change_cust_03</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD008/yd_change_cust_03.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD008.vssver</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD008/vssver.scc" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD009.yd_del_serv_01</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD009/yd_del_serv_01.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD009.yd_del_serv_02</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD009/yd_del_serv_02.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD009.vssver</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD009/vssver.scc" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD011.yd_change_iddroaming_01</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD011/yd_change_iddroaming_01.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD011.yd_change_iddroaming_02</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD011/yd_change_iddroaming_02.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD011.yd_change_iddroamming_03</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD011/yd_change_iddroamming_03.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD011.vssver</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD011/vssver.scc" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD012.yd_change_normal_func_01</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD012/yd_change_normal_func_01.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD012.yd_change_normal_func_02</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD012/yd_change_normal_func_02.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD012.yd_change_normal_func_03</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD012/yd_change_normal_func_03.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD012.vssver</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD012/vssver.scc" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD013.yd_change_advance_func_01</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD013/yd_change_advance_func_01.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD013.yd_change_advance_func_02</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD013/yd_change_advance_func_02.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD013.yd_change_advance_func_03</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD013/yd_change_advance_func_03.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD013.vssver</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD013/vssver.scc" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD014.yd_change_passwd_01</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD014/yd_change_passwd_01.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD014.yd_change_passwd_02</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD014/yd_change_passwd_02.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD014.vssver</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD014/vssver.scc" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD015.yd_change_servicepack_01</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD015/yd_change_servicepack_01.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD015.yd_change_servicepack_02</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD015/yd_change_servicepack_02.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>YD015.vssver</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/YD/YD015/vssver.scc" direct="false"/>
+</screen>
+<screen>
+<screen-name>ZL.yhjh1</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/ZL/yhjh1.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>ZL.yhjh2</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/ZL/yhjh2.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>ZL.yhjh3</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/ZL/yhjh3.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>ZL.yhjh4</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/ZL/yhjh4.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>ZL.zfgl1</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/ZL/zfgl1.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>ZL.zfgl2</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/ZL/zfgl2.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>ZL.zfgl3</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/ZL/zfgl3.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>ZL.zfgl4</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/ZL/zfgl4.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>ZL.zftc1</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/ZL/zftc1.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>ZL.zftc2</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/ZL/zftc2.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>ZL.zftc3</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/ZL/zftc3.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>ZL.zftc4</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/ZL/zftc4.jsp" direct="false"/>
+</screen>
+<screen>
+<screen-name>ZL.vssver</screen-name>
+<parameter key="title" value="Welcome to the mBSS Prototype" direct="true"/>
+<parameter key="body" value="/business/ZL/vssver.scc" direct="false"/>
+</screen>

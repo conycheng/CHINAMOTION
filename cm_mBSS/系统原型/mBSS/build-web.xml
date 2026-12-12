@@ -1,0 +1,102 @@
+<!--
+  Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+-->
+<project name="mBSS" default="all" basedir=".">
+
+  <!-- =================== Initialize Property Values ===================== -->
+  <property name="webapp.name"   value="mBSS" />
+  <property name="build.dir"     value="${tomcat.home}\webapps" />
+  <property name="servlet.jar"   value="${servletapi.home}/lib/servlet.jar" />
+
+
+  <!-- =================== Convenien tSynonyms ============================ -->
+  <target name="clean" depends="clean-webapp" />
+  <target name="all" depends="clean,webapp,war" />
+  <target name="help">
+    <echo>
+Build structure of the Web Application
+Toplevel targets:
+   help     -- this message
+   clean    -- cleans the whole development environment
+   all      -- cleans and then builds the whole system
+   webapp   -- (re)builds the Web Application
+    </echo>
+  </target>
+
+
+  <!-- =================== WEBAPP: All ==================================== -->
+  <target name="webapp" depends="clean-webapp,compile-webapp" />
+  <!-- =================== WEBAPP: Clean WebApp Directory ================= -->
+  <target name="clean-webapp">
+    <delete dir="${build.dir}\${webapp.name}" />
+  </target>
+  <!-- =================== WEBAPP: Compile Web Components ================= -->
+  <target name="compile-webapp" depends="static-webapp">
+    <javac   srcdir="src"
+             destdir="${build.dir}\${webapp.name}\WEB-INF\classes"
+        includes="cm/web/controller/*.java,
+        cm/web/controller/action/*.java,
+        cm/web/controller/event/*.java,
+        cm/web/controller/flow/*.java
+        cm/web/filter/*.java,
+        cm/web/util/*.java,
+        cm/web/view/*.java,
+        cm/web/view/template/*.java,
+        cm/web/view/template/tags/*.java,
+        cm/mbss/*.java,
+        cm/mbss/web/action/*.java,
+        cm/mbss/web/event/*.java,
+        cm/mbss/view/*.java"
+        
+        
+        
+	     classpath="${servlet.jar}:lib/${webapp.name}.jar:./mbss_temp.jar:d:/bea/wlserver6.1/lib/weblogic.jar"
+             deprecation="off" debug="on" optimize="off">
+    </javac>
+  </target>
+  <!-- =================== WEBAPP: Copy Static Web Files ================== -->
+  <target name="static-webapp" depends="prepare-webapp">
+    <copy todir="${build.dir}\${webapp.name}">
+      <fileset dir="web"/>
+    </copy>
+    <copy todir="${build.dir}\${webapp.name}\hk">
+      <fileset dir="hk"/>
+    </copy>
+    <copy todir="${build.dir}\${webapp.name}">
+      <fileset dir="applet">
+      	<include name="*.jar"/>
+      </fileset>
+    </copy>
+    <copy todir="${build.dir}\${webapp.name}\WEB-INF">
+      <fileset dir="WEB-INF" />
+    </copy>
+    <copy todir="${build.dir}\${webapp.name}\WEB-INF\classes">
+      <fileset dir="hk\WEB-INF\classes" />
+    </copy>
+    <copy todir="${build.dir}\${webapp.name}\images">
+      <fileset dir="images" />
+    </copy>
+    <copy todir="${build.dir}\${webapp.name}\WEB-INF\lib">
+      <fileset dir=".">
+      	<include name="mbss.jar"/>
+      </fileset>
+    </copy>
+  </target>
+  
+   <target name="war" depends="static-webapp">
+    <!-- Make a standard ejb jar file, including XML deployment descriptors -->
+    <jar jarfile="${webapp.name}.war"
+      basedir="${build.dir}\${webapp.name}">
+    </jar>
+  </target>
+  <!-- =================== WEBAPP: Create WebApp Directories ============== -->
+  <target name="prepare-webapp">
+    <mkdir dir="${build.dir}" />
+    <mkdir dir="${build.dir}\${webapp.name}" />
+    <mkdir dir="${build.dir}\${webapp.name}\hk" />
+    <mkdir dir="${build.dir}\${webapp.name}\WEB-INF" />
+    <mkdir dir="${build.dir}\${webapp.name}\WEB-INF\classes" />
+    <mkdir dir="${build.dir}\${webapp.name}\WEB-INF\lib" />
+  </target>
+
+</project>

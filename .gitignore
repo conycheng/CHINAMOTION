@@ -1,0 +1,23 @@
+# 操作系统元数据
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# WorkBuddy 会话与记忆数据（非代码资产）
+.workbuddy-ai/
+.workbuddy/
+
+# 跟踪报告（运行时生成，基线由 tracking/baseline.tsv 管理）
+reports/
+
+# Git 仓库导出产物（含旧历史，不入库；以远端单次提交为准）
+dist/
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 编译与临时产物（防止误提交）
+*.class
+*.tmp
+*~

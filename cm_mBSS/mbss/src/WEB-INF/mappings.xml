@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!--
+  Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+-->
+
+<mappings>
+
+    <default-screen>logon_demo_1.screen</default-screen>
+
+   <!--
+   <url-mapping url="logon.do" screen="logon_demo_2.screen" isAction="true">
+        <action-class>cm.mbss.presentation.action.LogonHTMLAction</action-class>
+   </url-mapping>
+   -->
+
+   <url-mapping url="logon.do" useFlowHandler="true">
+        <flow-handler class="cm.mbss.presentation.flow.LogonFlowHandler">
+        	<handler-result result="yes" screen="logon_demo_2.screen"/>
+        </flow-handler>
+   </url-mapping>
+
+   <url-mapping url="HS001.0101.do" screen="HS001.0102.screen" isAction="true">
+        <action-class>cm.mbss.presentation.action.AccountHTMLAction</action-class>
+   </url-mapping>
+   <url-mapping url="RY.RY001.rygl3.do" screen="RY.RY001.rygl3.screen" isAction="true">
+        <action-class>cm.mbss.presentation.action.information.Rygl3HTMLAction</action-class>
+   </url-mapping>
+
+   <url-mapping url="hm.do" useFlowHandler="true">
+     <flow-handler class="cm.mbss.presentation.flow.LogonFlowHandler">
+    	 <handler-result result="rdb_import_file"   screen="HM.create_number_05.screen"/>
+    	 <handler-result result="rdb_manual_input"  screen="HM.create_number_03.screen"/>
+    	 <handler-result result="rdb_system_create" screen="HM.create_number_01.screen"/>
+     </flow-handler>
+   </url-mapping>
+
+   <url-mapping url="openCust.do" screen="KH.input_cust_info.screen" isAction="true">
+     <action-class>cm.mbss.presentation.action.OpenCustHTMLAction</action-class>
+   </url-mapping>
+
+   <url-mapping url="selbody.do" useFlowHandler="true">
+     <flow-handler class="cm.mbss.presentation.flow.LogonFlowHandler">
+    	 <handler-result result="rdb_import_file"   screen="HM.create_number_05.screen"/>
+    	 <handler-result result="rdb_manual_input"  screen="HM.create_number_03.screen"/>
+    	 <handler-result result="rdb_system_create" screen="HM.create_number_01.screen"/>
+     </flow-handler>
+   </url-mapping>
+   
+   <url-mapping url="ZL.zftc4.do" screen="ZL.zftc4.screen" isAction="true">
+        <action-class>cm.mbss.presentation.action.fee.FeePackageHTMLAction</action-class>
+   </url-mapping>
+
+</mappings >

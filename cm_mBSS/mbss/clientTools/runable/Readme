@@ -1,0 +1,15 @@
+运行：
+	1、配置好JAVA_HOME环境变量。
+	2、设置weblogic.jar 到CLASSPATHZ中。
+	2、直接运行test.bat。即可
+使用说明：
+  1、服务器的连接
+  	目前指向：http://localhost:8001(注意：该地址目前版本不可更改）
+  2、Service Bean ：填写调用（或需测试）的Service Bean 类名，必须写上全名（含包名）
+  3、Methods： 填写需测试的方法。
+  4、选择参数类型。目前该工具只支持一个参数的方法测试。
+  5、返回值显示的方式：分为按结果集和按Vector 方式两种。
+  
+  
+  目前该工具为测试版，有任何疑问与我联系：chen.huaquan@china-motion.com/82189351.
+  

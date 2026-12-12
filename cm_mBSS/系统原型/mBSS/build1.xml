@@ -1,0 +1,11 @@
+<!--
+  Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+-->
+<project name="weather" default="webservice">
+
+  <target name="webservice">
+    <ant dir="." antfile="build-ejb.xml"/>
+    <ant dir="." antfile="build-ws.xml"/>
+  </target>
+
+</project>

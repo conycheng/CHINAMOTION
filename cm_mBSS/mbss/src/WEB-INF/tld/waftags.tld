@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!--
+  Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+-->
+<!DOCTYPE taglib
+ PUBLIC "-//Sun Microsystems, Inc.//DTD JSP Tag Library 1.1//EN"
+ "http://java.sun.com/j2ee/dtds/web-jsptaglibrary_1_1.dtd">
+
+<!-- a tag library descriptor -->
+
+<taglib>
+
+  <tlibversion>1.0</tlibversion>
+  <jspversion>1.1</jspversion>
+  <shortname>WafTags</shortname>
+  <uri></uri>
+
+  <info>
+    BluePrints Web Application Framework Tags
+  </info>
+
+  <!-- link tag -->
+  <tag>
+    <name>link</name>
+    <tagclass>cm.web.view.template.tags.LinkTag</tagclass>
+
+    <bodycontent>JSP</bodycontent>
+    <info>
+      <!-- FIXME -->
+    </info>
+
+    <attribute>
+      <name>href</name>
+      <required>true</required>
+      <rtexprvalue>true</rtexprvalue>
+    </attribute>
+
+    <attribute>
+      <name>linkContent</name>
+      <required>false</required>
+      <rtexprvalue>true</rtexprvalue>
+    </attribute>
+  </tag>
+
+  <!-- linkContent tag -->
+  <tag>
+    <name>linkContent</name>
+    <tagclass>cm.web.view.template.tags.LinkContentTag</tagclass>
+
+    <bodycontent>JSP</bodycontent>
+    <info>
+      <!-- FIXME -->
+    </info>
+  </tag>
+
+  <!-- queryParameter tag -->
+  <tag>
+    <name>queryParameter</name>
+    <tagclass>cm.web.view.template.tags.QueryParameterTag</tagclass>
+
+    <bodycontent>JSP</bodycontent>
+    <info>
+      <!-- FIXME -->
+    </info>
+
+    <attribute>
+      <name>name</name>
+      <required>true</required>
+      <rtexprvalue>true</rtexprvalue>
+    </attribute>
+  </tag>
+
+  <!-- bool tag -->
+  <tag>
+    <name>bool</name>
+    <tagclass>cm.web.view.template.tags.BooleanTag</tagclass>
+
+    <bodycontent>JSP</bodycontent>
+    <info>
+      <!-- FIXME -->
+    </info>
+
+    <attribute>
+      <name>id</name>
+      <required>true</required>
+      <rtexprvalue>true</rtexprvalue>
+    </attribute>
+
+    <attribute>
+      <name>scope</name>
+      <required>true</required>
+      <rtexprvalue>true</rtexprvalue>
+    </attribute>
+  </tag>
+
+  <!-- true tag -->
+  <tag>
+    <name>true</name>
+    <tagclass>cm.web.view.template.tags.TrueTag</tagclass>
+
+    <bodycontent>JSP</bodycontent>
+    <info>
+      <!-- FIXME -->
+    </info>
+  </tag>
+
+  <!-- false tag -->
+  <tag>
+    <name>false</name>
+    <tagclass>cm.web.view.template.tags.FalseTag</tagclass>
+
+    <bodycontent>JSP</bodycontent>
+    <info>
+      <!-- FIXME -->
+    </info>
+  </tag>
+
+  <!-- parameter tag -->
+  <tag>
+    <name>parameter</name>
+    <tagclass>cm.web.view.template.tags.ParameterTag</tagclass>
+
+    <bodycontent>JSP</bodycontent>
+    <info>
+        An parameter tag for extracting parameters from the request
+    </info>
+
+    <attribute>
+      <name>id</name>
+      <required>false</required>
+      <rtexprvalue>true</rtexprvalue>
+    </attribute>
+
+    <attribute>
+      <name>name</name>
+      <required>true</required>
+      <rtexprvalue>true</rtexprvalue>
+    </attribute>
+
+    <attribute>
+      <name>default</name>
+      <required>false</required>
+      <rtexprvalue>true</rtexprvalue>
+    </attribute>
+  </tag>
+
+  <!-- list tag -->
+  <tag>
+    <name>list</name>
+    <tagclass>cm.web.view.template.tags.ListTag</tagclass>
+
+    <bodycontent>JSP</bodycontent>
+    <info>
+        A tag for listing Iterators
+    </info>
+
+    <attribute>
+      <name>collectionId</name>
+      <required>true</required>
+      <rtexprvalue>true</rtexprvalue>
+    </attribute>
+
+    <attribute>
+      <name>scope</name>
+      <required>true</required>
+      <rtexprvalue>true</rtexprvalue>
+    </attribute>
+  </tag>
+
+  <tag>
+    <name>listItem</name>
+    <tagclass>cm.web.view.template.tags.ListItemTag</tagclass>
+
+    <bodycontent>JSP</bodycontent>
+    <info>
+        A sub tag of the ListTag for listing items properties in the list
+    </info>
+
+    <attribute>
+      <name>formatText</name>
+      <required>false</required>
+      <rtexprvalue>true</rtexprvalue>
+    </attribute>
+
+    <attribute>
+      <name>locale</name>
+      <required>false</required>
+      <rtexprvalue>true</rtexprvalue>
+    </attribute>
+
+    <attribute>
+      <name>numberFormatPattern</name>
+      <required>false</required>
+      <rtexprvalue>true</rtexprvalue>
+    </attribute>
+
+    <attribute>
+      <name>precision</name>
+      <required>false</required>
+      <rtexprvalue>true</rtexprvalue>
+    </attribute>
+
+
+    <attribute>
+      <name>property</name>
+      <required>false</required>
+      <rtexprvalue>true</rtexprvalue>
+    </attribute>
+
+	<attribute>
+      <name>columnId</name>
+      <required>true</required>
+      <rtexprvalue>true</rtexprvalue>
+    </attribute>
+
+  </tag>
+
+
+  <tag>
+    <name>extract</name>
+    <tagclass>cm.web.view.template.tags.ExtractPropertyTag</tagclass>
+
+    <bodycontent>JSP</bodycontent>
+    <info>
+        A tag for extracting properties from objects and placing them in a target scope.
+    </info>
+
+    <attribute>
+      <name>property</name>
+      <required>true</required>
+      <rtexprvalue>true</rtexprvalue>
+    </attribute>
+
+    <attribute>
+      <name>id</name>
+      <required>true</required>
+      <rtexprvalue>true</rtexprvalue>
+    </attribute>
+
+    <attribute>
+      <name>scope</name>
+      <required>true</required>
+      <rtexprvalue>true</rtexprvalue>
+    </attribute>
+
+    <attribute>
+      <name>destinationId</name>
+      <required>true</required>
+      <rtexprvalue>true</rtexprvalue>
+    </attribute>
+
+    <attribute>
+      <name>destinationScope</name>
+      <required>true</required>
+      <rtexprvalue>true</rtexprvalue>
+    </attribute>
+
+  </tag>
+
+
+  <tag>
+    <name>extract_parameter</name>
+    <tagclass>cm.web.view.template.tags.ExtractPropertyParameterTag</tagclass>
+
+    <bodycontent>JSP</bodycontent>
+    <info>
+        A tag for extracting properties from objects and placing them in a target scope.
+    </info>
+
+    <attribute>
+      <name>id</name>
+      <required>false</required>
+      <rtexprvalue>true</rtexprvalue>
+    </attribute>
+
+    <attribute>
+      <name>arg</name>
+      <required>false</required>
+      <rtexprvalue>true</rtexprvalue>
+    </attribute>
+
+    <attribute>
+      <name>parameter</name>
+      <required>false</required>
+      <rtexprvalue>true</rtexprvalue>
+    </attribute>
+
+    <attribute>
+      <name>type</name>
+      <required>false</required>
+      <rtexprvalue>true</rtexprvalue>
+    </attribute>
+
+    <attribute>
+      <name>scope</name>
+      <required>false</required>
+      <rtexprvalue>true</rtexprvalue>
+    </attribute>
+
+    <attribute>
+      <name>default</name>
+      <required>false</required>
+      <rtexprvalue>true</rtexprvalue>
+    </attribute>
+  </tag>
+  
+</taglib>

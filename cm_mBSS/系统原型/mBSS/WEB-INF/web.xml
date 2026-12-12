@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+-->
+
+<!DOCTYPE web-app PUBLIC '-//Sun Microsystems, Inc.//DTD Web Application 2.3//EN' 'http://java.sun.com/dtd/web-app_2_3.dtd'>
+
+<web-app>
+  <display-name>BluePrints Petstore Web Tier</display-name>
+  <description>Web Tier DD for the PetStore application</description>
+  
+  <!-- Encoding Filter Declaration Start -->
+  <!--<filter>
+    <filter-name>EncodingFilter</filter-name>
+    <display-name>Encoding Filter</display-name>
+    <description>no description</description>
+    <filter-class>cm.web.filter.EncodingFilter</filter-class>
+    <init-param>
+      <param-name>encoding</param-name>
+      <param-value>GB2312</param-value>
+    </init-param>
+  </filter>
+  -->
+  <!-- Encoding Filter Declaration End -->
+  
+  <!-- Signon Filter Declaration Start -->
+  <filter>
+    <filter-name>SignOnFilter</filter-name>
+    <display-name>SignOn Filter</display-name>
+    <description>no description</description>
+    <filter-class>cm.web.filter.SignOnFilter</filter-class>
+  </filter>
+  <!-- Signon Filter Declaration End -->
+  
+  <!-- Encoding Filter Mapping Start-->
+  
+  <!-- Encoding Filter Mapping End -->
+  <!-- Signon Filter Mapping Start-->
+  <filter-mapping>
+    <filter-name>SignOnFilter</filter-name>
+    <url-pattern>/*</url-pattern>
+  </filter-mapping>
+  <!-- Signon Filter Mapping End -->
+
+  <!-- ServiceLocator Listener -->
+  <!-- <listener>
+   <listener-class>com.sun.j2ee.blueprints.petstore.controller.web.ShoppingClientServiceLocatorImpl</listener-class>
+  </listener>-->
+
+  <!-- SignOn Attribute Listener -->
+  <!-- <listener>
+   <listener-class>com.sun.j2ee.blueprints.petstore.controller.web.SignOnNotifier</listener-class>
+  </listener>-->
+
+  <servlet>
+    <servlet-name>MainServlet</servlet-name>
+    <display-name>HTML Client Front Controller Servlet</display-name>
+    <description>no description</description>
+    <servlet-class>cm.web.controller.MainServlet</servlet-class>
+  </servlet>
+  
+  <servlet>
+    <servlet-name>AppletServ</servlet-name>
+    <display-name>Applet Client Front Controller Servlet</display-name>
+    <description>no description</description>
+    <servlet-class>cm.web.controller.AppletServ</servlet-class>
+    <load-on-startup>1</load-on-startup>
+  </servlet>
+
+  <!-- Template Servlet Configuration -->
+  <servlet>
+    <servlet-name>TemplateServlet</servlet-name>
+    <display-name>Template Servlet</display-name>
+    <servlet-class>cm.web.view.template.TemplateServlet</servlet-class>
+    <init-param>
+      <param-name>languages</param-name>
+      <param-value>zh_CN,ja_JP</param-value>
+    </init-param>
+    <init-param>
+      <param-name>default_language</param-name>
+      <param-value>zh_CN</param-value>
+    </init-param>
+    <load-on-startup>2</load-on-startup>
+  </servlet>
+
+  <!-- Signon CreateUserServlet Declaration Start -->
+  <servlet>
+    <servlet-name>CreateUserServlet</servlet-name>
+    <display-name>Create User Servlet</display-name>
+    <description>no description</description>
+    <servlet-class>com.sun.j2ee.blueprints.signon.web.CreateUserServlet</servlet-class>
+  </servlet>
+  <!-- Signon CreateUserServlet Declaration End -->
+
+  <!-- PopulateServlet Declaration Start -->
+  <servlet>
+    <servlet-name>PopulateValidatorServlet</servlet-name>
+    <display-name>Populate Validator Servlet</display-name>
+    <description>Validates wether or not Database has been populated</description>
+    <servlet-class>com.sun.j2ee.blueprints.petstore.tools.populate.PopulateValidatorServlet</servlet-class>
+  </servlet>
+  <!-- PopulateValidatorServlet Declaration End -->
+                  
+  <!-- PopulateServlet Declaration Start -->
+  <servlet>
+    <servlet-name>PopulateServlet</servlet-name>
+    <display-name>Populate Servlet</display-name>
+    <description>no description</description>
+    <servlet-class>com.sun.j2ee.blueprints.petstore.tools.populate.PopulateServlet</servlet-class>
+  </servlet>
+  <!-- PopulateServlet Declaration End -->
+
+  <!-- Signon CreateUserServlet Mapping Start-->
+  <servlet-mapping>
+    <servlet-name>CreateUserServlet</servlet-name>
+    <url-pattern>/CreateUser</url-pattern>
+  </servlet-mapping>
+  <!-- Signon CreateUserServlet Mapping End -->
+
+  <!-- Template Servlet Mapping -->
+  <servlet-mapping>
+    <servlet-name>TemplateServlet</servlet-name>
+    <url-pattern>*.screen</url-pattern>
+  </servlet-mapping>
+
+  <!-- Template Servlet Configuration Complete -->
+
+  <servlet-mapping>
+    <servlet-name>MainServlet</servlet-name>
+    <url-pattern>*.do</url-pattern>
+  </servlet-mapping>
+  
+  <servlet-mapping>
+    <servlet-name>AppletServ</servlet-name>
+    <url-pattern>*.app</url-pattern>
+  </servlet-mapping>
+
+  <!-- PopulateValidatorServlet Mapping Start-->
+  <servlet-mapping>
+    <servlet-name>PopulateValidatorServlet</servlet-name>
+    <url-pattern>/ValidatePopulate</url-pattern>
+  </servlet-mapping>
+  <!-- PopulateValidatorServlet Mapping End -->
+                  
+  <!-- PopulateServlet Mapping Start-->
+  <servlet-mapping>
+    <servlet-name>PopulateServlet</servlet-name>
+    <url-pattern>/Populate</url-pattern>
+  </servlet-mapping>
+  <!-- PopulateServlet Mapping End -->
+
+  <session-config>
+    <session-timeout>54</session-timeout>
+  </session-config>
+
+  <welcome-file-list>
+    <welcome-file>main.screen</welcome-file>
+  </welcome-file-list>
+
+  <!-- Enable Fast Lane Pattern  -->
+
+  
+</web-app>
+
+
+
+
