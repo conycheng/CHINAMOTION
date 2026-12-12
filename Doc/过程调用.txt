@@ -1,0 +1,210 @@
+-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+/*
+**
+** 数据处理存储过程调用说明
+** 若非特别之注明，以下过程的参数，皆与各表之列名相应
+**
+*/
+---------------------------------------------------------------
+1.公用过程函数
+-----------------
+
+-- 字符串定长(将输入的字符串前面补足指定的字符至指定长度后返回)
+Function Fix_Str(In_Str in Varchar2,To_Len in integer,
+       Fill_Char in Char) return char;
+/*
+** 参数: In_Str-输入串,To_Len-指定长度,Fill_Char-填充字符
+*/
+例子: Fix_Str('1234',8,'0') 返回 '00001234'
+
+-- 录入单据时,取得新单据即将使用的新编号(当前最大编号加一)
+Function get_NewBill_No(table_name in varchar2,
+       field_name in varchar2) return varchar2;
+/*
+** 参数: table_name-表名(如"inbill"),field_name-编号字段名(如billno)
+**       return_num-返回新编号(如表中当前最大编号为00000008,则返回000000009)
+*/
+
+-- 检查重号
+Function Chk_Dupl_No(table_name in varchar2,
+       new_billno in varchar2) return varchar2;
+/*
+** 参数: table_name-表名(如"inbill"),new_billno-需要检查的编号
+** 返回: 'duplicate' 表示重号; 'ok' 表示不重号
+*/
+
+-- 作废单据
+Procedure Cancel_Bill(table_name in varchar2,
+       field_name in varchar2,billno in varchar2,opr_name in varchar2);
+/*
+** 参数: table_name-表名(如"inbill"),field_name-编号字段名(如billno)
+**       billno-单据编号(如"00001234"),opr_name-操作员登录名
+*/
+----------------------------------------------------------------------------------------
+
+2.总公司系统调用
+-----------------
+
+-- 记录入库单
+
+Procedure New_InBill(i_billno in varchar2,i_indate in varchar2,i_inclass in varchar2,
+         i_companyid in varchar2,i_stationid in varchar2,i_boxbillno in varchar2,
+         i_dealwith in varchar2,i_warehouse in varchar2,i_handle in varchar2)
+
+-- 记录入库单项目(每调用一次只新增一条记录，调用时请用循环)
+
+Procedure New_InBillItem(i_billno in varchar2,i_indate in varchar2,i_contractno in varchar2,
+         i_equipname in varchar2,i_equipspec in varchar2,i_unit in varchar2,i_amount in number,
+         i_price in number,i_moneykind in varchar2,i_ispatch in varchar2,i_isreject in varchar2,
+         i_remarks in varchar2,i_inclass in varchar2,i_stationid in varchar2,i_equipno in varchar2)
+
+--- 记录出库单
+
+Procedure New_OutBill(i_billno in varchar2,i_outdate in varchar2,i_appealno in varchar2,
+      i_inclass in varchar2,i_companyid in varchar2,i_stationid in varchar2,
+      i_projectno in varchar2,i_itemno in varchar2,i_planflag in varchar2,i_depincharge
+      in varchar2,i_handle in varchar2,i_warehoust in varchar2, i_dealwith in varchar2)
+
+-- 记录出库单项目(每调用一次只新增一条记录，调用时请用循环)
+
+Procedure New_OutBillItem(i_billno in varchar2,i_equipno in varchar2,i_equipname in varchar2,
+         i_equipspec in varchar2,i_unit in varchar2,i_amount in number,i_ischange in varchar2,i_coststyle in varchar2,
+         i_remarks in varchar2,i_stationid in varchar2,i_outdate in varchar2)
+
+-- 审核设备申领表
+
+Procedure Upd_Apply(i_billno in varchar2,i_verify in varchar2,i_headsign in varchar2,
+         i_verfyflg in varchar2,i_verfydate in varchar2)
+
+-- 审核完工清单
+
+Procedure Upd_ProjBill(i_billno in varchar2,i_stationid in varchar2,i_hmanager in varchar2,
+         i_hfinances in varchar2,i_handle in varchar2,i_verfyflg in varchar2,
+         i_verfydate in varchar2,i_verify in varchar2)
+
+-- 审核调拨单
+
+Procedure Upd_Allot(i_billno in varchar2,i_plnstationid in varchar2,
+         i_headmangr in varchar2,i_incharge in varchar2,
+         i_verfyflg in varchar2,i_verfydate in varchar2,i_verify in varchar2)
+
+-- 设备变更审核
+
+Procedure Upd_EquipChng(i_billno in varchar2,i_equipno in varchar2,i_stationid in varchar2,
+      i_manager in varchar2,i_verfyflg in varchar2,i_verfydate in varchar2,i_verify in varchar2)
+
+-- 审核撤消单
+
+Procedure Upd_Repeal(i_billno in varchar2,i_equipno in varchar2,i_stationid in varchar2,
+      i_headmang in varchar2,i_verfyflg in varchar2,i_verfydate in varchar2,i_verify in varchar2)
+
+-- 审核报损单
+
+Procedure Upd_Scrap(i_billno in varchar2,i_equipno in varchar2,i_hmanager in varchar2,
+         i_manmang in varchar2,i_finances in varchar2,i_generalman in varchar2,
+         i_verfyflg in varchar2,i_verfydate in varchar2,i_verify in varchar2)
+
+-- 填写设备报修单(总公司维修部门填写)
+
+procedure Upd_Maintain(i_billno in varchar2,i_reparedate in varchar2,i_prechecker in varchar2,
+          i_preresult in varchar2,i_result in varchar2,i_repareman in varchar2,i_recommend in varchar2,
+          i_amtmoney in number,i_sincharge in varchar2,i_hincharge in varchar2,i_filldate in varchar2,
+          i_seriesno in varchar2,i_doposit in varchar2,i_status in varchar2,i_remarks in varchar2)
+
+-- 作废单据
+-- 参数：table_name - 当前单据表名，field_name - 单据编号列名，
+--       billno - 需要作废的单据编号，operator - 操作员Login名
+
+Procedure Cancel_Bill(table_name in varchar2,field_name in varchar2,
+       billno in varchar2,operator in varchar2)
+
+-------------------------------------------------------------------------------------------------------
+3.分公司系统调用
+----------------
+
+--  新增设备申领表
+
+Procedure New_Apply(i_billno in varchar2,i_infodeptno in varchar2,i_appdate in varchar2,
+         i_companyid in varchar2,i_stationid in varchar2,i_itemno in varchar2,
+         i_reporter in varchar2,i_subssign in varchar2,i_verify in varchar2,
+         i_headsign in varchar2,i_verfyflg in varchar2,i_verfydate in varchar2)
+
+--  新增设备申领项目(每调用一次只新增一条记录，调用时请用循环)
+
+Procedure New_ApplyItem(i_appealno in varchar2,i_equipname in varchar2,i_equipspec in varchar2,
+         i_equipfreq in varchar2,i_unit in varchar2,i_amount in number,i_stationid in varchar2,
+         i_schemeflag in varchar2,i_coststyle in varchar2,i_remarks in varchar2)
+
+
+-- 新增完工清单
+
+Procedure New_ProjBill(i_billno in varchar2,i_infodeptno in varchar2,i_companyid in varchar2,i_stationid in varchar2,
+      i_overdate in varchar2,i_filldate in varchar2,i_frequency in varchar2,i_longitude in varchar2,i_latitude in varchar2,
+      i_address in varchar2,i_stuffcost in number,i_lwvalecost in number,i_smanager in varchar2,i_incharge in varchar2,
+      i_sfinances in varchar2,i_dealwith in varchar2,i_hmanager in varchar2,i_hfinances in varchar2,i_handle in varchar2,
+      i_verfyflg in varchar2,i_verfydate in varchar2)
+
+-- 新增完工单项目(每调用一次只新增一条记录，调用时请用循环)
+
+Procedure New_ProjBillItem(i_billno in varchar2,i_equipno in varchar2,i_outbillno in varchar2,
+     i_otherindex in varchar2,i_price in number,i_amntmoney in number,i_remarks in varchar2)
+
+
+-- 新增设备调拨单
+
+Procedure New_Allot(i_billno in varchar2,i_infodeptno in varchar2,
+      i_prestationid in varchar2,i_plnstationid in varchar2,i_fixdate in varchar2,
+      i_reason in varchar2,i_headmangr in varchar2,i_incharge in varchar2,
+      i_verfyflg in varchar2,i_verfydate in varchar2)
+
+-- 新增设备调拨单项目(每调用一次只新增一条记录，调用时请用循环)
+
+Procedure New_AllotItem(i_billNo in varchar2,i_equipno in varchar2,i_equipname in varchar2,
+         i_equipspec in varchar2,i_amount in number,i_remarks in varchar2,i_plnstationid in varchar2)
+
+
+-- 新增设备变更登记表
+
+Procedure New_EquipChng(i_billno in varchar2,i_companyid in varchar2,i_stationid in varchar2,
+      i_workdate in varchar2,i_equipno in varchar2,i_address in varchar2,i_chngdate in varchar2,
+      i_producer in varchar2,i_reason in varchar2,i_preequipno in varchar2,i_dealtype in varchar2,
+      i_billcode in varchar2,i_remark in varchar2,i_incharge in varchar2,i_dealwith in varchar2,
+      i_manager in varchar2,i_appendix in varchar2,i_target in varchar2,i_verfyflg in varchar2,
+      i_verfydate in varchar2)
+
+-- 新增设备撤消单
+
+Procedure New_Repeal(i_billno in varchar2,i_infodeptno in varchar2,i_stationid in varchar2,
+         i_dealdate in varchar2,i_reason in varchar2,i_incharge in varchar2,
+         i_headmang in varchar2,i_verfyflg in varchar2,i_verfydate in varchar2)
+
+-- 新增设备撤消项目(每调用一次只新增一条记录，调用时请用循环)
+
+Procedure New_RepealItem(i_billno in varchar2,i_equipno in varchar2,
+      i_equipname in varchar2,i_equipspec in varchar2,i_amount in number,i_remarks in varchar2)
+
+-- 新增报损单
+
+Procedure New_Scrap(i_billno in varchar2,i_infodeptno in varchar2,i_companyid in varchar2,
+          i_repdate in varchar2,i_equipno in varchar2,i_equipvalue in number,i_depreciation in number,
+          i_netvalue in number,i_producer in varchar2,i_usedyear in number,i_outdate in varchar2,
+          i_estiValue in number,i_describe in varchar2,i_handle in varchar2,i_smanager in varchar2,
+          i_sgrlmang in varchar2,i_dealview in varchar2,i_hmanager in varchar2,i_manmang in varchar2,
+          i_finances in varchar2,i_generalman in varchar2,i_remarks in varchar2,i_verfyflg in varchar2,
+          i_verfydate in varchar2)
+
+
+-- 新增设备报修单
+
+Procedure New_Maintain(i_billno in varchar2,i_companyid in varchar2,i_reporter in varchar2,
+      i_repdate in varchar2,i_equipno in varchar2,i_equipname in varchar2,i_equipspec in varchar2,
+      i_freqseg in varchar2,i_fo in varchar2,i_sn in varchar2,i_usedate in varchar2,
+      i_baddate in varchar2,i_badaddr in varchar2,i_describe in varchar2)
+
+---------------------------------------------------------------------------------------------------------------
+4.厂家系统调用
+--------------
+
+-- 填写设备报修单
+procedure Upd_Maintain2(i_billno in varchar2,i_recdate in varchar2,
+       i_content in varchar2,i_fixtarg in varchar2)

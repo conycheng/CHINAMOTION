@@ -1,0 +1,11 @@
+-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+Create or Replace Procedure bms.tempin is
+i number(7);
+begin
+for i in 907001..907499 loop
+ insert into freq_capcode (location,tran_class,freq,capcode,status)
+values ('157','G','15880',lpad(to_char(i),7,'0'),'A');
+end loop;
+commit;
+end;
+/
