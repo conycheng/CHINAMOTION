@@ -1,0 +1,18 @@
+# 归档保真：禁止 Git 做任何换行符/编码转换，保留历史 GB18030 / GB2312 + CRLF 原始字节
+* -text
+
+# 二进制归档资产：禁止 diff / merge
+# 旧版 Office 2003 格式已于 2026-12-12 转为新格式并移出工作树，规则保留以便历史检出
+*.doc  binary
+*.xls  binary
+*.ppt  binary
+*.docx binary
+*.xlsx binary
+*.pptx binary
+*.pdf  binary
+*.gif  binary
+*.jpg  binary
+*.jpeg binary
+*.png  binary
+*.bmp  binary
+*.bundle binary

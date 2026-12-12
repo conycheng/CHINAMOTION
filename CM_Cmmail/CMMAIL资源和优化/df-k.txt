@@ -1,0 +1,26 @@
+filer:/vol/vol1/mails/2
+                     237854272 154613304 83240968    66%    /cmmail/mails/2
+filer:/vol/vol1/info 237854272 154613304 83240968    66%    /cmmail/info
+filer:/vol/vol1/cmpub
+                     237854272 154613304 83240968    66%    /cmpub
+filer760:/home/users 332062408 280964560 51097848    85%    /cmmail/users
+filer760:/home/mails/0
+                     332062408 280964560 51097848    85%    /cmmail/mails/0
+filer760:/home/mails/1
+                     332062408 280964560 51097848    85%    /cmmail/mails/1
+filer760:/home/mails/3
+                     332062408 280964560 51097848    85%    /cmmail/mails/3
+
+
+filer:/vol/vol1/mails/2
+                     237854272 148475448 89378824    63%    /cmmail/mails/2
+filer:/vol/vol1/info 237854272 148475448 89378824    63%    /cmmail/info
+filer:/vol/vol1/cmpub
+                     237854272 148475448 89378824    63%    /cmpub
+filer760:/home/users 332062408 269875944 62186464    82%    /cmmail/users
+filer760:/home/mails/0
+                     332062408 269875944 62186464    82%    /cmmail/mails/0
+filer760:/home/mails/1
+                     332062408 269875944 62186464    82%    /cmmail/mails/1
+filer760:/home/mails/3
+                     332062408 269875944 62186464    82%    /cmmail/mails/3

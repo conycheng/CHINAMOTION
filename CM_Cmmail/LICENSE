@@ -1,0 +1,24 @@
+Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+
+本仓库（01.06.CM.Cmmail，历史路径 01.03.CM.Cmmail）为 China Motion IT Ltd.（润迅）的 CMMAIL 电子邮件系统的
+运维与开发文档历史归档，包含文档、静态页面及少量参考代码。
+
+未经 China Motion IT Ltd.（润迅）书面许可，任何人不得复制、修改、分发本归档的
+全部或部分内容，或将其用于商业用途。
+
+--- 归档内第三方 / 外源内容的特别说明 ---
+
+1. CMMAIL维护文档/维护和功能/viewpost.c
+   该文件为 UNIX C / CGI 参考程序，原始代码出自外部 BBS 系统
+   （www.sti.jnu.edu.cn，BBSID "STI"），作者不详。China Motion IT Ltd.（润迅）仅作历史
+   归档保存，不主张原始代码著作权。该文件已知存在缓冲区溢出、
+   格式化字符串、路径遍历与 XSS 等安全缺陷，禁止编译、部署或复用。
+
+2. NetApp/ 目录下的硬件文档
+   为 NetApp 公司公开产品资料，著作权归原权利人所有，仅随本归档
+   保存以供参考。
+
+3. 归档中邮件资料、用户资料等 txt 文件
+   含历史业务数据，仅用于内部检索与取证，不得对外披露。
+
+如需使用本归档内容，请先与 China Motion IT Ltd.（润迅）联系取得授权。

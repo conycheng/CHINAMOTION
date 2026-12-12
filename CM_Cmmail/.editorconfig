@@ -1,0 +1,16 @@
+root = true
+
+# 归档保真：不强制换行与编码转换，源码/文档保持历史原始字节
+[*]
+charset = unset
+end_of_line = unset
+insert_final_newline = unset
+trim_trailing_whitespace = false
+
+[*.md]
+charset = utf-8
+trim_trailing_whitespace = false
+
+[*.sh]
+indent_style = space
+indent_size = 2
