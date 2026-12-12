@@ -1,0 +1,20 @@
+-- Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+code	descript
+M002	换天线
+M001	换手机套
+M003	换LCD
+M006	换按键
+M005	换主板
+M004	换外壳
+M007	换MIC
+M008	换翻盖
+M009	换排线板
+M010	换电源极片
+M011	调整功能/软件
+M012	清洁
+M013	补焊MOU系统
+M016	解锁
+M014	补焊其它元件
+M015	换导电胶
+M017	返回未修（超出限价）
+M019	因价高客户拒修
