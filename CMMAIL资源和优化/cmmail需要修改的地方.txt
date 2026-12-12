@@ -1,0 +1,23 @@
+1.主页底端改为
+
+润迅通信集团有限公司版权所有
+客服邮箱：cmmail@chinamotion.com
+客服热线：958010095801转7　0755-2188199转7
+Copyright(c)2000 ChinaMotion Inc. All Right Reserved.
+
+并调整右下脚经营许可证的位置
+
+2.在最新消息栏
+删除润迅CMMAIL通知
+
+3.客户服务区
+客户意见反馈：链接到cmmail@chinamotion.com邮箱
+
+4.重要通知栏
+删除：关于润迅9901X用户使用cmmail的重要通知
+
+5.业务通告
+开通城市：深圳、广州、北京、上海、
+删除：中山、天津
+  
+

@@ -1,0 +1,28 @@
+所有阻挡下来的邮件存放在gov@cmmail.com邮箱中，下面是阻挡下来的相关邮件资料
+
+总共发给5个人，所以阻挡了5封邮件
+收件人名单To: sztest06, sztest07, sztest08, sztest09, sztest10
+还有5个测试邮箱01~05，不知道发了没有，如果发了一样可以阻挡，可能是收件延迟的问题
+
+
+阻挡下来的信件资料类似，请看下面的资料。
+特征码:QQQQQWWWWW
+
+发件人：
+"广东公安测试" <gdgatst001@963.net>
+
+收件人：
+To: sztest06, sztest07, sztest08, sztest09, sztest10
+        
+发件IP：(源IP是61.144.125.34)
+Return-Path: <gdgatst001@963.net>
+Received: from smtp3.szonline.net (szptt154.szptt.net.cn [202.96.154.15] (may be
+ forged))
+        by cmmail.com (8.9.1/8.9.3) with ESMTP id LAA12033;
+        Wed, 30 Oct 2002 11:56:26 +0800 (CST)
+Received: from msg1.963.net (unknown [202.96.154.174])
+        by smtp3.szonline.net (JenMail) with ESMTP
+        id 9F84B3BBCC; Wed, 30 Oct 2002 09:53:54 +0800 (CST)
+Received: from [61.144.125.34] (account <gdgatst001@963.net>)
+  by msg1.963.net (CommuniGate Pro WebUser 3.4.8)
+  with HTTP id 4285708; Wed, 30 Oct 2002 09:52:34 +0800

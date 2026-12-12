@@ -1,0 +1,17 @@
+# 运行生成的跟踪报告，可由 scripts/track_archive.sh 重新生成
+reports/
+
+# 临时与编辑器文件
+*.swp
+*.swo
+*~
+Thumbs.db
+.DS_Store
+__pycache__/
+*.pyc
+
+# 工作区辅助数据（不属于归档资产）
+.workbuddy/
+
+# Git 仓库导出产物（含旧历史，不入库；以远端单次提交为准）
+dist/

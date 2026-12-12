@@ -1,0 +1,26 @@
+所有阻挡下来的邮件存放在gov@cmmail.com邮箱中，下面是阻挡下来的相关邮件资料
+
+总共发给5个人，所以阻挡了5封邮件(这次是发自163.com的)
+收件人名单To: sztest06, sztest07, sztest08, sztest09, sztest10
+还有5个测试邮箱01~05，不知道发了没有，如果发了一样可以阻挡，可能是收件延迟的问题
+
+
+阻挡下来的信件资料类似，请看下面的资料。
+特征码:QQQQQWWWWW
+
+发件人：
+"gabwy01" <gabwy01@163.com>
+
+收件人：
+To: sztest06, sztest07, sztest08, sztest09, sztest10
+        
+发件IP：(源IP是61.144.125.34)
+Received: from sm206.163.com ([202.108.44.206])
+        by cmmail.com (8.9.1/8.9.3) with ESMTP id SAA25086;
+        Wed, 30 Oct 2002 18:01:09 +0800 (CST)
+Received: from localhost (localhost [127.0.0.1])
+        by sm206.163.com (Postfix) with SMTP
+        id C64E91C668818; Wed, 30 Oct 2002 09:42:18 +0800 (CST)
+Received: from DELLlin (unknown [61.144.125.34])
+        by [REDACTED_IP] (Coremail) with SMTP id kxQAAPk4vz2AMX0i.1
+        for <sztest06@cmmail.com>; Wed, 30 Oct 2002 09:42:18 +0800 (CST)
