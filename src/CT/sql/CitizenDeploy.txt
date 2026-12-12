@@ -1,0 +1,27 @@
+# Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+
+Deploy under /hoem/kai/CT
+
+(add setting within User Profile)
+export JAVA_HOME=/usr/local/jdk1.3.1
+export PATH=$PATH:/usr/local/jdk1.3.1/bin
+export CLASSPATH=$CLASSPATH:.
+export CLASSPATH=$CLASSPATH:/home/kai/CT/PocketNetApi0.101b.jar
+export CLASSPATH=$CLASSPATH:/home/kai/CT/mm.mysql-2.0.4-bin.jar
+
+FETConnectionPool.java
+db_config.ini
+-IP in these two file should change to localhost 
+due to www.time-digital.com's Server routing setting
+
+Testing Purpose:
+-Run the following command within console mode:
+java CitizenSimulator [mobile number] [Game Code]
+	Example: java CitizenSimulator 0916084588 PLAY 
+	for the 1st time enter [PLAY] as gamecode to start the game, 
+	then following the instruction of the message appear!
+
+Messages from "All the games" will be store in Table [SMSOUTLOG] which allow 
+the transmision program to connect to carrier and send out to mobile
+
+/home/kai/CT/sql posses 2 sql file

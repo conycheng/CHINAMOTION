@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+-->
+<library>
+  <!--JBuilder Library Definition File-->
+  <fullname>Servlet</fullname>
+  <required>Tomcat 4.0 Servlet</required>
+</library>

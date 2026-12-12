@@ -1,0 +1,22 @@
+# Copyright (c) 1992-2004 China Motion IT Ltd. All rights reserved.
+# 构建产物
+*.class
+classes/
+# JBuilder 本地状态与缓存
+*.jpx.local
+*.dep2
+package cache/
+# 编辑器备份与临时文件
+*~
+*.java~*
+# IDE 与操作系统临时文件
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+# 归档库文件
+*.jar
+*.war
+*.ear
+*.log
